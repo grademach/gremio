@@ -1,0 +1,15 @@
+{
+  "name": "@gremio/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup-accounts": "tsx setup-accounts.ts",
+    "tw-spike": "tsx tw-spike.ts"
+  },
+  "dependencies": {
+    "@gremio/core": "workspace:*",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "dotenv": "^18.0.10"
+  }
+}
