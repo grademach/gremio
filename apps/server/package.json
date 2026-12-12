@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "tsx src/index.ts",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate && tsx scripts/bundle-migrations.ts",
+    "db:bundle": "tsx scripts/bundle-migrations.ts"
   },
   "dependencies": {
     "@gremio/core": "workspace:*",

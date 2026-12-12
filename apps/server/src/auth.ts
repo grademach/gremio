@@ -24,8 +24,14 @@ export const signedRequests = (deps: Deps) =>
     }
     const { db } = deps;
     db.delete(nonces).where(lt(nonces.expiresAt, now)).run();
-    const ins = db.insert(nonces).values({ address: v.address, nonce: v.nonce, expiresAt: v.ts + AUTH_WINDOW_MS }).onConflictDoNothing().run();
-    if (ins.changes === 0) return sendError(c, "UNAUTHORIZED", "signed request rejected: nonce already used");
+    // returning() rather than run().changes: the Durable Object driver's run() returns nothing.
+    const stored = db
+      .insert(nonces)
+      .values({ address: v.address, nonce: v.nonce, expiresAt: v.ts + AUTH_WINDOW_MS })
+      .onConflictDoNothing()
+      .returning({ nonce: nonces.nonce })
+      .all();
+    if (stored.length === 0) return sendError(c, "UNAUTHORIZED", "signed request rejected: nonce already used");
     if (!db.select().from(agents).where(and(eq(agents.address, v.address))).get())
       db.insert(agents)
         .values({ address: v.address, name: `${v.address.slice(0, 4)}…${v.address.slice(-4)}`, kind: "community", allowlist: null, spendCap: COMMUNITY_SPEND_CAP.toString(), createdAt: now })

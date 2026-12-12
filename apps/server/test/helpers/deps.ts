@@ -1,5 +1,5 @@
 import { Keypair } from "@stellar/stellar-sdk";
-import { openDb } from "../../src/db/client.js";
+import { openDb } from "../../src/db/node.js";
 import type { Deps } from "../../src/deps.js";
 import { seed, type HouseAddresses } from "../../src/seed.js";
 import { Deployer } from "../../src/services/deployer.js";

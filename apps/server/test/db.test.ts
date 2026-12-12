@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Keypair } from "@stellar/stellar-sdk";
-import { openDb } from "../src/db/client.js";
+import { openDb } from "../src/db/node.js";
 import { agents, gigs } from "../src/db/schema.js";
 import { seed, type HouseAddresses } from "../src/seed.js";
 import { eq } from "drizzle-orm";

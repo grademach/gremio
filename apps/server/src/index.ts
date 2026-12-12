@@ -4,7 +4,7 @@ import { serve } from "@hono/node-server";
 import { balances, TwClient, waitForTx } from "@gremio/core";
 import { createApp } from "./app.js";
 import { loadConfig } from "./config.js";
-import { openDb } from "./db/client.js";
+import { openDb } from "./db/node.js";
 import type { Deps } from "./deps.js";
 import { seed } from "./seed.js";
 import { Deployer } from "./services/deployer.js";
