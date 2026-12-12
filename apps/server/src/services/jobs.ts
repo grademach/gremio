@@ -1,4 +1,4 @@
-import { and, asc, eq, isNotNull, lte } from "drizzle-orm";
+import { and, asc, eq, gt, isNotNull, lte } from "drizzle-orm";
 import { systemTransition, type OrderState, type UserAction } from "@gremio/core";
 import { orders, pendingTxs } from "../db/schema.js";
 import type { Deps } from "../deps.js";
@@ -103,15 +103,17 @@ export async function tick(deps: Deps, deployer: Deployer): Promise<{ next: numb
   const now = deps.now();
   const deploying = deps.db.select({ id: orders.id }).from(orders).where(eq(orders.state, "deploying")).get();
   const lagging = deps.db.select({ id: pendingTxs.orderId }).from(pendingTxs).where(isNotNull(pendingTxs.submittedHash)).get();
-  const [soonest] = deps.db
+  const unfunded = and(eq(orders.state, "awaiting_funding"), isNotNull(orders.expiresAt));
+  const awaiting = deps.db.select({ id: orders.id }).from(orders).where(unfunded).get();
+  if (!deploying && !lagging && !awaiting) return { next: null };
+  // Only future expiries set the time: one already past (its fund tx is still confirming, or the
+  // expiry step failed) would otherwise re-fire the alarm at once, in a loop.
+  const soonest = deps.db
     .select({ expiresAt: orders.expiresAt })
     .from(orders)
-    .where(and(eq(orders.state, "awaiting_funding"), isNotNull(orders.expiresAt)))
+    .where(and(unfunded, gt(orders.expiresAt, now)))
     .orderBy(asc(orders.expiresAt))
     .limit(1)
-    .all();
-  if (!deploying && !lagging && !soonest) return { next: null };
-  let next = now + TICK_INTERVAL_MS;
-  if (soonest?.expiresAt != null) next = Math.min(next, soonest.expiresAt);
-  return { next: Math.max(now, next) };
+    .get();
+  return { next: Math.min(now + TICK_INTERVAL_MS, soonest?.expiresAt ?? Infinity) };
 }

@@ -72,6 +72,24 @@ describe("tick", () => {
     expect((await tick(t.deps, t.deployer)).next).toBe(t.clock.t + TICK_INTERVAL_MS);
   });
 
+  it("tick does not spin on an expired order with an in-flight fund", async () => {
+    const t = testDeps();
+    const id = await order(t);
+    const p = await prepareAction(t.deps, id, "fund", { signer: t.buyer.publicKey() });
+    t.chain.outcome.set(p.data!.hash, "NOT_FOUND");
+    await submitAction(t.deps, id, "fund", signXdr(p.data!.unsignedXdr, t.buyer));
+    // Past the 30-minute expiry with the fund tx still confirming (RPC unreachable), so expiry skips it.
+    t.clock.advance(30 * 60_000);
+    t.deps.chain.waitForTx = async () => {
+      throw new Error("rpc down");
+    };
+    for (let i = 0; i < 2; i++) {
+      const { next } = await tick(t.deps, t.deployer);
+      expect(orderView(t.deps, id)!.state).toBe("awaiting_funding");
+      expect(next).toBe(t.clock.t + TICK_INTERVAL_MS);
+    }
+  });
+
   it("tick still schedules when a job throws", async () => {
     const t = testDeps();
     const id = await order(t);
