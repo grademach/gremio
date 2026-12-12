@@ -6,7 +6,8 @@ import { Deployer } from "../../src/services/deployer.js";
 import { KeyedMutex } from "../../src/services/locks.js";
 import { FakeChain, FakeTw } from "./fakes.js";
 
-export const T0 = 1_800_000_000_000;
+/** Close to real time: locally built txs carry real-time maxTime bounds. */
+export const T0 = Math.floor(Date.now() / 1000) * 1000;
 
 export function testDeps() {
   const clock = { t: T0, advance(ms: number) { this.t += ms; } };
