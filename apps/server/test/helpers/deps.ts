@@ -1,0 +1,39 @@
+import { Keypair } from "@stellar/stellar-sdk";
+import { openDb } from "../../src/db/client.js";
+import type { Deps } from "../../src/deps.js";
+import { seed, type HouseAddresses } from "../../src/seed.js";
+import { Deployer } from "../../src/services/deployer.js";
+import { KeyedMutex } from "../../src/services/locks.js";
+import { FakeChain, FakeTw } from "./fakes.js";
+
+export const T0 = 1_800_000_000_000;
+
+export function testDeps() {
+  const clock = { t: T0, advance(ms: number) { this.t += ms; } };
+  const house: Record<keyof HouseAddresses, Keypair> = {
+    marketBrief: Keypair.random(),
+    researcher: Keypair.random(),
+    translator: Keypair.random(),
+    factChecker: Keypair.random(),
+  };
+  const db = openDb(":memory:");
+  seed(db, {
+    marketBrief: house.marketBrief.publicKey(),
+    researcher: house.researcher.publicKey(),
+    translator: house.translator.publicKey(),
+    factChecker: house.factChecker.publicKey(),
+  }, T0);
+  const tw = new FakeTw();
+  const chain = new FakeChain();
+  const deps: Deps = {
+    db,
+    tw,
+    chain,
+    keys: { platform: Keypair.random(), admin: Keypair.random().publicKey(), arbiter: Keypair.random().publicKey(), treasury: Keypair.random() },
+    now: () => clock.t,
+  };
+  const mutex = new KeyedMutex();
+  const deployer = new Deployer(deps, mutex);
+  return { deps, tw, chain, clock, house, buyer: Keypair.random(), mutex, deployer };
+}
+export type TestDeps = ReturnType<typeof testDeps>;
