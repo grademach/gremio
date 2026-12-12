@@ -8,3 +8,6 @@ dist/
 *.sqlite-*
 data/
 .DS_Store
+.dev.vars*
+.cloudflare/
+.wrangler/
