@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "setup-accounts": "tsx setup-accounts.ts",
-    "tw-spike": "tsx tw-spike.ts"
+    "tw-spike": "tsx tw-spike.ts",
+    "tw-dispute": "tsx tw-dispute.ts",
+    "reflector-check": "tsx reflector-check.ts"
   },
   "dependencies": {
     "@gremio/core": "workspace:*",

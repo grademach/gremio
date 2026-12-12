@@ -59,3 +59,14 @@ export function releaseSplit(gross: Stroops, platformFeeBps: bigint = PLATFORM_F
 export function bpsToPercent(b: bigint): number {
   return Number(b) / 100;
 }
+
+/**
+ * Dispute resolution, as measured on testnet by scripts/tw-dispute (2026-12-09): TW deducts BOTH its
+ * 0.3% and the platform fee from resolve-dispute distributions, so refunding the whole escrow balance
+ * nets the buyer 97.7%. The arbiter then rebates the platform-fee share from the platform account,
+ * so a full refund ends at 99.7% (only TW's fee is lost).
+ */
+export function refundSplit(balance: Stroops, platformFeeBps: bigint = PLATFORM_FEE_BPS) {
+  const s = releaseSplit(balance, platformFeeBps);
+  return { resolvedNet: s.sellerNet, platformRebate: s.platformFee, buyerFinal: s.sellerNet + s.platformFee };
+}

@@ -10,7 +10,9 @@
     "test": "vitest run",
     "typecheck": "pnpm -r --parallel exec tsc -p .",
     "setup-accounts": "pnpm --filter @gremio/scripts setup-accounts",
-    "tw-spike": "pnpm --filter @gremio/scripts tw-spike"
+    "tw-spike": "pnpm --filter @gremio/scripts tw-spike",
+    "tw-dispute": "pnpm --filter @gremio/scripts tw-dispute",
+    "reflector-check": "pnpm --filter @gremio/scripts reflector-check"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
