@@ -21,7 +21,9 @@ export type ApiReason =
   | "TX_EXPIRED"
   | "BAD_SEQ"
   | "TX_FAILED"
-  | "TW_ERROR";
+  | "TW_ERROR"
+  /** A tx for this action was submitted and is still confirming. */
+  | "TX_IN_FLIGHT";
 
 export interface Envelope<T> {
   ok: boolean;

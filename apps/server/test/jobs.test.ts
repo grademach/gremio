@@ -64,3 +64,16 @@ describe("background jobs", () => {
     expect(orderView(t.deps, id)!.events.at(-1)?.kind).toBe("tx_failed");
   });
 });
+
+describe("lagging txs that never land", () => {
+  it("drops a lagging tx past its expiry so the order can expire", async () => {
+    const t = testDeps();
+    const id = await order(t);
+    await laggingFund(t, id);
+    t.clock.advance(10 * 60_000 + 1);
+    expect(await confirmLagging(t.deps)).toBe(1);
+    expect(orderView(t.deps, id)!.events.at(-1)?.kind).toBe("tx_dropped");
+    t.clock.advance(MIN30);
+    expect(expireUnfunded(t.deps)).toBe(1);
+  });
+});

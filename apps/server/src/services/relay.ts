@@ -41,3 +41,9 @@ export function checkSubmission(i: {
     return { ok: false, reasonCode: "STATE_CHANGED", message: `order is ${i.state}; ${i.action} is no longer allowed` };
   return { ok: true };
 }
+
+/** The tx's own maxTime in ms, or null when it has no upper time bound. After it, the tx can never land. */
+export function txMaxTimeMs(xdrB64: string): number | null {
+  const maxTime = Number(parseTx(xdrB64).timeBounds?.maxTime ?? 0);
+  return maxTime > 0 ? maxTime * 1000 : null;
+}

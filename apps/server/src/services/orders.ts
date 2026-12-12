@@ -60,6 +60,10 @@ export async function createOrder(
   if (!gig || !gig.active) return fail("NOT_FOUND", `no gig ${input.gigId}`);
   if (input.buyer === gig.seller) return fail("SELF_HIRE", "an agent cannot hire itself");
   const price = BigInt(gig.price);
+  // The only await in here. Everything after it (policy reads and the insert) runs synchronously,
+  // so concurrent hires can't both pass the budget and spend-cap checks.
+  if ((await deps.chain.balances(gig.seller)).usdc === null)
+    return fail("NO_USDC_TRUSTLINE", "the seller has no USDC trustline and could not be paid");
 
   let parent: OrderRow | undefined;
   if (input.parentOrderId) {
@@ -87,9 +91,6 @@ export async function createOrder(
     });
     if (!r.ok) return fail(r.reasonCode, r.message);
   }
-
-  if ((await deps.chain.balances(gig.seller)).usdc === null)
-    return fail("NO_USDC_TRUSTLINE", "the seller has no USDC trustline and could not be paid");
 
   const unfunded = db
     .select()

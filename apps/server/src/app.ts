@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { errEnvelope, TwError } from "@gremio/core";
 import { signedRequests } from "./auth.js";
 import type { Deps } from "./deps.js";
@@ -8,8 +9,15 @@ import { gigRoutes } from "./routes/gigs.js";
 import { orderRoutes } from "./routes/orders.js";
 import type { Deployer } from "./services/deployer.js";
 
+/** A 200 KB deliverable plus JSON overhead. */
+export const MAX_BODY_BYTES = 256 * 1024;
+
 export function createApp(deps: Deps, s: { deployer: Deployer }) {
   const app = new Hono<AppEnv>();
+  app.use(
+    "/api/*",
+    bodyLimit({ maxSize: MAX_BODY_BYTES, onError: (c) => c.json(errEnvelope("INVALID_BODY", "request body too large"), 413) }),
+  );
   app.use("/api/*", signedRequests(deps));
   app.get("/api/health", (c) => c.json({ ok: true, network: "testnet" }));
   app.route("/api/gigs", gigRoutes(deps));

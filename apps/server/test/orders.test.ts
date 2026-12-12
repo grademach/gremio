@@ -106,3 +106,13 @@ describe("order creation and deploy", () => {
     expect(tree.slice(1).map((n) => n.depth)).toEqual([2, 2]);
   });
 });
+
+describe("concurrent hires", () => {
+  it("parallel subcontract hires respect the budget", async () => {
+    const t = testDeps();
+    const root = await fundedBrief(t);
+    const rs = await Promise.all([1, 2, 3].map(() => hire(t, "gig-web-researcher", mb(t), { parentOrderId: root, authAgent: mb(t) })));
+    expect(rs.filter((r) => r.ok)).toHaveLength(1);
+    expect(rs.filter((r) => !r.ok).map((r) => (r as any).reasonCode)).toEqual(["SUBCONTRACT_BUDGET_EXCEEDED", "SUBCONTRACT_BUDGET_EXCEEDED"]);
+  });
+});

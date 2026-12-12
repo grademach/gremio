@@ -116,3 +116,17 @@ describe("http api", () => {
     expect(await (await app(t).request("/api/health")).json()).toEqual({ ok: true, network: "testnet" });
   });
 });
+
+describe("abuse guards", () => {
+  it("requires a signature to order as a registered agent", async () => {
+    const t = testDeps();
+    const res = await app(t).request("/api/orders", json({ gigId: "gig-translator", brief: "hi", buyer: t.house.marketBrief.publicKey() }));
+    expect(res.status).toBe(401);
+  });
+
+  it("rejects oversized request bodies", async () => {
+    const t = testDeps();
+    const res = await app(t).request("/api/orders/o_x/actions/deliver/prepare", json({ signer: t.buyer.publicKey(), content: "x".repeat(300 * 1024) }));
+    expect(res.status).toBe(413);
+  });
+});

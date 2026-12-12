@@ -40,6 +40,8 @@ export class FakeChain implements ChainPort {
   usdc = new Map<string, Stroops | null>();
   outcome = new Map<string, "FAILED" | "NOT_FOUND">();
   waits: string[] = [];
+  /** Simulated RPC latency per waitForTx call. */
+  delayMs = 0;
 
   async balances(address: string): Promise<Balances> {
     const usdc = this.usdc.has(address) ? this.usdc.get(address)! : toStroops(100);
@@ -47,6 +49,7 @@ export class FakeChain implements ChainPort {
   }
   async waitForTx(hash: string): Promise<TxOutcome> {
     this.waits.push(hash);
+    if (this.delayMs) await new Promise((r) => setTimeout(r, this.delayMs));
     const o = this.outcome.get(hash);
     if (o === "FAILED") return { status: "FAILED", ledger: 1, hash };
     if (o === "NOT_FOUND") return { status: "NOT_FOUND", hash };

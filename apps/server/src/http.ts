@@ -14,6 +14,7 @@ export function statusFor(reason: ApiReason): ContentfulStatusCode {
       return 404;
     case "STATE_CHANGED":
     case "NO_PENDING_TX":
+    case "TX_IN_FLIGHT":
       return 409;
     case "TW_ERROR":
       return 502;

@@ -7,6 +7,8 @@ import {
   USER_ACTIONS,
   type UserAction,
 } from "@gremio/core";
+import { eq } from "drizzle-orm";
+import { agents } from "../db/schema.js";
 import type { Deps } from "../deps.js";
 import { bodyJson, sendEnvelope, sendError, type AppEnv } from "../http.js";
 import { prepareAction, submitAction } from "../services/actions.js";
@@ -27,6 +29,8 @@ export function orderRoutes(deps: Deps, s: { deployer: Deployer }) {
       if (agent && b.buyer && b.buyer !== agent) return sendError(c, "UNAUTHORIZED", "buyer must be the signing agent");
       const buyer = agent ?? b.buyer;
       if (!buyer) return sendError(c, "INVALID_BODY", "buyer: required for unsigned requests");
+      if (!agent && deps.db.select().from(agents).where(eq(agents.address, buyer)).get())
+        return sendError(c, "UNAUTHORIZED", "orders for a registered agent must be signed by that agent");
       const r = await createOrder(deps, s.deployer, { gigId: b.gigId, brief: b.brief, buyer, parentOrderId: b.parentOrderId, authAgent: agent });
       return r.ok ? c.json({ order: r.value }, 201) : sendError(c, r.reasonCode, r.message);
     })

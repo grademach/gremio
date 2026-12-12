@@ -4,7 +4,8 @@ import { eq } from "drizzle-orm";
 import type { Keypair } from "@stellar/stellar-sdk";
 import { signXdr, toStroops, TwError, type UserAction } from "@gremio/core";
 import { deliverables, pendingTxs } from "../src/db/schema.js";
-import { prepareAction, submitAction } from "../src/services/actions.js";
+import { applyConfirmed, prepareAction, submitAction } from "../src/services/actions.js";
+import { confirmLagging } from "../src/services/jobs.js";
 import { createOrder, orderView } from "../src/services/orders.js";
 import { testDeps, type TestDeps } from "./helpers/deps.js";
 
@@ -119,5 +120,74 @@ describe("prepare and submit", () => {
     await act(t, id, "fund", t.buyer);
     expect((await prep(t, id, "dispute", t.house.translator)).error?.reasonCode).toBe("INVALID_BODY");
     expect(await act(t, id, "dispute", t.house.translator, { reason: "brief is impossible" })).toMatchObject({ ok: true, data: { state: "disputed" } });
+  });
+});
+
+describe("pending tx lifecycle (review fixes)", () => {
+  it("re-prepares deliver when the content changes", async () => {
+    const t = testDeps();
+    const id = await deployedOrder(t);
+    await act(t, id, "fund", t.buyer);
+    const a = await prep(t, id, "deliver", t.house.translator, { content: "junk" });
+    const b = await prep(t, id, "deliver", t.house.translator, { content: "hola" });
+    expect(b.data!.hash).not.toBe(a.data!.hash);
+    expect(JSON.parse((t.tw.last("changeMilestoneStatus") as any).updates[0].newEvidence).sha256).toBe(sha("hola"));
+    const c = await prep(t, id, "deliver", t.house.translator, { content: "hola" });
+    expect(c.data!.hash).toBe(b.data!.hash);
+  });
+
+  it("re-prepares dispute when the reason changes", async () => {
+    const t = testDeps();
+    const id = await deployedOrder(t);
+    await act(t, id, "fund", t.buyer);
+    const a = await prep(t, id, "dispute", t.buyer, { reason: "attacker text" });
+    const b = await prep(t, id, "dispute", t.buyer, { reason: "no delivery" });
+    expect(b.data!.hash).not.toBe(a.data!.hash);
+    expect((t.tw.last("dispute") as any).reason).toBe("no delivery");
+  });
+
+  it("refuses to re-prepare while a submit is confirming", async () => {
+    const t = testDeps();
+    const id = await deployedOrder(t);
+    const p = await prep(t, id, "fund", t.buyer);
+    t.chain.outcome.set(p.data!.hash, "NOT_FOUND");
+    await submitAction(t.deps, id, "fund", signXdr(p.data!.unsignedXdr, t.buyer));
+    const again = await prep(t, id, "fund", t.buyer);
+    expect(again).toMatchObject({ ok: false, transactionState: "lagging", error: { reasonCode: "TX_IN_FLIGHT" } });
+    expect(pending(t, id)[0]?.submittedHash).toBe(p.data!.hash);
+    expect(t.tw.count("fund")).toBe(1);
+  });
+
+  it("applies a confirmation once when the job races a submit", async () => {
+    const t = testDeps();
+    const id = await deployedOrder(t);
+    const p = await prep(t, id, "fund", t.buyer);
+    t.chain.delayMs = 20;
+    const submitting = submitAction(t.deps, id, "fund", signXdr(p.data!.unsignedXdr, t.buyer));
+    await new Promise((r) => setTimeout(r, 5)); // submit is now waiting on RPC with submittedHash set
+    const settled = await confirmLagging(t.deps);
+    expect(await submitting).toMatchObject({ ok: true, transactionState: "confirmed" });
+    expect(settled).toBe(0);
+    expect(orderView(t.deps, id)!.events.filter((e) => e.kind === "fund")).toHaveLength(1);
+  });
+
+  it("applyConfirmed is a no-op once applied", async () => {
+    const t = testDeps();
+    const id = await deployedOrder(t);
+    const p = await prep(t, id, "fund", t.buyer);
+    applyConfirmed(t.deps, id, "fund", p.data!.hash);
+    expect(() => applyConfirmed(t.deps, id, "fund", p.data!.hash)).not.toThrow();
+    expect(orderView(t.deps, id)!.state).toBe("funded");
+  });
+
+  it("stores the deliverable only once the delivery confirms", async () => {
+    const t = testDeps();
+    const id = await deployedOrder(t);
+    await act(t, id, "fund", t.buyer);
+    const p = await prep(t, id, "deliver", t.house.translator, { content: "hola" });
+    const stored = () => t.deps.db.select().from(deliverables).where(eq(deliverables.sha256, sha("hola"))).get();
+    expect(stored()).toBeUndefined();
+    await submitAction(t.deps, id, "deliver", signXdr(p.data!.unsignedXdr, t.house.translator));
+    expect(stored()?.content).toBe("hola");
   });
 });
