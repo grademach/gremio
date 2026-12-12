@@ -17,6 +17,7 @@ export function testDeps() {
     translator: Keypair.random(),
     factChecker: Keypair.random(),
   };
+  let wakes = 0;
   const db = openDb(":memory:");
   seed(db, {
     marketBrief: house.marketBrief.publicKey(),
@@ -33,8 +34,23 @@ export function testDeps() {
     keys: { platform: Keypair.random(), admin: Keypair.random().publicKey(), arbiter: Keypair.random().publicKey(), treasury: Keypair.random() },
     now: () => clock.t,
     mutex: new KeyedMutex(),
+    wake: () => {
+      wakes++;
+    },
   };
   const deployer = new Deployer(deps);
-  return { deps, tw, chain, clock, house, buyer: Keypair.random(), deployer };
+  return {
+    deps,
+    tw,
+    chain,
+    clock,
+    house,
+    buyer: Keypair.random(),
+    deployer,
+    /** How many times a service called deps.wake(). */
+    get wakes() {
+      return wakes;
+    },
+  };
 }
 export type TestDeps = ReturnType<typeof testDeps>;

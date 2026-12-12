@@ -3,7 +3,7 @@ import type { Balances, TwClient, TxOutcome } from "@gremio/core";
 import type { Db } from "./db/client.js";
 import type { KeyedMutex } from "./services/locks.js";
 
-/** Everything a service touches outside its own code. Tests pass fakes; index.ts passes the real things. */
+/** Everything a service touches outside its own code. Tests pass fakes; the Marketplace Durable Object passes the real things. */
 export type TwPort = Pick<TwClient, "deploy" | "fund" | "changeMilestoneStatus" | "approveAndRelease" | "dispute" | "send">;
 
 export interface ChainPort {
@@ -30,4 +30,6 @@ export interface Deps {
   now: () => number;
   /** One FIFO lock per key: the platform address for deploys, `order:<id>` for prepare/submit/jobs. */
   mutex: KeyedMutex;
+  /** Work is pending (a deploy, an expiry, a confirming tx): run a tick soon. */
+  wake: () => void;
 }

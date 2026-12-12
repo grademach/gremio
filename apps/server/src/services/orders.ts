@@ -121,6 +121,7 @@ export async function createOrder(
     .run();
   addEvent(deps, id, "created");
   deployer.enqueue(id);
+  deps.wake();
   return { ok: true, value: orderView(deps, id)! };
 }
 

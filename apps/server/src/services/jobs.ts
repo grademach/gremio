@@ -1,8 +1,9 @@
-import { and, eq, isNotNull, lte } from "drizzle-orm";
+import { and, asc, eq, isNotNull, lte } from "drizzle-orm";
 import { systemTransition, type OrderState, type UserAction } from "@gremio/core";
 import { orders, pendingTxs } from "../db/schema.js";
 import type { Deps } from "../deps.js";
 import { applyConfirmed } from "./actions.js";
+import type { Deployer } from "./deployer.js";
 import { addEvent } from "./orders.js";
 import { txMaxTimeMs } from "./relay.js";
 
@@ -75,21 +76,42 @@ export async function confirmLagging(deps: Deps): Promise<number> {
   return n;
 }
 
-/** Run both jobs on an interval, never overlapping. Returns a stop function. */
-export function startJobs(deps: Deps, intervalMs = 15_000): () => void {
-  let running = false;
-  const timer = setInterval(async () => {
-    if (running) return;
-    running = true;
-    try {
-      expireUnfunded(deps);
-      await confirmLagging(deps);
-    } catch (e) {
-      console.error("[jobs]", e);
-    } finally {
-      running = false;
-    }
-  }, intervalMs);
-  timer.unref();
-  return () => clearInterval(timer);
+/** How often the alarm comes back while anything is pending. */
+export const TICK_INTERVAL_MS = 15_000;
+
+async function step(name: string, fn: () => unknown): Promise<void> {
+  try {
+    await fn();
+  } catch (e) {
+    console.error(`[tick] ${name}:`, e);
+  }
+}
+
+/**
+ * One pass of background work, run from the Durable Object's alarm: finish deploys (including ones a
+ * previous instance started), expire unfunded orders, settle lagging submits. A failing step is
+ * logged and the rest still run. Returns when to run again, or null when nothing is pending.
+ */
+export async function tick(deps: Deps, deployer: Deployer): Promise<{ next: number | null }> {
+  await step("deploys", () => {
+    deployer.resume();
+    return deployer.idle();
+  });
+  await step("expiry", () => expireUnfunded(deps));
+  await step("lagging", () => confirmLagging(deps));
+
+  const now = deps.now();
+  const deploying = deps.db.select({ id: orders.id }).from(orders).where(eq(orders.state, "deploying")).get();
+  const lagging = deps.db.select({ id: pendingTxs.orderId }).from(pendingTxs).where(isNotNull(pendingTxs.submittedHash)).get();
+  const [soonest] = deps.db
+    .select({ expiresAt: orders.expiresAt })
+    .from(orders)
+    .where(and(eq(orders.state, "awaiting_funding"), isNotNull(orders.expiresAt)))
+    .orderBy(asc(orders.expiresAt))
+    .limit(1)
+    .all();
+  if (!deploying && !lagging && !soonest) return { next: null };
+  let next = now + TICK_INTERVAL_MS;
+  if (soonest?.expiresAt != null) next = Math.min(next, soonest.expiresAt);
+  return { next: Math.max(now, next) };
 }

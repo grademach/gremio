@@ -226,6 +226,7 @@ export function submitAction(deps: Deps, orderId: string, action: UserAction, si
       addEvent(deps, orderId, "tx_failed", p.hash, { action });
       return errEnvelope("TX_FAILED", `the ${action} transaction failed on-chain`, { retrySafe: true });
     }
+    deps.wake();
     return okEnvelope({ transactionState: "lagging", retrySafe: false, data: orderView(deps, orderId)! });
   });
 }
