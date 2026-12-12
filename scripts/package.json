@@ -7,7 +7,8 @@
     "setup-accounts": "tsx setup-accounts.ts",
     "tw-spike": "tsx tw-spike.ts",
     "tw-dispute": "tsx tw-dispute.ts",
-    "reflector-check": "tsx reflector-check.ts"
+    "reflector-check": "tsx reflector-check.ts",
+    "e2e-direct": "tsx e2e-direct.ts"
   },
   "dependencies": {
     "@gremio/core": "workspace:*",
