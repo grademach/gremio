@@ -1,0 +1,60 @@
+import { Hono } from "hono";
+import {
+  CreateOrderBodySchema,
+  ListOrdersQuerySchema,
+  PrepareBodySchema,
+  SubmitBodySchema,
+  USER_ACTIONS,
+  type UserAction,
+} from "@gremio/core";
+import type { Deps } from "../deps.js";
+import { bodyJson, sendEnvelope, sendError, type AppEnv } from "../http.js";
+import { prepareAction, submitAction } from "../services/actions.js";
+import type { Deployer } from "../services/deployer.js";
+import type { KeyedMutex } from "../services/locks.js";
+import { createOrder, listOrders, orderTree, orderView } from "../services/orders.js";
+
+const isAction = (a: string): a is UserAction => (USER_ACTIONS as readonly string[]).includes(a);
+const issues = (e: { issues: { path: PropertyKey[]; message: string }[] }) =>
+  e.issues.map((i) => `${i.path.map(String).join(".") || "body"}: ${i.message}`).join("; ");
+
+export function orderRoutes(deps: Deps, s: { deployer: Deployer; mutex: KeyedMutex }) {
+  return new Hono<AppEnv>()
+    .post("/", async (c) => {
+      const parsed = CreateOrderBodySchema.safeParse(bodyJson(c));
+      if (!parsed.success) return sendError(c, "INVALID_BODY", issues(parsed.error));
+      const b = parsed.data;
+      const agent = c.var.agent;
+      if (agent && b.buyer && b.buyer !== agent) return sendError(c, "UNAUTHORIZED", "buyer must be the signing agent");
+      const buyer = agent ?? b.buyer;
+      if (!buyer) return sendError(c, "INVALID_BODY", "buyer: required for unsigned requests");
+      const r = await createOrder(deps, s.deployer, { gigId: b.gigId, brief: b.brief, buyer, parentOrderId: b.parentOrderId, authAgent: agent });
+      return r.ok ? c.json({ order: r.value }, 201) : sendError(c, r.reasonCode, r.message);
+    })
+    .get("/", (c) => {
+      const q = ListOrdersQuerySchema.safeParse(c.req.query());
+      return q.success ? c.json(listOrders(deps, q.data)) : sendError(c, "INVALID_BODY", issues(q.error));
+    })
+    .get("/:id", (c) => {
+      const v = orderView(deps, c.req.param("id"));
+      return v ? c.json(v) : sendError(c, "NOT_FOUND", "no such order");
+    })
+    .get("/:id/tree", (c) => {
+      const t = orderTree(deps, c.req.param("id"));
+      return t ? c.json(t) : sendError(c, "NOT_FOUND", "no such order");
+    })
+    .post("/:id/actions/:action/prepare", async (c) => {
+      const action = c.req.param("action");
+      if (!isAction(action)) return sendError(c, "INVALID_BODY", `unknown action ${action}`);
+      const b = PrepareBodySchema.safeParse(bodyJson(c));
+      if (!b.success) return sendError(c, "INVALID_BODY", issues(b.error));
+      return sendEnvelope(c, await prepareAction(deps, c.req.param("id"), action, b.data));
+    })
+    .post("/:id/actions/:action/submit", async (c) => {
+      const action = c.req.param("action");
+      if (!isAction(action)) return sendError(c, "INVALID_BODY", `unknown action ${action}`);
+      const b = SubmitBodySchema.safeParse(bodyJson(c));
+      if (!b.success) return sendError(c, "INVALID_BODY", issues(b.error));
+      return sendEnvelope(c, await submitAction(deps, s.mutex, c.req.param("id"), action, b.data.signedXdr));
+    });
+}

@@ -10,6 +10,7 @@ import {
   okEnvelope,
   parseTx,
   requiredRoles,
+  toApiNumber,
   txHashHex,
   TwError,
   type Envelope,
@@ -67,7 +68,7 @@ export async function prepareAction(deps: Deps, orderId: string, action: UserAct
     case "fund": {
       const f = checkFunds((await deps.chain.balances(body.signer)).usdc, BigInt(o.price));
       if (!f.ok) return errEnvelope(f.reasonCode, f.message);
-      build = () => deps.tw.fund({ contractId, signer: body.signer, amount: Number(BigInt(o.price)) / 1e7 });
+      build = () => deps.tw.fund({ contractId, signer: body.signer, amount: toApiNumber(BigInt(o.price)) });
       break;
     }
     case "deliver": {
