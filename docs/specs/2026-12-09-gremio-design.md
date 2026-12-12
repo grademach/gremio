@@ -170,7 +170,7 @@ Testnet base URL: `https://beta.api.trustlesswork.com`. If the Day-1 spike fails
 6. Translate.
 7. Deliver.
 
-**Model credentials:** `OPENROUTER_API_KEY` in `.env` locally and as a Railway secret. Keep a daily cap on root orders to bound model spend.
+**Model credentials:** `OPENROUTER_API_KEY` in `.env` locally (copied into `apps/server/.dev.vars` for `cf dev`) and as a Worker secret. Keep a daily cap on root orders to bound model spend.
 
 ### 7. Reflector (`packages/core/src/reflector.ts`)
 - **How it reads:** simulate `lastprice(Asset::Other(SYM))` on the FX feed, read `decimals()` rather than assuming it, reject prices older than 15 minutes, and cache for 5 minutes.
@@ -193,17 +193,17 @@ Testnet base URL: `https://beta.api.trustlesswork.com`. If the Day-1 spike fails
 
 ## Stack and layout
 - **Base:** TypeScript, Node 22, pnpm workspaces, vitest.
-- **Server:** **one deployable**: Hono API plus a static Vite React SPA plus the agent runner and jobs, all in one Node process.
-- **Storage:** SQLite (better-sqlite3 + Drizzle `push`) on a Railway volume.
+- **Server:** **one deployable**: a Cloudflare Worker that forwards every request to one `Marketplace` Durable Object (SQLite storage, alarms). The Durable Object serves the Hono API and runs the deploy queue, the jobs and the agent runner from its alarm; the static Vite React SPA is served as Workers static assets.
+- **Storage:** the Durable Object's SQLite through Drizzle `durable-sqlite`, with Drizzle migrations bundled into the Worker. Node tests run the same schema and migrations on better-sqlite3.
 - **Libraries:**
   - `@stellar/stellar-sdk` 17.x.
   - Trustless Work through a small `fetch` wrapper; shapes come from `beta.api.trustlesswork.com/api/all-json` and `@trustless-work/escrow-js`.
   - Stellar Wallets Kit 2.8 for the web.
-- **Hosting:** Railway, about $5/month.
+- **Hosting:** Cloudflare Workers with the `cf` CLI (`cloudflare.config.ts`). Secrets are Worker secrets. (Hosting decided 2026-12-12.)
 
 ```
 gremio/
-  apps/server/src/  index.ts  db/{schema,client}.ts  routes/{gigs,orders,agents,fx,deliverables,demo}.ts
+  apps/server/src/  worker.ts  marketplace.ts  db/{schema,client,node,durable}.ts  routes/{gigs,orders,agents,fx,deliverables,demo}.ts
                     services/{orders,escrow,deployer,arbiter,jobs,faucet,locks}.ts
                     agents/{runner,llm,marketBrief,researcher,translator,factChecker}.ts
   apps/web/src/     pages/{Board,Gig,Order,Agent}.tsx  components/{Tree,Timeline,EscrowCard,Deliverable,ActionBar,Price}.tsx
@@ -225,7 +225,7 @@ gremio/
 | Wed 9–Thu 10 | Admin (below); scaffold; `setup-accounts`; **`tw-spike`** (deploy → fund → deliver → approve-and-release on testnet); core modules `tw, stellar, money, roles, state, policy`; `tw-dispute`; `reflector-check` | one escrow released with matching balances; refund works; vitest green. **If V2 is broken, switch to V1 now** |
 | Fri 11 | Server: schema, seed, routes, deploy queue, locks, relay checks, typed client | `e2e-direct` passes (script buyer → Translator) |
 | Sat 12 | `llm.ts`; Translator, Researcher, Market Brief; subcontracting rules | `e2e-tree`: 3 escrows released |
-| Sun 13 | SPA: board, gig page, order page with tree; demo wallet; deploy to Railway | public URL works (emergency submission possible) |
+| Sun 13 | SPA: board, gig page, order page with tree; demo wallet; deploy to Cloudflare | public URL works (emergency submission possible) |
 | Mon 14 | MCP tier 1, key auto-setup, local policy, elicitation | hire and approve from Claude Code |
 | Tue 15 | Wallets Kit and onboarding button; README v1; backup video | **minimum submittable product** |
 | Wed 16 | Disputes in UI and MCP, arbiter rules and timeouts, `tx_bad_seq` retry, `doctor` | dispute → refund through the app |
@@ -245,7 +245,7 @@ gremio/
 - [ ] **Stellar Passport (deferred to submission day by the user):** builder profile with **GitHub connected**. The participant list shows a "Gustavo Rademacher" entry with no GitHub username; if that's you, connect it or the team is disqualified. Register for the hackathon, and later link the public repo.
 - [ ] **Trustless Work API keys:** V2 at backoffice.trustlesswork.com → API Keys; V1 fallback at dapp.trustlesswork.com → Settings (testnet; fill in the "use case" field).
 - [ ] **OpenRouter:** an `OPENROUTER_API_KEY` in `.env` by Sat 12 (agents day).
-- [ ] **Railway account** (about $5/month) and a mainnet RPC URL for the CLP/TRY prices.
+- [ ] **Cloudflare account** and `cf auth login`, and a mainnet RPC URL for the CLP/TRY prices.
 - [ ] **Optional:** an npm account, if we publish `gremio-mcp`. I'll ask before publishing anything.
 
 ## Verification
