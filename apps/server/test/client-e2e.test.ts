@@ -5,7 +5,7 @@ import { createApp } from "../src/app.js";
 import { testDeps, type TestDeps } from "./helpers/deps.js";
 
 function clients(t: TestDeps) {
-  const app = createApp(t.deps, { deployer: t.deployer, mutex: t.mutex });
+  const app = createApp(t.deps, { deployer: t.deployer });
   const fetch = async (u: string, i?: RequestInit) => app.request(u, i);
   return {
     buyer: new GremioClient({ baseUrl: "http://gremio.test", keypair: t.buyer, fetch }),

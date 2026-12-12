@@ -32,9 +32,9 @@ export function testDeps() {
     chain,
     keys: { platform: Keypair.random(), admin: Keypair.random().publicKey(), arbiter: Keypair.random().publicKey(), treasury: Keypair.random() },
     now: () => clock.t,
+    mutex: new KeyedMutex(),
   };
-  const mutex = new KeyedMutex();
-  const deployer = new Deployer(deps, mutex);
-  return { deps, tw, chain, clock, house, buyer: Keypair.random(), mutex, deployer };
+  const deployer = new Deployer(deps);
+  return { deps, tw, chain, clock, house, buyer: Keypair.random(), deployer };
 }
 export type TestDeps = ReturnType<typeof testDeps>;

@@ -21,7 +21,7 @@ const prep = (t: TestDeps, id: string, action: UserAction, kp: Keypair, extra: {
 async function act(t: TestDeps, id: string, action: UserAction, kp: Keypair, extra: { content?: string; reason?: string } = {}) {
   const p = await prep(t, id, action, kp, extra);
   if (!p.ok) throw new Error(JSON.stringify(p.error));
-  return submitAction(t.deps, t.mutex, id, action, signXdr(p.data!.unsignedXdr, kp));
+  return submitAction(t.deps, id, action, signXdr(p.data!.unsignedXdr, kp));
 }
 const pending = (t: TestDeps, id: string) => t.deps.db.select().from(pendingTxs).where(eq(pendingTxs.orderId, id)).all();
 
@@ -92,7 +92,7 @@ describe("prepare and submit", () => {
     const id = await deployedOrder(t);
     const p = await prep(t, id, "fund", t.buyer);
     t.chain.outcome.set(p.data!.hash, "NOT_FOUND");
-    const r = await submitAction(t.deps, t.mutex, id, "fund", signXdr(p.data!.unsignedXdr, t.buyer));
+    const r = await submitAction(t.deps, id, "fund", signXdr(p.data!.unsignedXdr, t.buyer));
     expect(r).toMatchObject({ ok: true, transactionState: "lagging", retrySafe: false });
     expect(orderView(t.deps, id)!.state).toBe("awaiting_funding");
     expect(pending(t, id)[0]?.submittedHash).toBe(p.data!.hash);
@@ -105,8 +105,8 @@ describe("prepare and submit", () => {
     const signed = signXdr(p.data!.unsignedXdr, t.buyer);
     const sentBefore = t.tw.sent.length;
     const [a, b] = await Promise.all([
-      submitAction(t.deps, t.mutex, id, "fund", signed),
-      submitAction(t.deps, t.mutex, id, "fund", signed),
+      submitAction(t.deps, id, "fund", signed),
+      submitAction(t.deps, id, "fund", signed),
     ]);
     expect([a.transactionState, b.error?.reasonCode].sort()).toEqual(["NO_PENDING_TX", "confirmed"].sort());
     expect(t.tw.sent.length - sentBefore).toBe(1);

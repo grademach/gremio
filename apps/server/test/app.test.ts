@@ -9,7 +9,7 @@ import { prepareAction, submitAction } from "../src/services/actions.js";
 import { createOrder } from "../src/services/orders.js";
 import { testDeps, type TestDeps } from "./helpers/deps.js";
 
-const app = (t: TestDeps) => createApp(t.deps, { deployer: t.deployer, mutex: t.mutex });
+const app = (t: TestDeps) => createApp(t.deps, { deployer: t.deployer });
 const json = (body: unknown, headers: Record<string, string> = {}) => ({
   method: "POST",
   headers: { "content-type": "application/json", ...headers },
@@ -99,7 +99,7 @@ describe("http api", () => {
     await t.deployer.idle();
     for (const [action, kp, extra] of [["fund", t.buyer, {}], ["deliver", t.house.translator, { content: "<b>hola</b>" }]] as const) {
       const p = await prepareAction(t.deps, r.value.id, action, { signer: kp.publicKey(), ...extra });
-      await submitAction(t.deps, t.mutex, r.value.id, action, signXdr(p.data!.unsignedXdr, kp));
+      await submitAction(t.deps, r.value.id, action, signXdr(p.data!.unsignedXdr, kp));
     }
     const sha = createHash("sha256").update("<b>hola</b>").digest("hex");
     const res = await app(t).request(`/d/${sha}`);

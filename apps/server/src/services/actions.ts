@@ -24,7 +24,6 @@ import {
 } from "@gremio/core";
 import { deliverables, orders, pendingTxs, type OrderRow } from "../db/schema.js";
 import type { Deps } from "../deps.js";
-import type { KeyedMutex } from "./locks.js";
 import { addEvent, getOrderRow, orderView } from "./orders.js";
 import { checkSubmission, txExpiry } from "./relay.js";
 
@@ -154,8 +153,8 @@ export function applyConfirmed(deps: Deps, orderId: string, action: UserAction, 
 const BAD_SEQ_RE = /tx_bad_seq/i;
 
 /** Relay a signed tx after the relay checks, then let Soroban RPC decide whether it landed. */
-export function submitAction(deps: Deps, mutex: KeyedMutex, orderId: string, action: UserAction, signedXdr: string): Promise<Envelope<OrderView>> {
-  return mutex.run(`order:${orderId}`, async () => {
+export function submitAction(deps: Deps, orderId: string, action: UserAction, signedXdr: string): Promise<Envelope<OrderView>> {
+  return deps.mutex.run(`order:${orderId}`, async () => {
     const o = getOrderRow(deps, orderId);
     if (!o) return errEnvelope("NOT_FOUND", `no order ${orderId}`);
     const p = getPending(deps, orderId, action);

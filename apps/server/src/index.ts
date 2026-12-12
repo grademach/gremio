@@ -22,12 +22,12 @@ const deps: Deps = {
   chain: { balances, waitForTx },
   keys: cfg.keys,
   now: Date.now,
+  mutex: new KeyedMutex(),
 };
-const mutex = new KeyedMutex();
-const deployer = new Deployer(deps, mutex);
+const deployer = new Deployer(deps);
 deployer.resume();
 startJobs(deps);
 
-serve({ fetch: createApp(deps, { deployer, mutex }).fetch, port: cfg.port }, (info) => {
+serve({ fetch: createApp(deps, { deployer }).fetch, port: cfg.port }, (info) => {
   console.log(`gremio server listening on http://localhost:${info.port} (testnet, db ${cfg.dbPath})`);
 });

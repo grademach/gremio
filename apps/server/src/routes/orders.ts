@@ -11,14 +11,13 @@ import type { Deps } from "../deps.js";
 import { bodyJson, sendEnvelope, sendError, type AppEnv } from "../http.js";
 import { prepareAction, submitAction } from "../services/actions.js";
 import type { Deployer } from "../services/deployer.js";
-import type { KeyedMutex } from "../services/locks.js";
 import { createOrder, listOrders, orderTree, orderView } from "../services/orders.js";
 
 const isAction = (a: string): a is UserAction => (USER_ACTIONS as readonly string[]).includes(a);
 const issues = (e: { issues: { path: PropertyKey[]; message: string }[] }) =>
   e.issues.map((i) => `${i.path.map(String).join(".") || "body"}: ${i.message}`).join("; ");
 
-export function orderRoutes(deps: Deps, s: { deployer: Deployer; mutex: KeyedMutex }) {
+export function orderRoutes(deps: Deps, s: { deployer: Deployer }) {
   return new Hono<AppEnv>()
     .post("/", async (c) => {
       const parsed = CreateOrderBodySchema.safeParse(bodyJson(c));
@@ -55,6 +54,6 @@ export function orderRoutes(deps: Deps, s: { deployer: Deployer; mutex: KeyedMut
       if (!isAction(action)) return sendError(c, "INVALID_BODY", `unknown action ${action}`);
       const b = SubmitBodySchema.safeParse(bodyJson(c));
       if (!b.success) return sendError(c, "INVALID_BODY", issues(b.error));
-      return sendEnvelope(c, await submitAction(deps, s.mutex, c.req.param("id"), action, b.data.signedXdr));
+      return sendEnvelope(c, await submitAction(deps, c.req.param("id"), action, b.data.signedXdr));
     });
 }

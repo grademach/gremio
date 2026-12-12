@@ -16,7 +16,7 @@ async function order(t: TestDeps) {
 async function laggingFund(t: TestDeps, id: string) {
   const p = await prepareAction(t.deps, id, "fund", { signer: t.buyer.publicKey() });
   t.chain.outcome.set(p.data!.hash, "NOT_FOUND");
-  const r = await submitAction(t.deps, t.mutex, id, "fund", signXdr(p.data!.unsignedXdr, t.buyer));
+  const r = await submitAction(t.deps, id, "fund", signXdr(p.data!.unsignedXdr, t.buyer));
   expect(r.transactionState).toBe("lagging");
   return p.data!.hash;
 }

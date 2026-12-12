@@ -7,9 +7,8 @@ import { deliverableRoutes } from "./routes/deliverables.js";
 import { gigRoutes } from "./routes/gigs.js";
 import { orderRoutes } from "./routes/orders.js";
 import type { Deployer } from "./services/deployer.js";
-import type { KeyedMutex } from "./services/locks.js";
 
-export function createApp(deps: Deps, s: { deployer: Deployer; mutex: KeyedMutex }) {
+export function createApp(deps: Deps, s: { deployer: Deployer }) {
   const app = new Hono<AppEnv>();
   app.use("/api/*", signedRequests(deps));
   app.get("/api/health", (c) => c.json({ ok: true, network: "testnet" }));

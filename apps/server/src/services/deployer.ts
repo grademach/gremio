@@ -14,7 +14,6 @@ import {
 } from "@gremio/core";
 import { gigs, orders, type OrderRow } from "../db/schema.js";
 import type { Deps } from "../deps.js";
-import type { KeyedMutex } from "./locks.js";
 import { addEvent, chainOf, getOrderRow } from "./orders.js";
 
 export const DEPLOY_CONFIRM_TIMEOUT_MS = 60_000;
@@ -28,10 +27,7 @@ export class Deployer {
   private running = false;
   private waiters: (() => void)[] = [];
 
-  constructor(
-    private readonly deps: Deps,
-    private readonly mutex: KeyedMutex,
-  ) {}
+  constructor(private readonly deps: Deps) {}
 
   enqueue(orderId: string): void {
     if (!this.queue.includes(orderId)) this.queue.push(orderId);
@@ -54,7 +50,7 @@ export class Deployer {
     try {
       while (this.queue.length) {
         const id = this.queue.shift()!;
-        await this.mutex.run(this.deps.keys.platform.publicKey(), () => this.deploy(id));
+        await this.deps.mutex.run(this.deps.keys.platform.publicKey(), () => this.deploy(id));
       }
     } finally {
       this.running = false;
