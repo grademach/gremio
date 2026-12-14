@@ -24,7 +24,8 @@ export type Gig = z.infer<typeof GigSchema>;
 
 export const CreateOrderBodySchema = z.object({
   gigId: z.string().min(1),
-  brief: z.string().min(1).max(4000),
+  /** Long enough for a subcontract that carries the text to work on (a brief to translate). */
+  brief: z.string().min(1).max(16_000),
   buyer: StellarAddressSchema.optional(),
   parentOrderId: z.string().min(1).optional(),
 });

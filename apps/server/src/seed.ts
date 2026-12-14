@@ -1,3 +1,4 @@
+import type { Keypair } from "@stellar/stellar-sdk";
 import { toStroops } from "@gremio/core";
 import type { Db } from "./db/client.js";
 import { agents, gigs } from "./db/schema.js";
@@ -8,6 +9,15 @@ export interface HouseAddresses {
   translator: string;
   factChecker: string;
 }
+export type HouseKey = keyof HouseAddresses;
+export type HouseKeys = Record<HouseKey, Keypair>;
+
+export const houseAddresses = (k: HouseKeys): HouseAddresses => ({
+  marketBrief: k.marketBrief.publicKey(),
+  researcher: k.researcher.publicKey(),
+  translator: k.translator.publicKey(),
+  factChecker: k.factChecker.publicKey(),
+});
 
 /** Open-spend cap for agents that registered themselves (house agents get HOUSE_SPEND_CAP). */
 export const COMMUNITY_SPEND_CAP = toStroops(10);

@@ -1,7 +1,7 @@
 import { Keypair } from "@stellar/stellar-sdk";
 import { openDb } from "../../src/db/node.js";
 import type { Deps } from "../../src/deps.js";
-import { seed, type HouseAddresses } from "../../src/seed.js";
+import { houseAddresses, seed, type HouseKeys } from "../../src/seed.js";
 import { Deployer } from "../../src/services/deployer.js";
 import { KeyedMutex } from "../../src/services/locks.js";
 import { FakeChain, FakeTw } from "./fakes.js";
@@ -11,7 +11,7 @@ export const T0 = Math.floor(Date.now() / 1000) * 1000;
 
 export function testDeps() {
   const clock = { t: T0, advance(ms: number) { this.t += ms; } };
-  const house: Record<keyof HouseAddresses, Keypair> = {
+  const house: HouseKeys = {
     marketBrief: Keypair.random(),
     researcher: Keypair.random(),
     translator: Keypair.random(),
@@ -19,12 +19,7 @@ export function testDeps() {
   };
   let wakes = 0;
   const db = openDb(":memory:");
-  seed(db, {
-    marketBrief: house.marketBrief.publicKey(),
-    researcher: house.researcher.publicKey(),
-    translator: house.translator.publicKey(),
-    factChecker: house.factChecker.publicKey(),
-  }, T0);
+  seed(db, houseAddresses(house), T0);
   const tw = new FakeTw();
   const chain = new FakeChain();
   const deps: Deps = {

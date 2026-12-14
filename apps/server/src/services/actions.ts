@@ -182,6 +182,8 @@ export function applyConfirmed(deps: Deps, orderId: string, action: UserAction, 
     tx.delete(pendingTxs).where(and(eq(pendingTxs.orderId, orderId), eq(pendingTxs.action, action))).run();
   });
   addEvent(deps, orderId, action, hash);
+  // The other party (often a house agent) may have work now.
+  deps.wake();
   return true;
 }
 

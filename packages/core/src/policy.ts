@@ -18,6 +18,8 @@ export const LIMITS = {
   maxGigPrice: toStroops("50"),
   maxDeliverableBytes: 200 * 1024,
   unfundedExpiryMs: 30 * 60 * 1000,
+  /** Root orders accepted per rolling 24 h; bounds model spend (design doc, section 9). */
+  maxRootOrdersPerDay: 30,
 } as const;
 
 export type PolicyReason =
@@ -34,7 +36,8 @@ export type PolicyReason =
   | "TOO_MANY_UNFUNDED_ORDERS"
   | "TOO_MANY_GIGS"
   | "PRICE_OUT_OF_RANGE"
-  | "DELIVERABLE_TOO_LARGE";
+  | "DELIVERABLE_TOO_LARGE"
+  | "DAILY_CAP_REACHED";
 
 export type PolicyResult = { ok: true } | { ok: false; reasonCode: PolicyReason; message: string };
 
@@ -96,6 +99,13 @@ export function checkFunds(buyerUsdc: Stroops | null, amount: Stroops): PolicyRe
 export function checkNewOrder(buyerUnfundedCount: number): PolicyResult {
   return buyerUnfundedCount >= LIMITS.maxUnfundedPerBuyer
     ? deny("TOO_MANY_UNFUNDED_ORDERS", `at most ${LIMITS.maxUnfundedPerBuyer} unfunded orders per buyer`)
+    : OK;
+}
+
+/** Before a new root order: the marketplace-wide daily cap. Subcontracts don't count. */
+export function checkRootOrders(rootOrdersLast24h: number): PolicyResult {
+  return rootOrdersLast24h >= LIMITS.maxRootOrdersPerDay
+    ? deny("DAILY_CAP_REACHED", `the marketplace takes at most ${LIMITS.maxRootOrdersPerDay} new orders a day; try again tomorrow`)
     : OK;
 }
 

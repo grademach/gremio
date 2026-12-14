@@ -6,7 +6,7 @@ import { loadConfig } from "./config.js";
 import { openDurableDb } from "./db/durable.js";
 import type { Deps } from "./deps.js";
 import type { AppEnv } from "./http.js";
-import { seed } from "./seed.js";
+import { houseAddresses, seed } from "./seed.js";
 import { Deployer } from "./services/deployer.js";
 import { tick } from "./services/jobs.js";
 import { KeyedMutex } from "./services/locks.js";
@@ -31,7 +31,7 @@ export class Marketplace extends DurableObject<Env> {
     void ctx.blockConcurrencyWhile(async () => {
       const db = await openDurableDb(ctx.storage);
       const cfg = loadConfig(env as unknown as Record<string, string | undefined>);
-      seed(db, cfg.house, Date.now());
+      seed(db, houseAddresses(cfg.house), Date.now());
       this.deps = {
         db,
         tw: new TwClient(cfg.twApiKey),

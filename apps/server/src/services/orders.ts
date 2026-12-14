@@ -1,7 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
-import { and, asc, desc, eq, inArray, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, isNull, type SQL } from "drizzle-orm";
 import {
   checkNewOrder,
+  checkRootOrders,
+  LIMITS,
   checkSubcontract,
   explorerContract,
   explorerTx,
@@ -90,6 +92,17 @@ export async function createOrder(
       allowlist: agent?.allowlist ? (JSON.parse(agent.allowlist) as string[]) : null,
     });
     if (!r.ok) return fail(r.reasonCode, r.message);
+  }
+
+  if (!parent) {
+    const day = db
+      .select({ id: orders.id })
+      .from(orders)
+      .where(and(isNull(orders.parentId), gt(orders.createdAt, deps.now() - 24 * 60 * 60_000)))
+      .limit(LIMITS.maxRootOrdersPerDay)
+      .all().length;
+    const cap = checkRootOrders(day);
+    if (!cap.ok) return fail(cap.reasonCode, cap.message);
   }
 
   const unfunded = db

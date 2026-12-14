@@ -116,3 +116,34 @@ describe("concurrent hires", () => {
     expect(rs.filter((r) => !r.ok).map((r) => (r as any).reasonCode)).toEqual(["SUBCONTRACT_BUDGET_EXCEEDED", "SUBCONTRACT_BUDGET_EXCEEDED"]);
   });
 });
+
+describe("daily root-order cap", () => {
+  function insertRoots(t: TestDeps, n: number, at: number) {
+    for (let i = 0; i < n; i++) {
+      const id = `o_cap${at}_${i}`;
+      t.deps.db
+        .insert(orders)
+        .values({ id, rootId: id, parentId: null, depth: 1, gigId: "gig-translator", buyer: `GCAP${i}`, seller: t.house.translator.publicKey(), price: "10000000", state: "released", brief: "x", briefSha256: "x", createdAt: at, updatedAt: at })
+        .run();
+    }
+  }
+
+  it("the 31st root order in a day is refused", async () => {
+    const t = testDeps();
+    insertRoots(t, 30, T0 - 60 * 60_000);
+    expect(await hire(t, "gig-translator")).toMatchObject({ ok: false, reasonCode: "DAILY_CAP_REACHED" });
+  });
+
+  it("root orders older than 24 hours do not count", async () => {
+    const t = testDeps();
+    insertRoots(t, 30, T0 - 25 * 60 * 60_000);
+    expect((await hire(t, "gig-translator")).ok).toBe(true);
+  });
+
+  it("subcontracts do not count against the cap", async () => {
+    const t = testDeps();
+    const parent = await fundedBrief(t);
+    insertRoots(t, 30, T0 - 60 * 60_000);
+    expect((await hire(t, "gig-translator", mb(t), { parentOrderId: parent, authAgent: mb(t) })).ok).toBe(true);
+  });
+});

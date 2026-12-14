@@ -1,6 +1,7 @@
 import { Keypair } from "@stellar/stellar-sdk";
 import { describe, expect, it } from "vitest";
 import { loadConfig } from "../src/config.js";
+import { houseAddresses } from "../src/seed.js";
 
 const KEYS = ["PLATFORM", "ADMIN", "ARBITER", "TREASURY", "MARKET_BRIEF", "RESEARCHER", "TRANSLATOR", "FACT_CHECKER"];
 
@@ -16,7 +17,8 @@ describe("config", () => {
     const c = loadConfig(e);
     expect(c.twApiKey).toBe("tw-key");
     expect(c.keys.platform.secret()).toBe(e.GREMIO_PLATFORM_SECRET);
-    expect(c.house.translator).toBe(Keypair.fromSecret(e.GREMIO_TRANSLATOR_SECRET!).publicKey());
+    expect(c.house.translator.secret()).toBe(e.GREMIO_TRANSLATOR_SECRET);
+    expect(houseAddresses(c.house).marketBrief).toBe(Keypair.fromSecret(e.GREMIO_MARKET_BRIEF_SECRET!).publicKey());
     expect(c.openRouterApiKey).toBeUndefined();
     expect(c).not.toHaveProperty("port");
     expect(c).not.toHaveProperty("dbPath");

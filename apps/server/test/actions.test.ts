@@ -191,3 +191,13 @@ describe("pending tx lifecycle (review fixes)", () => {
     expect(stored()?.content).toBe("hola");
   });
 });
+
+describe("scheduler", () => {
+  it("a confirmed action wakes the scheduler", async () => {
+    const t = testDeps();
+    const id = await deployedOrder(t);
+    const before = t.wakes;
+    await act(t, id, "fund", t.buyer);
+    expect(t.wakes).toBeGreaterThan(before);
+  });
+});

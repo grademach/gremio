@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkDeliverable, checkFunds, checkGigListing, checkNewOrder, checkSubcontract, type SubcontractInput } from "../src/policy.js";
+import { checkDeliverable, checkFunds, checkGigListing, checkNewOrder, checkSubcontract, type SubcontractInput, checkRootOrders, LIMITS } from "../src/policy.js";
 import { toStroops as u } from "../src/money.js";
 
 const base = (): SubcontractInput => ({
@@ -77,5 +77,13 @@ describe("abuse limits", () => {
     expect(checkGigListing(0, u(50.0000001)).ok).toBe(false);
     expect(checkDeliverable(200 * 1024).ok).toBe(true);
     expect(checkDeliverable(200 * 1024 + 1).ok).toBe(false);
+  });
+});
+
+describe("daily root-order cap", () => {
+  it("allows 30 root orders a day", () => {
+    expect(checkRootOrders(29).ok).toBe(true);
+    expect(checkRootOrders(30)).toMatchObject({ ok: false, reasonCode: "DAILY_CAP_REACHED" });
+    expect(LIMITS.maxRootOrdersPerDay).toBe(30);
   });
 });

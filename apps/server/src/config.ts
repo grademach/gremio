@@ -1,12 +1,13 @@
 import { Keypair } from "@stellar/stellar-sdk";
 import type { ServerKeys } from "./deps.js";
-import type { HouseAddresses } from "./seed.js";
+import type { HouseKeys } from "./seed.js";
 
 export interface Config {
   twApiKey: string;
   openRouterApiKey: string | undefined;
   keys: ServerKeys;
-  house: HouseAddresses;
+  /** House agents sign their own requests and transactions. */
+  house: HouseKeys;
 }
 
 /**
@@ -30,10 +31,10 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
       treasury: kp("TREASURY"),
     },
     house: {
-      marketBrief: kp("MARKET_BRIEF").publicKey(),
-      researcher: kp("RESEARCHER").publicKey(),
-      translator: kp("TRANSLATOR").publicKey(),
-      factChecker: kp("FACT_CHECKER").publicKey(),
+      marketBrief: kp("MARKET_BRIEF"),
+      researcher: kp("RESEARCHER"),
+      translator: kp("TRANSLATOR"),
+      factChecker: kp("FACT_CHECKER"),
     },
   };
 }
