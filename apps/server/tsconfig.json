@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "noEmit": true, "allowImportingTsExtensions": true },
+  "compilerOptions": { "noEmit": true, "allowImportingTsExtensions": true, "jsx": "react-jsx" },
   "include": ["src", "test", "scripts", "drizzle.config.ts", "cloudflare.config.ts", "vite.config.ts", ".cloudflare/types"]
 }

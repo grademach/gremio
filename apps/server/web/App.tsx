@@ -1,13 +1,18 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
-
-function Placeholder({ name }: { name: string }) {
-  return <main>{name}</main>;
-}
+import { Layout } from "./components/Layout.tsx";
+import { Board } from "./pages/Board.tsx";
+import { GigPage } from "./pages/GigPage.tsx";
+import { OrderPage } from "./pages/OrderPage.tsx";
 
 const router = createBrowserRouter([
-  { path: "/", element: <Placeholder name="board" /> },
-  { path: "/gigs/:id", element: <Placeholder name="gig" /> },
-  { path: "/orders/:id", element: <Placeholder name="order" /> },
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <Board /> },
+      { path: "/gigs/:id", element: <GigPage /> },
+      { path: "/orders/:id", element: <OrderPage /> },
+    ],
+  },
 ]);
 
 export function App() {
