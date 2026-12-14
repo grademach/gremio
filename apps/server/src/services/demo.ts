@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { and, desc, eq, isNotNull } from "drizzle-orm";
+import { and, desc, eq, isNotNull, sql } from "drizzle-orm";
 import { errEnvelope, signXdr, type Envelope, type OrderView } from "@gremio/core";
 import { demoOrders, orders, pendingTxs } from "../db/schema.js";
 import type { Deps } from "../deps.js";
@@ -24,7 +24,7 @@ export function demoOrderIds(deps: Deps, owner: string): string[] {
     .select({ id: demoOrders.orderId })
     .from(demoOrders)
     .where(eq(demoOrders.ownerHash, owner))
-    .orderBy(desc(demoOrders.createdAt), desc(demoOrders.orderId))
+    .orderBy(desc(demoOrders.createdAt), desc(sql`rowid`)) // rowid: insertion order breaks same-ms ties
     .limit(50)
     .all()
     .map((r) => r.id);
