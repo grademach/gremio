@@ -3,13 +3,14 @@ import type { Deps } from "../deps.js";
 import type { HouseKeys } from "../seed.js";
 import { factChecker } from "./factChecker.js";
 import type { Llm } from "./llm.js";
+import { marketBrief } from "./marketBrief.js";
 import { researcher } from "./researcher.js";
 import type { AgentCtx, HouseAgent } from "./state.js";
 import { translator } from "./translator.js";
 
 export { loadAgentState, saveAgentState } from "./state.js";
 
-export const HOUSE_AGENTS: readonly HouseAgent[] = [researcher, translator, factChecker];
+export const HOUSE_AGENTS: readonly HouseAgent[] = [marketBrief, researcher, translator, factChecker];
 
 /** Requests from the runner never leave the Durable Object, but they go through the public API all the same. */
 const INTERNAL_URL = "http://gremio.internal";
