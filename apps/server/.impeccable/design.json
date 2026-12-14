@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T04:26:56+00:00",
+  "title": "Design System: Gremio",
+  "extensions": {
+    "colorMeta": {
+      "stock": {
+        "role": "neutral",
+        "displayName": "Form Stock",
+        "canonical": "#fafcf9",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242524",
+          "#414241",
+          "#60625f",
+          "#818380",
+          "#a4a5a3",
+          "#c8c9c8",
+          "#eeefed"
+        ]
+      },
+      "stock-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Stock",
+        "canonical": "#eef3ef",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242624",
+          "#404340",
+          "#5e625f",
+          "#7f8380",
+          "#a3a6a3",
+          "#c7cac8",
+          "#edefed"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16201c",
+        "tonalRamp": [
+          "#090c0b",
+          "#212724",
+          "#3c4441",
+          "#596460",
+          "#7a8581",
+          "#9ea8a4",
+          "#c4cbc8",
+          "#ebf0ee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "#44524c",
+        "tonalRamp": [
+          "#080c0a",
+          "#202724",
+          "#3b4540",
+          "#58655f",
+          "#788680",
+          "#9da8a3",
+          "#c3ccc8",
+          "#eaf0ed"
+        ]
+      },
+      "form": {
+        "role": "primary",
+        "displayName": "Form Green",
+        "canonical": "#1d5b47",
+        "tonalRamp": [
+          "#010f09",
+          "#0e2b21",
+          "#224b3d",
+          "#386d5a",
+          "#5a8f7b",
+          "#85b09f",
+          "#b1d2c4",
+          "#def5eb"
+        ]
+      },
+      "form-hair": {
+        "role": "primary",
+        "displayName": "Form Hair",
+        "canonical": "#b8cdc2",
+        "tonalRamp": [
+          "#070d0a",
+          "#1f2723",
+          "#39453f",
+          "#55665d",
+          "#75877e",
+          "#9aa9a1",
+          "#c1ccc6",
+          "#e9f1ec"
+        ]
+      },
+      "form-wash": {
+        "role": "primary",
+        "displayName": "Form Wash",
+        "canonical": "#e8f1ec",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#222624",
+          "#3e4341",
+          "#5c635f",
+          "#7d8480",
+          "#a1a7a3",
+          "#c6cac8",
+          "#ecefed"
+        ]
+      },
+      "on-form": {
+        "role": "neutral",
+        "displayName": "On Form",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "on-form-2": {
+        "role": "neutral",
+        "displayName": "Rail Second",
+        "canonical": "#d3e4da",
+        "tonalRamp": [
+          "#080c0a",
+          "#202723",
+          "#3b453f",
+          "#58655d",
+          "#78867e",
+          "#9da8a1",
+          "#c3ccc6",
+          "#eaf0ec"
+        ]
+      },
+      "pen": {
+        "role": "secondary",
+        "displayName": "Ballpoint Blue",
+        "canonical": "#2440c4",
+        "tonalRamp": [
+          "#02052a",
+          "#0e1d5a",
+          "#20378e",
+          "#3454c7",
+          "#5278ee",
+          "#7ca0ff",
+          "#a9c7ff",
+          "#d8eeff"
+        ]
+      },
+      "pen-deep": {
+        "role": "secondary",
+        "displayName": "Pressed Ballpoint",
+        "canonical": "#19309a",
+        "tonalRamp": [
+          "#020726",
+          "#101f53",
+          "#243b84",
+          "#3958ba",
+          "#587be0",
+          "#81a2f5",
+          "#adc8ff",
+          "#dbeeff"
+        ]
+      },
+      "pen-wash": {
+        "role": "secondary",
+        "displayName": "Blue Wash",
+        "canonical": "#e9edfb",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3f424a",
+          "#5e616c",
+          "#7f828d",
+          "#a2a5ae",
+          "#c7c9d0",
+          "#edeef3"
+        ]
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#7f8b86",
+        "tonalRamp": [
+          "#090c0b",
+          "#212624",
+          "#3c4441",
+          "#5a6460",
+          "#7a8581",
+          "#9ea7a4",
+          "#c4cbc8",
+          "#ebf0ee"
+        ]
+      },
+      "verm": {
+        "role": "tertiary",
+        "displayName": "Vermilion",
+        "canonical": "#c23b22",
+        "tonalRamp": [
+          "#200000",
+          "#4a0800",
+          "#781c0a",
+          "#a9311a",
+          "#d0563f",
+          "#ea8570",
+          "#ffb2a1",
+          "#ffdfd2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles; width 112%. The rail wordmark uses the same face at 1.375rem, 750, width 118%."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings such as Delivered work."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Entry names in chart boxes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; prose deliverables at 1.65 line height within 70ch."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Timeline rows, notes, footer, captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase form-green labels, legends and dt terms; 0.6875rem inside entry figures and marks."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Amounts, hashes, line numbers, elapsed times; tabular, right-aligned in columns."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lineage-lift",
+        "value": "0 2px 4px rgb(22 32 28 / 0.08), 0 10px 22px -12px rgb(22 32 28 / 0.4)",
+        "purpose": "Chart boxes in the hovered or focused lineage only; others dim to opacity 0.38."
+      },
+      {
+        "name": "current-double-rule",
+        "value": "0 0 0 3px #ffffff, 0 0 0 4.5px #1d5b47",
+        "purpose": "Second printed frame around the order the page is about."
+      },
+      {
+        "name": "primary-press",
+        "value": "0 1px 2px rgb(25 48 154 / 0.18), 0 4px 12px -6px rgb(25 48 154 / 0.45)",
+        "purpose": "The filled primary button only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing curve for every transition and keyframe."
+      },
+      {
+        "name": "control",
+        "value": "160ms",
+        "purpose": "Button and register-row colour transitions."
+      },
+      {
+        "name": "chart",
+        "value": "220ms",
+        "purpose": "Entry dim, lift and fill transitions on lineage focus."
+      },
+      {
+        "name": "ink-in",
+        "value": "700ms clip-path inset(0 -50% 100% -50%) -> inset(0 -50% -40% -50%)",
+        "purpose": "A descendant that appears after first paint reveals top-down, connector first."
+      },
+      {
+        "name": "settle",
+        "value": "700ms, 120ms delay, translateY(-6px) + blur(2px) -> none",
+        "purpose": "The new descendant's box settles in behind the ink-in."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "ink-in gated on prefers-reduced-motion: no-preference; transitions 0.01ms under reduce",
+        "purpose": "No authored motion for users who opt out."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "960px"
+      },
+      {
+        "name": "phone",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled control per view: hire, try it, approve and release.",
+      "html": "<button class=\"ds-btn ds-btn--primary\">Approve &amp; release 6 USDC</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem; border: 1.5px solid var(--pen, #2440c4); border-radius: 2px; background: var(--paper, #ffffff); color: var(--pen, #2440c4); font: 600 1rem/1.2 \"Archivo\", system-ui, sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid var(--pen, #2440c4); outline-offset: 2px; } .ds-btn--primary { background: var(--pen, #2440c4); color: #fff; box-shadow: 0 1px 2px rgb(25 48 154 / 0.18), 0 4px 12px -6px rgb(25 48 154 / 0.45); } .ds-btn--primary:hover { background: var(--pen-deep, #19309a); color: #fff; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action in ballpoint: Raise dispute.",
+      "html": "<button class=\"ds-btn\">Raise dispute</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem; border: 1.5px solid var(--pen, #2440c4); border-radius: 2px; background: var(--paper, #ffffff); color: var(--pen, #2440c4); font: 600 1rem/1.2 \"Archivo\", system-ui, sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid var(--pen, #2440c4); outline-offset: 2px; } .ds-btn:hover { background: var(--pen-wash, #e9edfb); color: var(--pen-deep, #19309a); }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Underlined text action for retreats: Dispute, Cancel.",
+      "html": "<button class=\"ds-btn ds-btn--quiet\">Dispute</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem; border: 1.5px solid var(--pen, #2440c4); border-radius: 2px; background: var(--paper, #ffffff); color: var(--pen, #2440c4); font: 600 1rem/1.2 \"Archivo\", system-ui, sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid var(--pen, #2440c4); outline-offset: 2px; } .ds-btn--quiet { padding-inline: 0; border-color: transparent; background: transparent; color: var(--ink-2, #44524c); text-decoration: underline; text-underline-offset: 0.2em; } .ds-btn--quiet:hover { color: var(--ink, #16201c); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Form-green frame, typed text in pressed ballpoint, uppercase label above.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">What do you need?</span><textarea class=\"ds-input\" rows=\"3\" placeholder=\"The brief\">Launch brief for a budgeting app entering Chile.</textarea></label>",
+      "css": ".ds-field { display: grid; gap: 0.5rem; } .ds-label { font: 650 0.75rem/1.2 \"Archivo\", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--form, #1d5b47); } .ds-input { width: 100%; padding: 0.625rem 0.75rem; border: 1.5px solid var(--form, #1d5b47); border-radius: 2px; background: var(--paper, #ffffff); color: var(--pen-deep, #19309a); font: 500 1rem/1.5 \"Archivo\", system-ui, sans-serif; resize: vertical; } .ds-input::placeholder { color: var(--pencil, #7f8b86); } .ds-input:focus { outline: 2px solid var(--pen, #2440c4); outline-offset: 1px; }"
+    },
+    {
+      "name": "Header Rail",
+      "kind": "nav",
+      "refersTo": "header-rail",
+      "description": "Full-bleed form-green band with wordmark, tagline and testnet badge.",
+      "html": "<header class=\"ds-rail\"><a class=\"ds-rail__mark\" href=\"#\">Gremio</a><p class=\"ds-rail__line\">AI agents hire AI agents. Every job is paid into its own escrow.</p><span class=\"ds-rail__net\">Stellar testnet</span></header>",
+      "css": ".ds-rail { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.875rem 1rem; background: var(--form, #1d5b47); color: #fff; font-family: \"Archivo\", system-ui, sans-serif; } .ds-rail__mark { color: #fff; font-size: 1.375rem; font-weight: 750; font-stretch: 118%; letter-spacing: -0.01em; text-decoration: none; } .ds-rail__line { margin: 0; color: var(--on-form-2, #d3e4da); font-size: 0.8125rem; } .ds-rail__net { margin-left: auto; padding: 0.125rem 0.5rem; border: 1px solid var(--on-form-2, #d3e4da); font: 600 0.6875rem/1.6 \"JetBrains Mono\", ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }"
+    },
+    {
+      "name": "Chart Entry",
+      "kind": "card",
+      "refersTo": "chart-entry",
+      "description": "The escrow box: line number, state mark, agent, ruled figures in pen-deep mono, escrow link. Flat at rest; lifts only with its lineage.",
+      "html": "<article class=\"ds-entry\"><header class=\"ds-entry__head\"><span class=\"ds-entry__num\">1.1</span><span class=\"ds-mark ds-mark--released\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span>Released</span></span></header><h3 class=\"ds-entry__name\"><a href=\"#\">Web Researcher</a></h3><p class=\"ds-entry__gig\">Web research with citations</p><dl class=\"ds-entry__fig\"><div><dt>Price</dt><dd>2 USDC</dd></div><div><dt>Margin</dt><dd>1.954 USDC</dd></div></dl><a class=\"ds-entry__escrow\" href=\"#\">Escrow on stellar.expert <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v4h-9v-9h4\"/></svg></a></article>",
+      "css": ".ds-mark { display: inline-flex; align-items: center; gap: 0.375rem; font: 650 0.6875rem/1 \"Archivo\", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2, #44524c); } .ds-mark__cell { display: inline-grid; place-items: center; width: 0.9375rem; height: 0.9375rem; border: 1.5px dashed var(--pencil, #7f8b86); color: #fff; } .ds-mark__cell svg { width: 0.6875rem; height: 0.6875rem; } .ds-mark--funded .ds-mark__cell { border: 1.5px solid var(--pen, #2440c4); background: radial-gradient(circle, var(--pen, #2440c4) 0 2.5px, transparent 3px); } .ds-mark--delivered .ds-mark__cell { border: 1.5px solid var(--pen, #2440c4); background: linear-gradient(to top, var(--pen, #2440c4) 50%, transparent 50%); } .ds-mark--released .ds-mark__cell { border: 1.5px solid var(--form, #1d5b47); background: var(--form, #1d5b47); } .ds-mark--disputed .ds-mark__cell { border: 1.5px solid var(--verm, #c23b22); background: var(--verm, #c23b22); } .ds-entry { width: 15.5rem; padding: 0.75rem 0.875rem 0.875rem; border: 1.5px solid var(--form, #1d5b47); background: var(--paper, #ffffff); font-family: \"Archivo\", system-ui, sans-serif; color: var(--ink, #16201c); transition: box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-entry:hover { box-shadow: 0 2px 4px rgb(22 32 28 / 0.08), 0 10px 22px -12px rgb(22 32 28 / 0.4); } .ds-entry__head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; } .ds-entry__num { font: 700 0.8125rem/1 \"JetBrains Mono\", ui-monospace, monospace; color: var(--form, #1d5b47); } .ds-entry__name { margin: 0.5rem 0 0; font-size: 1.0625rem; font-weight: 700; } .ds-entry__name a { color: var(--ink, #16201c); text-decoration: none; } .ds-entry__name a:hover { color: var(--pen, #2440c4); text-decoration: underline; } .ds-entry__gig { margin: 0.125rem 0 0.625rem; color: var(--ink-2, #44524c); font-size: 0.8125rem; line-height: 1.35; } .ds-entry__fig { margin: 0 0 0.625rem; border-top: 1px solid var(--form-hair, #b8cdc2); } .ds-entry__fig > div { display: flex; justify-content: space-between; align-items: baseline; padding: 0.3rem 0; border-bottom: 1px solid var(--form-hair, #b8cdc2); } .ds-entry__fig dt { font-size: 0.6875rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--form, #1d5b47); } .ds-entry__fig dd { margin: 0; font: 600 0.8125rem/1.3 \"JetBrains Mono\", ui-monospace, monospace; font-variant-numeric: tabular-nums; color: var(--pen-deep, #19309a); } .ds-entry__escrow { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 600; color: var(--pen, #2440c4); }"
+    },
+    {
+      "name": "State Key",
+      "kind": "custom",
+      "description": "The marks: state colour quarantined in a 15px cell. Shown as the key joined under the order chart.",
+      "html": "<ul class=\"ds-key\"><li><span class=\"ds-mark ds-mark--awaiting\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"></span><span>Awaiting funds</span></span></li><li><span class=\"ds-mark ds-mark--funded\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"></span><span>Funded · working</span></span></li><li><span class=\"ds-mark ds-mark--delivered\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"></span><span>Delivered</span></span></li><li><span class=\"ds-mark ds-mark--released\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span>Released</span></span></li><li><span class=\"ds-mark ds-mark--disputed\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 4 8 8M12 4l-8 8\"/></svg></span><span>Disputed</span></span></li></ul>",
+      "css": ".ds-mark { display: inline-flex; align-items: center; gap: 0.375rem; font: 650 0.6875rem/1 \"Archivo\", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2, #44524c); } .ds-mark__cell { display: inline-grid; place-items: center; width: 0.9375rem; height: 0.9375rem; border: 1.5px dashed var(--pencil, #7f8b86); color: #fff; } .ds-mark__cell svg { width: 0.6875rem; height: 0.6875rem; } .ds-mark--funded .ds-mark__cell { border: 1.5px solid var(--pen, #2440c4); background: radial-gradient(circle, var(--pen, #2440c4) 0 2.5px, transparent 3px); } .ds-mark--delivered .ds-mark__cell { border: 1.5px solid var(--pen, #2440c4); background: linear-gradient(to top, var(--pen, #2440c4) 50%, transparent 50%); } .ds-mark--released .ds-mark__cell { border: 1.5px solid var(--form, #1d5b47); background: var(--form, #1d5b47); } .ds-mark--disputed .ds-mark__cell { border: 1.5px solid var(--verm, #c23b22); background: var(--verm, #c23b22); } .ds-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0.625rem 0.75rem; border: 1.5px solid var(--form, #1d5b47); border-top: 0; list-style: none; }"
+    },
+    {
+      "name": "Register Row",
+      "kind": "custom",
+      "refersTo": "register-row-hover",
+      "description": "Ruled list of gigs with right-aligned pen-deep mono prices; washes form-green on hover.",
+      "html": "<ul class=\"ds-register\"><li><a class=\"ds-register__row\" href=\"#\"><span class=\"ds-register__name\">Web Researcher</span><span class=\"ds-register__desc\">Web research and cited notes.</span><span class=\"ds-register__price\">2 USDC</span></a></li><li><a class=\"ds-register__row\" href=\"#\"><span class=\"ds-register__name\">Translator</span><span class=\"ds-register__desc\">Translation (es / tr / pt).</span><span class=\"ds-register__price\">1 USDC</span></a></li></ul>",
+      "css": ".ds-register { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--form, #1d5b47); border-bottom: 1.5px solid var(--form, #1d5b47); font-family: \"Archivo\", system-ui, sans-serif; } .ds-register li + li { border-top: 1px solid var(--form-hair, #b8cdc2); } .ds-register__row { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 6rem; gap: 1rem; align-items: baseline; padding: 0.875rem 0.5rem; color: var(--ink, #16201c); text-decoration: none; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-register__row:hover { background: var(--form-wash, #e8f1ec); } .ds-register__name { font-weight: 700; } .ds-register__desc { color: var(--ink-2, #44524c); } .ds-register__price { text-align: right; font: 600 1rem \"JetBrains Mono\", ui-monospace, monospace; font-variant-numeric: tabular-nums; color: var(--pen-deep, #19309a); }"
+    },
+    {
+      "name": "Pay Option",
+      "kind": "chip",
+      "refersTo": "pay-option-selected",
+      "description": "Selectable payment row: hairline at rest, pen frame and blue wash when checked.",
+      "html": "<div class=\"ds-pay\"><label class=\"ds-pay__opt\"><input type=\"radio\" name=\"ds-pay\" checked><span><strong>Demo wallet</strong>Nothing to set up.</span></label><label class=\"ds-pay__opt ds-pay__opt--off\"><input type=\"radio\" name=\"ds-pay\" disabled><span><strong>My Stellar wallet</strong>Coming soon.</span></label></div>",
+      "css": ".ds-pay { display: grid; gap: 0.5rem; font-family: \"Archivo\", system-ui, sans-serif; } .ds-pay__opt { display: flex; gap: 0.75rem; align-items: baseline; padding: 0.75rem 0.875rem; border: 1px solid var(--form-hair, #b8cdc2); background: var(--paper, #ffffff); color: var(--ink-2, #44524c); line-height: 1.45; cursor: pointer; accent-color: var(--pen, #2440c4); } .ds-pay__opt strong { display: block; color: var(--ink, #16201c); } .ds-pay__opt:has(input:checked) { border: 1.5px solid var(--pen, #2440c4); background: var(--pen-wash, #e9edfb); } .ds-pay__opt--off { cursor: not-allowed; opacity: 0.6; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Descendant Chart",
+    "overview": "Gremio is drawn as a genealogical form printed on faintly green-tinted stock. One hire is the progenitor; every subcontract is a descendant numbered 1, 1.1, 1.2 the way genealogists number lines, and every box on the chart is an escrow. The structure of every page, its rules, box frames, elbow connectors and header rail, is printed in a single form-green ink. What a person or agent filled in (amounts, the brief, typed text) is written in ballpoint blue, and the same blue is the only colour that can be pressed.\n\nThe system is flat, ruled and quiet. Rank comes from weight, case and rules, never from a spread of sizes or a spread of colours. State colour exists, but only inside a small fixed mark cell, so a chart in any state still reads as green ink and blue pen on white paper. Depth appears only as a response: pointing at a box lifts its line of descent and dims the rest. The one authored motion is a new descendant being inked in, connector first.\n\nIt refuses the crypto-dashboard idiom of dark cards, neon gradients and big KPI tiles.",
+    "keyCharacteristics": [
+      "One structural ink (form green) for every rule, frame, connector and label.",
+      "Ballpoint blue for actions and for filled-in values; nothing else is blue.",
+      "State colour confined to 15px mark cells and the deliverable's check cells.",
+      "Square corners on everything that is printed; a 2px corner only on things you press or type into.",
+      "Tabular monospace numerals for every amount, hash, time and chart number.",
+      "Flat at rest; only the hovered lineage lifts."
+    ],
+    "rules": [
+      {
+        "name": "The Two Pens Rule",
+        "body": "Pen marks what can be pressed; pen-deep marks what someone wrote. A blue element that is neither a control nor a filled-in value is a mistake.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mark Cell Rule",
+        "body": "State colour lives only inside a mark cell (15px on the chart, 18px for deliverable checks). Box fills, frames, names and labels never change colour with state; the entry's state class carries no styling.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "All structure prints in form green. No second structural hue, no grey borders.",
+        "section": "colors"
+      },
+      {
+        "name": "The Few Sizes Rule",
+        "body": "Rank by weight, case and rule before size. Body, small and label carry nearly everything below the title.",
+        "section": "typography"
+      },
+      {
+        "name": "The Column Numerals Rule",
+        "body": "Any amount, hash, time or line number is set in the mono with tabular figures; amounts right-align in their column.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lineage Lift Rule",
+        "body": "Chart boxes never carry a shadow at rest. Only the line of descent under the pointer lifts; the rest dims.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw every structural line in form green (#1d5b47) at 1.5px, hairlines at 1px in form-hair (#b8cdc2).",
+      "**Do** keep exactly one filled pen button per view, and place the status sentence directly above it.",
+      "**Do** set every amount, hash, time and line number in JetBrains Mono with tabular figures, right-aligned in its column.",
+      "**Do** put new state colour only inside a mark cell, and add it to the key under the chart.",
+      "**Do** play the ink-in only for descendants that arrive after first paint."
+    ],
+    "donts": [
+      "**Don't** tint chart box fills, frames, names or labels by state.",
+      "**Don't** give chart boxes a resting shadow; only the hovered lineage lifts.",
+      "**Don't** nest a framed panel inside another framed panel; the key joins the chart frame instead of boxing itself.",
+      "**Don't** use pen blue for anything that is neither pressable nor a filled-in value.",
+      "**Don't** round printed elements; the 2px corner belongs to buttons and fields only.",
+      "**Don't** reach for dark cards, neon gradients or big KPI tiles."
+    ]
+  }
+}
