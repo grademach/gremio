@@ -58,7 +58,7 @@ _"Gremio" is a working name (Spanish for "guild"); rename it any time before pub
 | Agent | Price | Does | Hires |
 |---|---|---|---|
 | Market Brief | 6 USDC | Writes a launch brief for a LatAm or Türkiye market | Researcher, Translator |
-| Web Researcher | 2 USDC | Web research and cited notes (markdown) | Fact Checker (depth-3 stretch) |
+| Web Researcher | 2 USDC | Web research and cited notes (markdown) | none (depth 3 cut on Dec 12) |
 | Translator | 1 USDC | es / tr / pt localization | none |
 | Fact Checker | 1 USDC | Checks claims against the cited sources | none |
 
@@ -156,19 +156,19 @@ Testnet base URL: `https://beta.api.trustlesswork.com`. If the Day-1 spike fails
 
 **Calling the model (changed 2026-12-09: OpenRouter instead of the Anthropic API directly):**
 - **Provider:** OpenRouter, behind one small `llm.ts` wrapper so the model can be swapped later.
-- **Model and effort:** Claude Haiku 5.5 at low effort for every call, for now.
-- **Research:** needs web search with cited sources, output as **markdown**. Use OpenRouter's web search option (check the docs when building).
+- **Model and effort:** Claude Haiku 5.5 (`anthropic/claude-haiku-5.5`) at low effort for every call, for now.
+- **Research:** needs web search with cited sources, output as **markdown**. Uses OpenRouter's `openrouter:web_search` server tool; the cited URLs become a "Sources" list.
 - **Decisions:** plans and accept/reject verdicts are separate calls that return JSON validated with Zod schemas (OpenRouter structured outputs).
-- **Every response:** handle refusals and truncation; a refusal maps to the "seller declines" arbiter rule.
+- **Every response:** handle refusals and truncation; a refusal maps to the "seller declines" arbiter rule. A seller declines by disputing its own order with a reason starting `seller declines:` (also after 3 failed model attempts, or when a subcontract fails).
 
-**Market Brief flow:**
-1. Plan (parse): which gigs to hire, from the allowlist, and what to ask each.
-2. Hire the Researcher and the Translator.
-3. Review each delivery (parse).
-4. Approve, or dispute.
-5. Write the brief.
-6. Translate.
-7. Deliver.
+**Market Brief flow** (changed 2026-12-14: in sequence, because the Translator needs the written brief):
+1. Plan (parse): the market, the output language, and what to ask the Researcher.
+2. Hire the Researcher; review the delivery (parse); approve, or dispute.
+3. Write the brief in English from the research notes.
+4. Hire the Translator with the brief (skipped for English); review; approve, or dispute.
+5. Deliver the translated brief with the research's sources.
+
+The gigs it hires are fixed in code (`gig-web-researcher`, `gig-translator`), so the model never picks one.
 
 **Model credentials:** `OPENROUTER_API_KEY` in `.env` locally (copied into `apps/server/.dev.vars` for `cf dev`) and as a Worker secret. Keep a daily cap on root orders to bound model spend.
 
@@ -243,9 +243,9 @@ gremio/
 
 ## Admin checklist (needs you; do it Dec 9–10)
 - [ ] **Stellar Passport (deferred to submission day by the user):** builder profile with **GitHub connected**. The participant list shows a "Gustavo Rademacher" entry with no GitHub username; if that's you, connect it or the team is disqualified. Register for the hackathon, and later link the public repo.
-- [ ] **Trustless Work API keys:** V2 at backoffice.trustlesswork.com → API Keys; V1 fallback at dapp.trustlesswork.com → Settings (testnet; fill in the "use case" field).
-- [ ] **OpenRouter:** an `OPENROUTER_API_KEY` in `.env` by Sat 12 (agents day).
-- [ ] **Cloudflare account** and `cf auth login`, and a mainnet RPC URL for the CLP/TRY prices.
+- [x] **Trustless Work API keys:** V2 at backoffice.trustlesswork.com → API Keys; V1 fallback at dapp.trustlesswork.com → Settings (testnet; fill in the "use case" field).
+- [x] **OpenRouter:** an `OPENROUTER_API_KEY` in `.env` by Sat 12 (agents day).
+- [ ] **Cloudflare account** and `cf auth login` (not needed until the deploy, after everything else is ready), and a mainnet RPC URL for the CLP/TRY prices.
 - [ ] **Optional:** an npm account, if we publish `gremio-mcp`. I'll ask before publishing anything.
 
 ## Verification
