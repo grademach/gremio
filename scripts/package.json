@@ -9,11 +9,13 @@
     "tw-dispute": "tsx tw-dispute.ts",
     "reflector-check": "tsx reflector-check.ts",
     "e2e-direct": "tsx e2e-direct.ts",
-    "e2e-tree": "tsx e2e-tree.ts"
+    "e2e-tree": "tsx e2e-tree.ts",
+    "mcp-smoke": "tsx mcp-smoke.ts"
   },
   "dependencies": {
     "@gremio/core": "workspace:*",
     "@stellar/stellar-sdk": "^17.5.0",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "@modelcontextprotocol/client": "2.5.0"
   }
 }

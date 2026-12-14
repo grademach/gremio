@@ -15,7 +15,9 @@
     "reflector-check": "pnpm --filter @gremio/scripts reflector-check",
     "server": "pnpm --filter @gremio/server dev",
     "e2e-direct": "pnpm --filter @gremio/scripts e2e-direct",
-    "e2e-tree": "pnpm --filter @gremio/scripts e2e-tree"
+    "e2e-tree": "pnpm --filter @gremio/scripts e2e-tree",
+    "mcp:build": "pnpm --filter gremio-mcp build",
+    "mcp-smoke": "pnpm mcp:build && pnpm --filter @gremio/scripts mcp-smoke"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
