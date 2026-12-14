@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { loadAgentState } from "../src/agents/runner.js";
 import { ATTEMPTS, RETRY_DELAY_MS } from "../src/agents/worker.js";
+import { MIN_OUTPUT_BUDGET } from "../src/agents/llm.js";
 import { testDeps } from "./helpers/deps.js";
 import { agentWorld, FakeLlm } from "./helpers/llm.js";
 
@@ -60,6 +61,17 @@ describe("leaf agents", () => {
     expect(llm.count("text")).toBe(ATTEMPTS);
     expect((await w.buyer.getOrder(id)).state).toBe("disputed");
     expect((t.tw.last("dispute") as { reason: string }).reason).toMatch(/^seller declines: .*ran out of tokens/);
+    expect(loadAgentState<{ step: string; why?: string }>(t.deps, id)).toEqual({ step: "declined", why: "the model ran out of tokens" });
+  });
+
+  it("every model call leaves room for reasoning tokens", async () => {
+    const t = testDeps();
+    const llm = new FakeLlm();
+    const w = agentWorld(t, llm);
+    for (const gig of ["gig-web-researcher", "gig-translator", "gig-fact-checker"]) await w.funded(gig, "Do it.");
+    await w.settle();
+    expect(llm.count("text")).toBe(3);
+    for (const c of llm.calls) expect((c as { maxTokens?: number }).maxTokens).toBeGreaterThanOrEqual(MIN_OUTPUT_BUDGET);
   });
 
   it("run reports busy only while house agents hold funded orders", async () => {

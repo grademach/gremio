@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
 import { orders } from "../src/db/schema.js";
-import type { LlmText } from "../src/agents/llm.js";
+import { MIN_OUTPUT_BUDGET, type LlmText } from "../src/agents/llm.js";
 import { loadAgentState, saveAgentState } from "../src/agents/runner.js";
 import { testDeps, type TestDeps } from "./helpers/deps.js";
 import { agentWorld, FakeLlm } from "./helpers/llm.js";
@@ -32,7 +32,8 @@ const BRIEF = "Launch brief for a personal budgeting app entering Chile. Write i
 describe("Market Brief", () => {
   it("delivers a translated brief from two paid subcontracts", async () => {
     const t = testDeps();
-    const w = agentWorld(t, scriptedLlm());
+    const llm = scriptedLlm();
+    const w = agentWorld(t, llm);
     const id = await w.funded("gig-market-brief", BRIEF);
     await w.settle();
 
@@ -55,6 +56,8 @@ describe("Market Brief", () => {
     expect(tr).toMatch(/^Translate this market launch brief into Spanish\./);
     expect(tr).toContain("DRAFT in English");
     expect(loadAgentState<{ step: string }>(t.deps, id)?.step).toBe("done");
+    const mbCalls = llm.calls.filter((c) => !(c.kind === "text" && (c.webSearch || c.system.includes("Translator agent"))));
+    expect(mbCalls.map((c) => (c as { maxTokens?: number }).maxTokens ?? MIN_OUTPUT_BUDGET).every((m) => m >= MIN_OUTPUT_BUDGET)).toBe(true);
   });
 
   it("an English brief skips the Translator", async () => {

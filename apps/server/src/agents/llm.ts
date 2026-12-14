@@ -18,7 +18,12 @@ export interface Llm {
 export const LLM_MODEL = "anthropic/claude-haiku-5.5";
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 const TIMEOUT_MS = 90_000;
-const DEFAULT_MAX_TOKENS = 2_000;
+/**
+ * Reasoning tokens count against max_tokens. A web-search answer on a broad brief used ~1_100 reasoning
+ * plus ~2_500 answer tokens, and with 3_000 it came back truncated every time. Every call gets at least this.
+ */
+export const MIN_OUTPUT_BUDGET = 8_000;
+const DEFAULT_MAX_TOKENS = MIN_OUTPUT_BUDGET;
 const WEB_RESULTS = 5;
 
 interface Completion {

@@ -22,8 +22,8 @@ export async function decline(ctx: AgentCtx, orderId: string, why: string): Prom
 type LeafState =
   | { step: "work"; attempts: number; retryAt?: number }
   | { step: "deliver"; attempts: number; content: string }
-  | { step: "decline"; why: string }
-  | { step: "done" | "declined" };
+  | { step: "decline" | "declined"; why: string }
+  | { step: "done" };
 
 /** A one-step agent: the model produces the deliverable from the brief, the agent delivers it. */
 export function leafAgent(key: HouseKey, gigId: string, produce: (llm: Llm, brief: string) => Promise<LlmText>): HouseAgent {
@@ -38,6 +38,7 @@ export function leafAgent(key: HouseKey, gigId: string, produce: (llm: Llm, brie
       if (s.step === "work") {
         if (s.retryAt && deps.now() < s.retryAt) return;
         const r = await produce(ctx.llm, order.brief);
+        if (!r.ok) console.warn(`[agent] ${key} ${order.id}: model ${r.kind}: ${r.message}`);
         if (r.ok) save({ step: "deliver", attempts: 0, content: r.text });
         else if (r.kind === "refused" || s.attempts + 1 >= ATTEMPTS) save({ step: "decline", why: r.message });
         else return save({ step: "work", attempts: s.attempts + 1, retryAt: deps.now() + RETRY_DELAY_MS });
@@ -49,7 +50,7 @@ export function leafAgent(key: HouseKey, gigId: string, produce: (llm: Llm, brie
         const permanent = r.error?.reasonCode === "DELIVERABLE_TOO_LARGE" || s.attempts + 1 >= ATTEMPTS;
         save(permanent ? { step: "decline", why: r.error?.message ?? "could not deliver" } : { ...s, attempts: s.attempts + 1 });
       }
-      if (s.step === "decline" && (await decline(ctx, order.id, s.why))) save({ step: "declined" });
+      if (s.step === "decline" && (await decline(ctx, order.id, s.why))) save({ step: "declined", why: s.why });
     },
   };
 }

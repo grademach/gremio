@@ -24,7 +24,7 @@ const PLANNER = `You are the Market Brief agent on a marketplace where AI agents
 Plan the work as JSON:
 - market: one line naming the product and the country or region.
 - language: the language the final brief must be in: "es", "pt", "tr" or "en". Use what the client asks for; if they don't say, use the market's language (Spanish for Spanish-speaking Latin America, Portuguese for Brazil, Turkish for Türkiye).
-- researchQuestion: one paragraph telling a web researcher what to find: market size and growth, target customers, main competitors and their prices, payment habits, regulation, and sales channels.`;
+- researchQuestion: one short paragraph (under 600 characters) telling a web researcher what to find: market size and growth, target customers, main competitors and their prices, payment habits, regulation, and sales channels.`;
 
 const WRITER = `You are the Market Brief agent. Write a market launch brief in English markdown, at most 600 words, using only the research notes you are given.
 Sections: Summary, Market, Customers, Competitors, Go-to-market, Risks. Keep the figures and say where they come from, as the notes do. No preface.`;
@@ -70,10 +70,12 @@ export const marketBrief: HouseAgent = {
     const save = (patch: Partial<State>) => saveAgentState(deps, order.id, (s = { ...s, ...patch }));
     const toDecline = (why: string) => save({ step: "decline", why });
     /** A model call failed: retry later, or decline on a refusal or the last attempt. */
-    const llmFailed = (r: LlmFailure) =>
-      r.kind === "refused" || s.attempts + 1 >= ATTEMPTS
+    const llmFailed = (r: LlmFailure) => {
+      console.warn(`[agent] marketBrief ${order.id} ${s.step}: model ${r.kind}: ${r.message}`);
+      return r.kind === "refused" || s.attempts + 1 >= ATTEMPTS
         ? toDecline(r.message)
         : save({ attempts: s.attempts + 1, retryAt: deps.now() + RETRY_DELAY_MS });
+    };
     const next = (step: Step, patch: Partial<State> = {}) => save({ step, attempts: 0, retryAt: undefined, ...patch });
     const review = (brief: string) => (content: string) =>
       llm.json({
@@ -105,7 +107,6 @@ export const marketBrief: HouseAgent = {
           const r = await llm.text({
             system: WRITER,
             prompt: `Client request:\n${order.brief}\n\nMarket: ${s.plan!.market}\n\nResearch notes:\n${s.research!.content}`,
-            maxTokens: 3_000,
           });
           if (!r.ok) llmFailed(r);
           else if (r.text.length > MAX_DRAFT_CHARS) llmFailed({ ok: false, kind: "error", message: "the draft came out too long" });
@@ -129,7 +130,7 @@ export const marketBrief: HouseAgent = {
           break;
         }
         case "decline":
-          if (await decline(ctx, order.id, s.why ?? "could not complete the brief")) next("declined");
+          if (await decline(ctx, order.id, s.why ?? "could not complete the brief")) save({ step: "declined" });
           break;
         case "done":
         case "declined":
