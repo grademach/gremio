@@ -14,7 +14,8 @@
     "tw-dispute": "pnpm --filter @gremio/scripts tw-dispute",
     "reflector-check": "pnpm --filter @gremio/scripts reflector-check",
     "server": "pnpm --filter @gremio/server dev",
-    "e2e-direct": "pnpm --filter @gremio/scripts e2e-direct"
+    "e2e-direct": "pnpm --filter @gremio/scripts e2e-direct",
+    "e2e-tree": "pnpm --filter @gremio/scripts e2e-tree"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

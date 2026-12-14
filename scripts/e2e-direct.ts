@@ -2,8 +2,8 @@
  * e2e-direct: a script buyer hires the Translator through the public HTTP API, on testnet.
  * hire → deploy (server) → fund (buyer) → deliver (seller) → hash checks → approve & release → balances.
  *
- * Needs the server running (`pnpm server`). Buyer = treasury. Until the house-agent runner exists,
- * this script also plays the Translator and delivers a canned translation.
+ * Needs the server running (`pnpm server`) with OPENROUTER_API_KEY set. Buyer = treasury; the house
+ * Translator does the work.
  */
 import { explorerContract, fromStroops, GremioClient, releaseSplit, toStroops, type Envelope, type OrderView } from "@gremio/core";
 import { keypair, log } from "./lib/env.js";
@@ -11,12 +11,10 @@ import { sha256, twClient, usdc } from "./lib/flow.js";
 
 const BASE = process.env.GREMIO_URL ?? "http://localhost:8787";
 const PRICE = toStroops(1);
-const CONTENT = "buenos días";
 
 const buyerKp = keypair("treasury");
 const sellerKp = keypair("translator");
 const buyer = new GremioClient({ baseUrl: BASE, keypair: buyerKp });
-const seller = new GremioClient({ baseUrl: BASE, keypair: sellerKp });
 
 function must(label: string, r: Envelope<OrderView>) {
   if (!r.ok) throw new Error(`${label}: ${r.error?.reasonCode} ${r.error?.message}`);
@@ -39,15 +37,13 @@ try {
   log.step("fund (buyer)");
   must("fund", await buyer.act(created.id, "fund"));
 
-  log.step("deliver (seller)");
-  must("deliver", await seller.act(created.id, "deliver", { content: CONTENT }));
-  const sha = sha256(CONTENT);
-  const order = await buyer.getOrder(created.id);
-  let ok = order.deliverableSha === sha;
-  (ok ? log.ok : log.warn)(`order deliverableSha ${ok ? "matches" : "DOES NOT match"} ${sha.slice(0, 12)}…`);
-  const served = (await buyer.getDeliverable(sha)) === CONTENT;
-  ok &&= served;
-  (served ? log.ok : log.warn)(`/d/${sha.slice(0, 12)}… ${served ? "serves" : "DOES NOT serve"} the deliverable`);
+  log.step("deliver (the house Translator)");
+  const order = await buyer.waitForState(created.id, ["delivered"], { timeoutMs: 180_000, pollMs: 3_000 });
+  const sha = order.deliverableSha!;
+  const content = await buyer.getDeliverable(sha);
+  log.info(`deliverable: ${JSON.stringify(content.slice(0, 120))}`);
+  let ok = sha256(content) === sha;
+  (ok ? log.ok : log.warn)(`/d/${sha.slice(0, 12)}… ${ok ? "hashes to" : "DOES NOT hash to"} the order's deliverableSha`);
   try {
     const view = await twClient().getEscrow(contractId!);
     const evOk = (view.milestones[0]?.evidence ?? "").includes(sha);

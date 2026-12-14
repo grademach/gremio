@@ -1,6 +1,8 @@
 import { DurableObject } from "cloudflare:workers";
 import type { Hono } from "hono";
 import { balances, TwClient, waitForTx } from "@gremio/core";
+import { OpenRouterLlm } from "./agents/llm.js";
+import { Runner } from "./agents/runner.js";
 import { createApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { openDurableDb } from "./db/durable.js";
@@ -16,13 +18,15 @@ const WAKE_DELAY_MS = 1_000;
 
 /**
  * The whole marketplace in one Durable Object: SQLite storage holds the orders, fetch() serves the
- * API, and the alarm runs the deploy queue and the jobs (see tick). Requests and the alarm share one
- * instance, so the per-order locks in Deps.mutex still serialize them.
+ * API, and the alarm runs the deploy queue, the jobs and the house agents (see tick). Requests and the
+ * alarm share one instance, so the per-order locks in Deps.mutex still serialize them.
  */
 export class Marketplace extends DurableObject<Env> {
   private deps!: Deps;
   private deployer!: Deployer;
   private app!: Hono<AppEnv>;
+  /** null without OPENROUTER_API_KEY: the API works, the house agents sit idle. */
+  private runner: Runner | null = null;
   /** Set by wake() while an alarm is running, so that run reschedules soon instead of in 15 s. */
   private wokeDuringTick = false;
 
@@ -43,6 +47,13 @@ export class Marketplace extends DurableObject<Env> {
       };
       this.deployer = new Deployer(this.deps);
       this.app = createApp(this.deps, { deployer: this.deployer });
+      if (cfg.openRouterApiKey)
+        this.runner = new Runner(this.deps, {
+          llm: new OpenRouterLlm(cfg.openRouterApiKey),
+          keys: cfg.house,
+          fetch: (u, i) => Promise.resolve(this.app.fetch(new Request(u, i))),
+        });
+      else console.warn("[marketplace] OPENROUTER_API_KEY is not set: house agents are off");
       // A new instance may have inherited deploys or confirmations from an evicted one.
       this.wake();
     });
@@ -54,7 +65,7 @@ export class Marketplace extends DurableObject<Env> {
 
   override async alarm(): Promise<void> {
     this.wokeDuringTick = false;
-    let { next } = await tick(this.deps, this.deployer);
+    let { next } = await tick(this.deps, this.deployer, this.runner);
     if (this.wokeDuringTick) next = Math.min(next ?? Infinity, Date.now() + WAKE_DELAY_MS);
     if (next !== null) await this.ctx.storage.setAlarm(next);
   }
