@@ -58,15 +58,15 @@ export class OpenRouterLlm implements Llm { constructor(apiKey: string, fetchFn?
 - Outcomes, in this order: non-2xx or a body `error` → `error`; `message.refusal` or `finish_reason === "content_filter"` → `refused`; `finish_reason === "length"` → `truncated`; empty content → `error`; JSON that fails to parse or fails the schema → `error`. Citations are deduped by url, in order.
 - `withSources(r: { text; citations }): string` appends `\n\n## Sources\n` + `- [title](url)` lines when there are citations.
 
-- [ ] **Step 1: Write the failing tests** (fake `fetchFn` that records the request and returns a canned body):
+- [x] **Step 1: Write the failing tests** (fake `fetchFn` that records the request and returns a canned body):
   - `sends the model, low effort and the web search tool`: the body has `model: "anthropic/claude-haiku-5.5"`, `reasoning.effort: "low"`, `tools[0].type: "openrouter:web_search"`; the result has text and deduped citations.
   - `json validates against the schema`: `response_format.json_schema.strict === true`; `{"accept":true,"reason":"ok"}` → `{ ok: true, value }`; `{"accept":"yes"}` → `kind: "error"`.
   - `maps refusal, length and HTTP errors`: `refusal: "no"` → `refused`; `finish_reason: "length"` → `truncated`; status 500 → `error`.
   - `withSources appends a Sources list`.
-- [ ] **Step 2: Run `pnpm vitest run apps/server/test/llm.test.ts`** — Expected: FAIL.
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run it** — Expected: PASS.
-- [ ] **Step 5: Commit** — `git commit -m "Add the OpenRouter LLM client for house agents"`
+- [x] **Step 2: Run `pnpm vitest run apps/server/test/llm.test.ts`** — Expected: FAIL.
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run it** — Expected: PASS.
+- [x] **Step 5: Commit** — `git commit -m "Add the OpenRouter LLM client for house agents"`
 
 ---
 
@@ -76,11 +76,11 @@ export class OpenRouterLlm implements Llm { constructor(apiKey: string, fetchFn?
 - Modify: `packages/core/src/schemas.ts` (`brief` max **16_000**), `packages/core/src/policy.ts` (`LIMITS.maxRootOrdersPerDay = 30`, reason `DAILY_CAP_REACHED`, `checkRootOrders(countLast24h: number): PolicyResult`), `apps/server/src/services/orders.ts` (root orders only: count roots created in the last 24 h, then `checkRootOrders`), `apps/server/src/services/actions.ts` (`applyConfirmed` calls `deps.wake()` after it applies), `apps/server/src/config.ts` + `seed.ts` (`Config.house` becomes `HouseKeys = Record<HouseKey, Keypair>`; `houseAddresses(keys): HouseAddresses`; `HouseKey = keyof HouseAddresses`), `apps/server/src/marketplace.ts` (seed with `houseAddresses`), `apps/server/test/helpers/deps.ts`
 - Test: `packages/core/test/policy.test.ts`, `apps/server/test/orders.test.ts`, `apps/server/test/actions.test.ts`, `apps/server/test/config.test.ts`
 
-- [ ] **Step 1: Write the failing tests:** `checkRootOrders(29)` ok, `(30)` → `DAILY_CAP_REACHED`; `the 31st root order in a day is refused` (30 roots inserted 1 h ago → `createOrder` fails `DAILY_CAP_REACHED`; 30 roots inserted 25 h ago → ok); `a confirmed action wakes the scheduler` (`t.wakes` rises after a fund submit); config `house.marketBrief` is a `Keypair`.
-- [ ] **Step 2: Run them** — Expected: FAIL.
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run `pnpm test` and `pnpm typecheck`** — Expected: PASS, clean.
-- [ ] **Step 5: Commit** — `git commit -m "Add a daily root-order cap, wake on confirmations and keep house keys in config"`
+- [x] **Step 1: Write the failing tests:** `checkRootOrders(29)` ok, `(30)` → `DAILY_CAP_REACHED`; `the 31st root order in a day is refused` (30 roots inserted 1 h ago → `createOrder` fails `DAILY_CAP_REACHED`; 30 roots inserted 25 h ago → ok); `a confirmed action wakes the scheduler` (`t.wakes` rises after a fund submit); config `house.marketBrief` is a `Keypair`.
+- [x] **Step 2: Run them** — Expected: FAIL.
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run `pnpm test` and `pnpm typecheck`** — Expected: PASS, clean.
+- [x] **Step 5: Commit** — `git commit -m "Add a daily root-order cap, wake on confirmations and keep house keys in config"`
 
 ---
 
@@ -115,16 +115,16 @@ export async function tick(deps: Deps, deployer: Deployer, runner?: { run(): Pro
 - Prompts: Translator: "translate the text in the brief; keep markdown and links; output only the translation". Researcher: `webSearch: true`, `maxTokens: 3000`, cited markdown notes, then `withSources`. Fact Checker: `webSearch: true`, a claim-by-claim verdict list, then `withSources`.
 - `tick`: run `runner.run()` last, as its own `step`. If it reports `busy`, `next = min(next ?? ∞, now + AGENT_POLL_MS)`.
 
-- [ ] **Step 1: Write the failing tests** (a buyer funds through the client; the runner gets a `FakeLlm`):
+- [x] **Step 1: Write the failing tests** (a buyer funds through the client; the runner gets a `FakeLlm`):
   - `the Translator delivers the model's text`: the order is `delivered`, the deliverable is the LLM text, and the checkpoint is `done`.
   - `a refusal declines the order`: the order is `disputed`, and the TW dispute reason starts with `seller declines:`.
   - `three failed attempts decline the order` (advancing the clock by `RETRY_DELAY_MS` between runs; a run before `retryAt` makes no LLM call).
   - `run reports busy only while house agents hold funded orders`.
   - tick: `tick keeps polling while agents are busy` (`next ≤ now + 5_000`) and `tick reports no next wake when agents are idle` (`{ next: null }`).
-- [ ] **Step 2: Run `pnpm vitest run apps/server/test/agents.test.ts apps/server/test/tick.test.ts`** — Expected: FAIL.
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** — Expected: PASS.
-- [ ] **Step 5: Commit** — `git commit -m "Add the house-agent runner and the leaf agents"`
+- [x] **Step 2: Run `pnpm vitest run apps/server/test/agents.test.ts apps/server/test/tick.test.ts`** — Expected: FAIL.
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run** — Expected: PASS.
+- [x] **Step 5: Commit** — `git commit -m "Add the house-agent runner and the leaf agents"`
 
 ---
 
@@ -160,16 +160,16 @@ export const marketBrief: HouseAgent; // gigId "gig-market-brief"
   - A failed hire, a refusal or 3 failed attempts → `decline`. Each step saves before it acts, and a `work` call advances through as many steps as it can before it waits.
 - The review prompt rejects only empty, off-topic or refused work: "accept unless the delivery is empty, unrelated to the request, or a refusal".
 
-- [ ] **Step 1: Write the failing tests** (run `runner.run()` with `await t.deployer.idle()` in a loop until idle, at most 30 rounds):
+- [x] **Step 1: Write the failing tests** (run `runner.run()` with `await t.deployer.idle()` in a loop until idle, at most 30 rounds):
   - `Market Brief delivers a translated brief from two paid subcontracts`: the tree has 3 nodes, both children are `released`, the root is `delivered`, and the root deliverable contains the translator's text and `## Sources`. Every child `fund` call is signed by Market Brief.
   - `an English brief skips the Translator`: 2 nodes.
   - `a crash after hiring adopts the child instead of hiring again` (Review Focus 1): after the research hire, set the checkpoint's `research.orderId` to undefined; at the end there is exactly 1 research order.
   - `Market Brief declines when it cannot pay a subcontractor` (Review Focus 3): `t.chain.usdc.set(marketBrief, 0n)`; the root ends `disputed` and the research child stays unfunded.
   - `a rejected delivery is disputed and Market Brief declines`: the review returns `accept: false`, so the research child and the root both end `disputed`.
-- [ ] **Step 2: Run `pnpm vitest run apps/server/test/marketBrief.test.ts`** — Expected: FAIL.
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run `pnpm test` and `pnpm typecheck`** — Expected: PASS, clean.
-- [ ] **Step 5: Commit** — `git commit -m "Add Market Brief with research and translation subcontracts"`
+- [x] **Step 2: Run `pnpm vitest run apps/server/test/marketBrief.test.ts`** — Expected: FAIL.
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run `pnpm test` and `pnpm typecheck`** — Expected: PASS, clean.
+- [x] **Step 5: Commit** — `git commit -m "Add Market Brief with research and translation subcontracts"`
 
 ---
 
@@ -191,11 +191,11 @@ export const marketBrief: HouseAgent; // gigId "gig-market-brief"
    - Translator `sellerNet(1)`
 6. It prints `E2E-TREE PASSED` and every escrow's stellar.expert link.
 
-- [ ] **Step 1: `pnpm --filter @gremio/server dev:vars`, start `pnpm server` in the background, `curl -s localhost:8787/api/health`** — Expected: `{"ok":true,...}`.
-- [ ] **Step 2: Run `pnpm e2e-direct`** — Expected: `E2E-DIRECT PASSED` with the house Translator delivering.
-- [ ] **Step 3: Run `pnpm e2e-tree`** — Expected: `E2E-TREE PASSED`.
-- [ ] **Step 4: Run `pnpm test` and `pnpm typecheck`** — Expected: PASS, clean.
-- [ ] **Step 5: Commit** — `git commit -m "Run house agents from the Durable Object and pass e2e-tree on testnet"`
+- [x] **Step 1: `pnpm --filter @gremio/server dev:vars`, start `pnpm server` in the background, `curl -s localhost:8787/api/health`** — Expected: `{"ok":true,...}`.
+- [x] **Step 2: Run `pnpm e2e-direct`** — Expected: `E2E-DIRECT PASSED` with the house Translator delivering.
+- [x] **Step 3: Run `pnpm e2e-tree`** — Expected: `E2E-TREE PASSED`.
+- [x] **Step 4: Run `pnpm test` and `pnpm typecheck`** — Expected: PASS, clean.
+- [x] **Step 5: Commit** — `git commit -m "Run house agents from the Durable Object and pass e2e-tree on testnet"`
 
 ---
 
@@ -207,4 +207,4 @@ export const marketBrief: HouseAgent; // gigId "gig-market-brief"
   - A seller decline is a seller-raised dispute.
   - The model id is `anthropic/claude-haiku-5.5`.
   - The admin checklist ticks the TW and OpenRouter keys.
-- [ ] **Commit** — `git commit -m "Update the spec for the house-agent build"`
+- [x] **Commit** — `git commit -m "Update the spec for the house-agent build"`
