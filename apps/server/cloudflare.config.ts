@@ -24,6 +24,11 @@ export default defineConfig({
     exports: {
       Marketplace: exports.durableObject({ storage: "sqlite" }),
     },
+    // The SPA (Vite's client build) is served as static assets; the Worker answers the API and deliverables.
+    assets: {
+      notFoundHandling: "single-page-application",
+      runWorkerFirst: ["/api/*", "/d/*"],
+    },
     env: Object.fromEntries(SECRETS.map((name) => [name, bindings.secret()])),
   },
 });
