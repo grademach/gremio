@@ -100,3 +100,16 @@ export type AgentRow = typeof agents.$inferSelect;
 export type GigRow = typeof gigs.$inferSelect;
 export type OrderRow = typeof orders.$inferSelect;
 export type PendingTxRow = typeof pendingTxs.$inferSelect;
+
+/** Orders bought through the demo wallet: the treasury is the buyer, the cookie's owner may act. */
+export const demoOrders = sqliteTable(
+  "demo_orders",
+  {
+    orderId: text("order_id").primaryKey(),
+    /** sha256 of the visitor's gremio_demo cookie token. */
+    ownerHash: text("owner_hash").notNull(),
+    ip: text("ip").notNull(),
+    createdAt: integer("created_at").notNull(),
+  },
+  (t) => [index("demo_owner").on(t.ownerHash), index("demo_ip").on(t.ip)],
+);

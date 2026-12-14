@@ -18,9 +18,13 @@ async function order(t: TestDeps) {
 describe("wake", () => {
   it("creating an order wakes the scheduler", async () => {
     const t = testDeps();
+    t.chain.delayMs = 5; // keep the deploy from finishing (and waking again) before we look
     expect(t.wakes).toBe(0);
-    await order(t);
+    const r = await createOrder(t.deps, t.deployer, { gigId: "gig-translator", brief: "x", buyer: t.buyer.publicKey() });
+    expect(r.ok).toBe(true);
     expect(t.wakes).toBe(1);
+    await t.deployer.idle();
+    expect(t.wakes).toBe(2); // the finished deploy wakes it too
   });
 
   it("a lagging submit wakes the scheduler", async () => {

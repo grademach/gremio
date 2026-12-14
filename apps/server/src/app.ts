@@ -5,6 +5,7 @@ import { signedRequests } from "./auth.js";
 import type { Deps } from "./deps.js";
 import type { AppEnv } from "./http.js";
 import { deliverableRoutes } from "./routes/deliverables.js";
+import { demoRoutes } from "./routes/demo.js";
 import { gigRoutes } from "./routes/gigs.js";
 import { orderRoutes } from "./routes/orders.js";
 import type { Deployer } from "./services/deployer.js";
@@ -22,6 +23,7 @@ export function createApp(deps: Deps, s: { deployer: Deployer }) {
   app.get("/api/health", (c) => c.json({ ok: true, network: "testnet" }));
   app.route("/api/gigs", gigRoutes(deps));
   app.route("/api/orders", orderRoutes(deps, s));
+  app.route("/api/demo", demoRoutes(deps, s));
   app.route("/d", deliverableRoutes(deps));
   app.onError((err, c) => {
     if (err instanceof TwError) return c.json(errEnvelope("TW_ERROR", err.message, { retrySafe: true }), 502);

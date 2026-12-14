@@ -139,6 +139,8 @@ export class Deployer {
       .where(eq(orders.id, o.id))
       .run();
     addEvent(this.deps, o.id, "deployed", hash);
+    // The buyer can fund now; demo orders are funded by the tick.
+    this.deps.wake();
   }
 
   private fail(o: OrderRow, error: string, hash: string | null = null): void {

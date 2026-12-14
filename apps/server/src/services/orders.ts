@@ -18,10 +18,13 @@ import {
   type OrderView,
   type TreeNode,
 } from "@gremio/core";
-import { agents, gigs, orderEvents, orders, type OrderRow } from "../db/schema.js";
+import { agents, demoOrders, gigs, orderEvents, orders, type OrderRow } from "../db/schema.js";
 import type { Deps } from "../deps.js";
 import { COMMUNITY_SPEND_CAP } from "../seed.js";
 import type { Deployer } from "./deployer.js";
+
+/** Demo-wallet root orders per IP per rolling 24 h. */
+export const DEMO_IP_DAILY = 5;
 
 export type ServiceResult<T> = { ok: true; value: T } | { ok: false; reasonCode: ApiReason; message: string };
 export const fail = (reasonCode: ApiReason, message: string) => ({ ok: false, reasonCode, message }) as const;
@@ -55,7 +58,15 @@ export function chainOf(deps: Deps, o: OrderRow): OrderRow[] {
 export async function createOrder(
   deps: Deps,
   deployer: Deployer,
-  input: { gigId: string; brief: string; buyer: string; parentOrderId?: string; authAgent?: string },
+  input: {
+    gigId: string;
+    brief: string;
+    buyer: string;
+    parentOrderId?: string;
+    authAgent?: string;
+    /** A demo-wallet hire: limits apply per visitor and per IP instead of to the shared treasury buyer. */
+    demo?: { ownerHash: string; ip: string };
+  },
 ): Promise<ServiceResult<OrderView>> {
   const { db } = deps;
   const gig = db.select().from(gigs).where(eq(gigs.id, input.gigId)).get();
@@ -105,13 +116,30 @@ export async function createOrder(
     if (!cap.ok) return fail(cap.reasonCode, cap.message);
   }
 
-  const unfunded = db
-    .select()
-    .from(orders)
-    .where(and(eq(orders.buyer, input.buyer), inArray(orders.state, ["deploying", "awaiting_funding"])))
-    .all().length;
+  const unfundedStates = inArray(orders.state, ["deploying", "awaiting_funding"]);
+  const unfunded = input.demo
+    ? db
+        .select({ id: orders.id })
+        .from(demoOrders)
+        .innerJoin(orders, eq(orders.id, demoOrders.orderId))
+        .where(and(eq(demoOrders.ownerHash, input.demo.ownerHash), unfundedStates))
+        .all().length
+    : db
+        .select({ id: orders.id })
+        .from(orders)
+        .where(and(eq(orders.buyer, input.buyer), unfundedStates))
+        .all().length;
   const nr = checkNewOrder(unfunded);
   if (!nr.ok) return fail(nr.reasonCode, nr.message);
+  if (input.demo) {
+    const fromIp = db
+      .select({ id: demoOrders.orderId })
+      .from(demoOrders)
+      .where(and(eq(demoOrders.ip, input.demo.ip), gt(demoOrders.createdAt, deps.now() - 24 * 60 * 60_000)))
+      .limit(DEMO_IP_DAILY)
+      .all().length;
+    if (fromIp >= DEMO_IP_DAILY) return fail("DAILY_CAP_REACHED", `the demo wallet takes at most ${DEMO_IP_DAILY} orders a day from one network`);
+  }
 
   const id = newOrderId();
   const now = deps.now();
@@ -132,6 +160,7 @@ export async function createOrder(
       updatedAt: now,
     })
     .run();
+  if (input.demo) db.insert(demoOrders).values({ orderId: id, ownerHash: input.demo.ownerHash, ip: input.demo.ip, createdAt: now }).run();
   addEvent(deps, id, "created");
   deployer.enqueue(id);
   deps.wake();

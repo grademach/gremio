@@ -4,6 +4,7 @@ import { orders, pendingTxs } from "../db/schema.js";
 import type { Deps } from "../deps.js";
 import { applyConfirmed } from "./actions.js";
 import type { Deployer } from "./deployer.js";
+import { fundDemoOrders } from "./demo.js";
 import { addEvent } from "./orders.js";
 import { txMaxTimeMs } from "./relay.js";
 
@@ -103,6 +104,7 @@ export async function tick(
     deployer.resume();
     return deployer.idle();
   });
+  await step("demo funding", () => fundDemoOrders(deps));
   await step("expiry", () => expireUnfunded(deps));
   await step("lagging", () => confirmLagging(deps));
   let agentsBusy = false;

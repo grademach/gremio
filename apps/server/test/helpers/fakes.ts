@@ -31,6 +31,22 @@ export class FakeTw implements TwPort {
     }
     return { txHash: txHashHex(signedXdr), ledger: 1 } satisfies SendResult;
   };
+  getEscrow: TwPort["getEscrow"] = async (contractId) => {
+    const sent = this.calls.filter((c) => c.method === "changeMilestoneStatus" && c.body.contractId === contractId).at(-1);
+    const update = (sent?.body.updates as { newEvidence?: string }[] | undefined)?.[0];
+    return {
+      contractId,
+      engagementId: "",
+      title: "",
+      description: "",
+      amount: 0,
+      platformFee: 2,
+      roles: {},
+      milestones: [{ description: "", status: update ? "completed" : "pending", evidence: update?.newEvidence ?? "", approvals: null }],
+      dispute: {},
+      released: false,
+    };
+  };
   count = (method: string) => this.calls.filter((c) => c.method === method).length;
   last = (method: string) => this.calls.filter((c) => c.method === method).at(-1)?.body;
 }

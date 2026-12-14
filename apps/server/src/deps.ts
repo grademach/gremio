@@ -4,7 +4,7 @@ import type { Db } from "./db/client.js";
 import type { KeyedMutex } from "./services/locks.js";
 
 /** Everything a service touches outside its own code. Tests pass fakes; the Marketplace Durable Object passes the real things. */
-export type TwPort = Pick<TwClient, "deploy" | "fund" | "changeMilestoneStatus" | "approveAndRelease" | "dispute" | "send">;
+export type TwPort = Pick<TwClient, "deploy" | "fund" | "changeMilestoneStatus" | "approveAndRelease" | "dispute" | "send" | "getEscrow">;
 
 export interface ChainPort {
   balances(address: string): Promise<Balances>;

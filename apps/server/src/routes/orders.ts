@@ -5,6 +5,7 @@ import {
   PrepareBodySchema,
   SubmitBodySchema,
   USER_ACTIONS,
+  TwError,
   type UserAction,
 } from "@gremio/core";
 import { eq } from "drizzle-orm";
@@ -13,13 +14,15 @@ import type { Deps } from "../deps.js";
 import { bodyJson, sendEnvelope, sendError, type AppEnv } from "../http.js";
 import { prepareAction, submitAction } from "../services/actions.js";
 import type { Deployer } from "../services/deployer.js";
-import { createOrder, listOrders, orderTree, orderView } from "../services/orders.js";
+import { createOrder, getOrderRow, listOrders, orderTree, orderView } from "../services/orders.js";
 
 const isAction = (a: string): a is UserAction => (USER_ACTIONS as readonly string[]).includes(a);
 const issues = (e: { issues: { path: PropertyKey[]; message: string }[] }) =>
   e.issues.map((i) => `${i.path.map(String).join(".") || "body"}: ${i.message}`).join("; ");
 
 export function orderRoutes(deps: Deps, s: { deployer: Deployer }) {
+  /** On-chain milestone evidence per escrow, kept once it carries the deliverable hash (it can't change after). */
+  const evidenceCache = new Map<string, string>();
   return new Hono<AppEnv>()
     .post("/", async (c) => {
       const parsed = CreateOrderBodySchema.safeParse(bodyJson(c));
@@ -45,6 +48,23 @@ export function orderRoutes(deps: Deps, s: { deployer: Deployer }) {
     .get("/:id/tree", (c) => {
       const t = orderTree(deps, c.req.param("id"));
       return t ? c.json(t) : sendError(c, "NOT_FOUND", "no such order");
+    })
+    .get("/:id/evidence", async (c) => {
+      const o = getOrderRow(deps, c.req.param("id"));
+      if (!o) return sendError(c, "NOT_FOUND", "no such order");
+      const sha = o.deliverableSha;
+      if (!sha || !o.contractId) return c.json({ sha256: sha ?? null, evidence: null, matches: false });
+      let evidence = evidenceCache.get(o.contractId) ?? null;
+      if (!evidence?.includes(sha)) {
+        try {
+          evidence = (await deps.tw.getEscrow(o.contractId)).milestones[0]?.evidence ?? null;
+        } catch (e) {
+          if (!(e instanceof TwError)) throw e;
+          evidence = null; // the indexer may lag behind the chain; the page asks again
+        }
+        if (evidence?.includes(sha)) evidenceCache.set(o.contractId, evidence);
+      }
+      return c.json({ sha256: sha, evidence, matches: !!evidence?.includes(sha) });
     })
     .post("/:id/actions/:action/prepare", async (c) => {
       const action = c.req.param("action");
