@@ -69,6 +69,9 @@ export class GremioClient {
   createOrder = async (b: CreateOrderBody) => (await this.json<{ order: OrderView }>("POST", "/api/orders", b)).order;
   getOrder = (id: string) => this.json<OrderView>("GET", `/api/orders/${encodeURIComponent(id)}`);
   getTree = (id: string) => this.json<TreeNode[]>("GET", `/api/orders/${encodeURIComponent(id)}/tree`);
+  /** The deliverable hash next to the milestone evidence read from the escrow on-chain. */
+  getEvidence = (id: string) =>
+    this.json<{ sha256: string | null; evidence: string | null; matches: boolean }>("GET", `/api/orders/${encodeURIComponent(id)}/evidence`);
 
   listOrders = (q: ListOrdersQuery) => {
     const qs = new URLSearchParams(Object.entries(q).filter((e): e is [string, string] => typeof e[1] === "string"));
