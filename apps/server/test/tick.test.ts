@@ -4,7 +4,7 @@ import { signXdr } from "@gremio/core";
 import { orders } from "../src/db/schema.js";
 import { prepareAction, submitAction } from "../src/services/actions.js";
 import { Deployer } from "../src/services/deployer.js";
-import { TICK_INTERVAL_MS, tick } from "../src/services/jobs.js";
+import { AGENT_POLL_MS, TICK_INTERVAL_MS, tick } from "../src/services/jobs.js";
 import { createOrder, orderView } from "../src/services/orders.js";
 import { testDeps, type TestDeps } from "./helpers/deps.js";
 
@@ -100,5 +100,29 @@ describe("tick", () => {
       throw new Error("rpc down");
     };
     expect((await tick(t.deps, t.deployer)).next).toBe(t.clock.t + TICK_INTERVAL_MS);
+  });
+});
+
+describe("tick with agents", () => {
+  it("tick keeps polling while agents are busy", async () => {
+    const t = testDeps();
+    const busy = { run: async () => ({ busy: true }) };
+    const { next } = await tick(t.deps, t.deployer, busy);
+    expect(next).not.toBeNull();
+    expect(next!).toBeLessThanOrEqual(t.deps.now() + AGENT_POLL_MS);
+  });
+
+  it("tick reports no next wake when agents are idle", async () => {
+    const t = testDeps();
+    let runs = 0;
+    const idle = { run: async () => (runs++, { busy: false }) };
+    expect(await tick(t.deps, t.deployer, idle)).toEqual({ next: null });
+    expect(runs).toBe(1);
+  });
+
+  it("a throwing runner does not stop the tick", async () => {
+    const t = testDeps();
+    const broken = { run: async (): Promise<{ busy: boolean }> => { throw new Error("boom"); } };
+    expect(await tick(t.deps, t.deployer, broken)).toEqual({ next: null });
   });
 });

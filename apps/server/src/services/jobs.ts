@@ -78,6 +78,8 @@ export async function confirmLagging(deps: Deps): Promise<number> {
 
 /** How often the alarm comes back while anything is pending. */
 export const TICK_INTERVAL_MS = 15_000;
+/** While house agents have work (waiting on a subcontract, a retry), poll this often. */
+export const AGENT_POLL_MS = 5_000;
 
 async function step(name: string, fn: () => unknown): Promise<void> {
   try {
@@ -89,23 +91,30 @@ async function step(name: string, fn: () => unknown): Promise<void> {
 
 /**
  * One pass of background work, run from the Durable Object's alarm: finish deploys (including ones a
- * previous instance started), expire unfunded orders, settle lagging submits. A failing step is
+ * previous instance started), expire unfunded orders, settle lagging submits, then let the house agents work. A failing step is
  * logged and the rest still run. Returns when to run again, or null when nothing is pending.
  */
-export async function tick(deps: Deps, deployer: Deployer): Promise<{ next: number | null }> {
+export async function tick(
+  deps: Deps,
+  deployer: Deployer,
+  runner?: { run(): Promise<{ busy: boolean }> } | null,
+): Promise<{ next: number | null }> {
   await step("deploys", () => {
     deployer.resume();
     return deployer.idle();
   });
   await step("expiry", () => expireUnfunded(deps));
   await step("lagging", () => confirmLagging(deps));
+  let agentsBusy = false;
+  if (runner) await step("agents", async () => void (agentsBusy = (await runner.run()).busy));
 
   const now = deps.now();
+  const agentPoll = agentsBusy ? now + AGENT_POLL_MS : Infinity;
   const deploying = deps.db.select({ id: orders.id }).from(orders).where(eq(orders.state, "deploying")).get();
   const lagging = deps.db.select({ id: pendingTxs.orderId }).from(pendingTxs).where(isNotNull(pendingTxs.submittedHash)).get();
   const unfunded = and(eq(orders.state, "awaiting_funding"), isNotNull(orders.expiresAt));
   const awaiting = deps.db.select({ id: orders.id }).from(orders).where(unfunded).get();
-  if (!deploying && !lagging && !awaiting) return { next: null };
+  if (!deploying && !lagging && !awaiting) return { next: agentsBusy ? agentPoll : null };
   // Only future expiries set the time: one already past (its fund tx is still confirming, or the
   // expiry step failed) would otherwise re-fire the alarm at once, in a loop.
   const soonest = deps.db
@@ -115,5 +124,5 @@ export async function tick(deps: Deps, deployer: Deployer): Promise<{ next: numb
     .orderBy(asc(orders.expiresAt))
     .limit(1)
     .get();
-  return { next: Math.min(now + TICK_INTERVAL_MS, soonest?.expiresAt ?? Infinity) };
+  return { next: Math.min(now + TICK_INTERVAL_MS, soonest?.expiresAt ?? Infinity, agentPoll) };
 }
