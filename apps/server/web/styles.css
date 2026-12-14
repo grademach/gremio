@@ -241,6 +241,7 @@ code {
   color: #fff;
 }
 .button--quiet {
+  padding-inline: 0;
   border-color: transparent;
   background: transparent;
   color: var(--ink-2);

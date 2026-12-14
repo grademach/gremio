@@ -77,7 +77,7 @@ function Entry({ item, currentId, lifted, onFocus, plan }: EntryProps) {
           <dd>{item.margin} USDC</dd>
         </div>
       </dl>
-      {item.explorerUrl ? (
+      {item.explorerUrl && item.state !== "deploying" ? (
         <a className="entry__escrow" href={item.explorerUrl} target="_blank" rel="noopener noreferrer">
           Escrow on stellar.expert <ExternalIcon />
         </a>
