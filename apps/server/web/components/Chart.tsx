@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import type { TreeNode } from "@gremio/core";
 import { lineage, nest, type TreeItem } from "../lib/tree.ts";
@@ -13,23 +13,26 @@ export function Chart({ nodes, currentId, plan = false }: { nodes: readonly Tree
   const [focus, setFocus] = useState<string | null>(null);
   const lifted = focus ? new Set(lineage(nodes, focus)) : null;
   const roots = nest(nodes);
+  // Ids on the chart at first paint: only descendants that appear later are inked in.
+  const seen = useRef<Set<string> | null>(null);
+  seen.current ??= new Set(nodes.map((n) => n.id));
   return (
     <div className={`chart${plan ? " chart--plan" : ""}${lifted ? " chart--focus" : ""}`} onMouseLeave={() => setFocus(null)}>
       <ol className="chart__level chart__level--root">
         {roots.map((item) => (
-          <Branch key={item.id} item={item} currentId={currentId} lifted={lifted} onFocus={setFocus} plan={plan} />
+          <Branch key={item.id} item={item} currentId={currentId} lifted={lifted} onFocus={setFocus} plan={plan} seen={seen.current ?? undefined} />
         ))}
       </ol>
     </div>
   );
 }
 
-type EntryProps = { item: TreeItem; currentId: string; lifted: Set<string> | null; onFocus: (id: string | null) => void; plan: boolean };
+type EntryProps = { item: TreeItem; currentId: string; lifted: Set<string> | null; onFocus: (id: string | null) => void; plan: boolean; seen?: Set<string> };
 
 function Branch(p: EntryProps) {
   const { item } = p;
   return (
-    <li className="chart__branch">
+    <li className={`chart__branch${p.seen && !p.seen.has(item.id) ? " chart__branch--new" : ""}`}>
       <Entry {...p} />
       {item.children.length > 0 && (
         <ol className="chart__level">

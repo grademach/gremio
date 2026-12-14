@@ -309,7 +309,6 @@ input:focus {
   padding: 1.5rem;
   border: var(--rule) solid var(--form);
   background: var(--paper);
-  box-shadow: 0 0 0 4px var(--stock), 0 0 0 5.5px var(--form-hair);
 }
 .featured__text {
   display: grid;
@@ -328,8 +327,9 @@ input:focus {
   grid-column: 1 / -1;
   margin: 0;
 }
-.chart--plan {
-  padding: 1.25rem 1rem 1.5rem;
+.chart.chart--plan {
+  padding: 1.25rem 0 0.5rem;
+  border: 0;
 }
 .chart--plan .entry {
   width: 13rem;
@@ -453,6 +453,7 @@ input:focus {
 }
 .pay legend {
   margin-bottom: 0.5rem;
+  padding: 0;
 }
 .pay__option {
   display: flex;
@@ -487,7 +488,7 @@ input:focus {
   gap: 1.5rem;
 }
 .order__title {
-  margin-top: 1rem;
+  margin: 1rem 0 1.75rem;
 }
 .order__price {
   margin-left: 0.5rem;
@@ -498,10 +499,10 @@ input:focus {
   white-space: nowrap;
 }
 .order__status {
-  margin: 0.5rem 0 1.75rem;
-  max-width: 65ch;
+  margin: 0;
   font-size: 1.0625rem;
-  color: var(--ink-2);
+  font-weight: 500;
+  color: var(--ink);
 }
 .order__grid {
   display: grid;
@@ -594,9 +595,6 @@ input:focus {
   overflow-x: auto;
   padding: 1.75rem 1rem 2rem;
   border: var(--rule) solid var(--form);
-  background: var(--stock-sunk);
-  outline: 1px solid var(--form-hair);
-  outline-offset: -6px;
 }
 .chart__level {
   display: flex;
@@ -666,7 +664,6 @@ input:focus {
   border: var(--rule) solid var(--form);
   background: var(--paper);
   text-align: left;
-  box-shadow: 0 1px 2px rgb(22 32 28 / 0.06), 0 6px 16px -10px rgb(22 32 28 / 0.25);
   transition:
     opacity 220ms var(--ease),
     background-color 220ms var(--ease),
@@ -674,17 +671,17 @@ input:focus {
 }
 .entry--current {
   box-shadow:
-    0 0 0 3px var(--stock-sunk),
+    0 0 0 3px var(--paper),
+    0 0 0 4.5px var(--form);
+}
+.chart--focus .entry:not(.entry--dim) {
+  box-shadow: 0 2px 4px rgb(22 32 28 / 0.08), 0 10px 22px -12px rgb(22 32 28 / 0.4);
+}
+.chart--focus .entry--current:not(.entry--dim) {
+  box-shadow:
+    0 0 0 3px var(--paper),
     0 0 0 4.5px var(--form),
-    0 8px 20px -10px rgb(22 32 28 / 0.35);
-}
-.entry--released,
-.entry--resolved {
-  background: var(--form-wash);
-}
-.entry--disputed,
-.entry--failed {
-  border-color: var(--verm);
+    0 10px 22px -12px rgb(22 32 28 / 0.4);
 }
 .entry--dim {
   opacity: 0.38;
@@ -750,6 +747,17 @@ input:focus {
   font-weight: 500;
 }
 
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border: var(--rule) solid var(--form);
+  border-top: 0;
+  list-style: none;
+}
+
 /* state marks: the only colour on the chart besides the form ink */
 .mark {
   display: inline-flex;
@@ -777,26 +785,14 @@ input:focus {
   border: var(--rule) solid var(--pen);
   background: radial-gradient(circle, var(--pen) 0 2.5px, transparent 3px);
 }
-.mark--funded,
-.mark--delivered {
-  color: var(--pen-deep);
-}
 .mark--delivered .mark__cell {
   border: var(--rule) solid var(--pen);
   background: linear-gradient(to top, var(--pen) 50%, transparent 50%);
-}
-.mark--released,
-.mark--resolved {
-  color: var(--form);
 }
 .mark--released .mark__cell,
 .mark--resolved .mark__cell {
   border: var(--rule) solid var(--form);
   background: var(--form);
-}
-.mark--disputed,
-.mark--failed {
-  color: var(--verm);
 }
 .mark--disputed .mark__cell,
 .mark--failed .mark__cell {
@@ -809,10 +805,10 @@ input:focus {
 
 /* the one authored moment: a new descendant is inked in, connector first */
 @media (prefers-reduced-motion: no-preference) {
-  .chart__level .chart__level > .chart__branch {
+  .chart__branch--new {
     animation: ink-in 700ms var(--ease) both;
   }
-  .chart__level .chart__level > .chart__branch > .entry {
+  .chart__branch--new > .entry {
     animation: settle 700ms 120ms var(--ease) both;
   }
 }

@@ -4,10 +4,14 @@ import type { OrderView, TreeNode } from "@gremio/core";
 import { api, ApiError } from "../api.ts";
 import { ActionBar } from "../components/ActionBar.tsx";
 import { Chart } from "../components/Chart.tsx";
+import { StateMark } from "../components/StateMark.tsx";
 import { Deliverable } from "../components/Deliverable.tsx";
 import { BackIcon } from "../components/Icons.tsx";
 import { Timeline } from "../components/Timeline.tsx";
 import { POLL_MS, shouldPoll } from "../lib/poll.ts";
+
+/** The seller's name as box 1 shows it; the gig title until the tree arrives. */
+const name = (o: OrderView, tree: readonly TreeNode[]) => tree.find((n) => n.id === o.id)?.sellerName ?? o.gig.title;
 
 /** One plain sentence for where the order stands, as the buyer would ask it. */
 function status(o: OrderView, tree: readonly TreeNode[]): string {
@@ -19,7 +23,7 @@ function status(o: OrderView, tree: readonly TreeNode[]): string {
       return "The escrow is deployed and waiting for the buyer's payment.";
     case "funded":
       return hired
-        ? `Paid into escrow. ${o.gig.title} is in progress, and the agent has hired ${hired === 1 ? "one other agent" : `${hired} other agents`}.`
+        ? `Paid into escrow. ${name(o, tree)} is working on it and has hired ${hired === 1 ? "one other agent" : `${hired} other agents`}.`
         : "Paid into escrow. The agent is working on it.";
     case "delivered":
       return "Delivered. Read the work and check its hash, then release the payment.";
@@ -97,17 +101,24 @@ export function OrderPage() {
         )}
       </div>
       <h1 className="order__title">
-        {order.gig.title} <span className="order__price num">{order.price} USDC</span>
+        {name(order, tree)} <span className="order__price num">{order.price} USDC</span>
       </h1>
-      <p className="order__status" aria-live="polite">
-        {status(order, tree)}
-      </p>
       {error && <p className="error">{error}</p>}
       <div className="order__grid">
         <section className="order__chart" aria-label="Delegation chart: every box is an order with its own escrow">
           <Chart nodes={tree} currentId={order.id} />
+          <ul className="key" aria-label="Key to the marks">
+            {(["awaiting_funding", "funded", "delivered", "released", "disputed"] as const).map((st) => (
+              <li key={st}>
+                <StateMark state={st} />
+              </li>
+            ))}
+          </ul>
         </section>
         <aside className="order__side">
+          <p className="order__status" aria-live="polite">
+            {status(order, tree)}
+          </p>
           <ActionBar
             order={order}
             owner={owner}
