@@ -23,7 +23,9 @@ export type ApiReason =
   | "TX_FAILED"
   | "TW_ERROR"
   /** A tx for this action was submitted and is still confirming. */
-  | "TX_IN_FLIGHT";
+  | "TX_IN_FLIGHT"
+  /** Too many requests from this visitor; try later. */
+  | "RATE_LIMITED";
 
 export interface Envelope<T> {
   ok: boolean;

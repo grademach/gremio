@@ -18,6 +18,8 @@ export function statusFor(reason: ApiReason): ContentfulStatusCode {
       return 409;
     case "TW_ERROR":
       return 502;
+    case "RATE_LIMITED":
+      return 429;
     default:
       return 422;
   }

@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import type { Hono } from "hono";
-import { balances, TwClient, waitForTx } from "@gremio/core";
+import { balances, buildSetupTx, friendbot, submitSignedClassic, TwClient, waitForTx } from "@gremio/core";
 import { OpenRouterLlm } from "./agents/llm.js";
 import { Runner } from "./agents/runner.js";
 import { createApp } from "./app.js";
@@ -39,7 +39,7 @@ export class Marketplace extends DurableObject<Env> {
       this.deps = {
         db,
         tw: new TwClient(cfg.twApiKey),
-        chain: { balances, waitForTx },
+        chain: { balances, waitForTx, friendbot, buildSetupTx, submitSignedClassic },
         keys: cfg.keys,
         now: Date.now,
         mutex: new KeyedMutex(),

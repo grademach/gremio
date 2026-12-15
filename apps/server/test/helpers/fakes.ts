@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { StrKey } from "@stellar/stellar-sdk";
-import { toStroops, txHashHex, type Balances, type SendResult, type Stroops, type TwError, type TxOutcome, type UnsignedTx } from "@gremio/core";
+import { Account, Asset, BASE_FEE, Operation, StrKey, TransactionBuilder } from "@stellar/stellar-sdk";
+import { fromStroops, NETWORK_PASSPHRASE, parseTx, toStroops, txHashHex, USDC, type Balances, type SendResult, type Stroops, type TwError, type TxOutcome, type UnsignedTx } from "@gremio/core";
 import type { ChainPort, TwPort } from "../../src/deps.js";
 import { fakeUnsignedTx } from "./tx.js";
 
@@ -59,9 +59,45 @@ export class FakeChain implements ChainPort {
   /** Simulated RPC latency per waitForTx call. */
   delayMs = 0;
 
+  /** Addresses friendbot hasn't funded yet (every other account exists). */
+  missing = new Set<string>();
+  friendbotCalls: string[] = [];
+  submitted: string[] = [];
+
   async balances(address: string): Promise<Balances> {
+    if (this.missing.has(address)) return { exists: false, xlm: 0n, usdc: null };
     const usdc = this.usdc.has(address) ? this.usdc.get(address)! : toStroops(100);
     return { exists: true, xlm: toStroops(10_000), usdc };
+  }
+  async friendbot(address: string): Promise<"funded" | "already"> {
+    this.friendbotCalls.push(address);
+    if (!this.missing.delete(address)) return "already";
+    this.usdc.set(address, null);
+    return "funded";
+  }
+  async buildSetupTx(address: string, target: Stroops): Promise<{ unsignedXdr: string; buy: Stroops } | null> {
+    const b = await this.balances(address);
+    if (!b.exists) throw new Error("account does not exist");
+    const ops = [];
+    if (b.usdc === null) ops.push(Operation.changeTrust({ asset: USDC }));
+    const buy = target - (b.usdc ?? 0n);
+    if (buy > 0n)
+      ops.push(
+        Operation.pathPaymentStrictReceive({ sendAsset: Asset.native(), sendMax: "500", destination: address, destAsset: USDC, destAmount: fromStroops(buy), path: [] }),
+      );
+    if (!ops.length) return null;
+    const t = new TransactionBuilder(new Account(address, "1"), { fee: BASE_FEE, networkPassphrase: NETWORK_PASSPHRASE });
+    for (const op of ops) t.addOperation(op);
+    return { unsignedXdr: t.setTimeout(300).build().toXDR(), buy: buy > 0n ? buy : 0n };
+  }
+  async submitSignedClassic(signedXdr: string): Promise<string> {
+    this.submitted.push(signedXdr);
+    const tx = parseTx(signedXdr);
+    for (const op of tx.operations) {
+      if (op.type === "changeTrust" && !this.usdc.get(tx.source)) this.usdc.set(tx.source, 0n);
+      if (op.type === "pathPaymentStrictReceive") this.usdc.set(op.destination, (this.usdc.get(op.destination) ?? 0n) + toStroops(op.destAmount));
+    }
+    return txHashHex(signedXdr);
   }
   async waitForTx(hash: string): Promise<TxOutcome> {
     this.waits.push(hash);

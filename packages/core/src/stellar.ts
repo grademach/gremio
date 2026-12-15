@@ -51,7 +51,10 @@ export interface Balances {
 
 export async function balances(address: string): Promise<Balances> {
   const acct = await loadAccount(address);
-  if (!acct) return { exists: false, xlm: 0n, usdc: null };
+  return acct ? balancesOf(acct) : { exists: false, xlm: 0n, usdc: null };
+}
+
+function balancesOf(acct: Horizon.AccountResponse): Balances {
   let xlm = 0n;
   let usdc: Stroops | null = null;
   for (const b of acct.balances) {
@@ -100,29 +103,92 @@ export async function ensureUsdcTrustline(kp: Keypair): Promise<"added" | "exist
   return "added";
 }
 
+/** A path payment to self that buys exactly `amount` USDC with XLM on the testnet DEX (10% slippage room). */
+export async function usdcBuyOp(destination: string, amount: Stroops): Promise<{ op: xdr.Operation; sendMax: string }> {
+  const dest = fromStroops(amount);
+  const paths = await horizon().strictReceivePaths([Asset.native()], USDC, dest).call();
+  const best = paths.records.sort((a, b) => Number(a.source_amount) - Number(b.source_amount))[0];
+  if (!best) throw new Error("no XLM->USDC path on the testnet DEX right now");
+  const sendMax = fromStroops((toStroops(best.source_amount) * 110n) / 100n);
+  const op = Operation.pathPaymentStrictReceive({
+    sendAsset: Asset.native(),
+    sendMax,
+    destination,
+    destAsset: USDC,
+    destAmount: dest,
+    path: best.path.map((p) => (p.asset_type === "native" ? Asset.native() : new Asset(p.asset_code!, p.asset_issuer!))),
+  });
+  return { op, sendMax };
+}
+
 /**
  * Buy exactly `amount` USDC with XLM on the testnet DEX (path payment to self).
  * This is how TW's own audit scripts fund wallets; no manual Circle faucet needed.
  */
 export async function buyUsdcWithXlm(kp: Keypair, amount: Stroops): Promise<{ xlmSpentMax: string }> {
-  const dest = fromStroops(amount);
-  const paths = await horizon().strictReceivePaths([Asset.native()], USDC, dest).call();
-  const best = paths.records.sort((a, b) => Number(a.source_amount) - Number(b.source_amount))[0];
-  if (!best) throw new Error("no XLM->USDC path on the testnet DEX right now");
-  const sendMax = fromStroops((toStroops(best.source_amount) * 110n) / 100n); // 10% slippage room
-  await submitClassic(kp, [
-    Operation.pathPaymentStrictReceive({
-      sendAsset: Asset.native(),
-      sendMax,
-      destination: kp.publicKey(),
-      destAsset: USDC,
-      destAmount: dest,
-      path: best.path.map((p) =>
-        p.asset_type === "native" ? Asset.native() : new Asset(p.asset_code!, p.asset_issuer!),
-      ),
-    }),
-  ]);
+  const { op, sendMax } = await usdcBuyOp(kp.publicKey(), amount);
+  await submitClassic(kp, [op]);
   return { xlmSpentMax: sendMax };
+}
+
+/** How long a browser wallet has to sign the setup transaction. */
+export const SETUP_TX_TIMEOUT_S = 300;
+
+/**
+ * The one transaction a browser wallet signs to get ready for testnet hires: a USDC trustline if it has
+ * none, then a DEX buy that tops USDC up to `target`. null when there is nothing to do.
+ * The account must already exist (friendbot first).
+ */
+export async function buildSetupTx(address: string, target: Stroops): Promise<{ unsignedXdr: string; buy: Stroops } | null> {
+  const acct = await horizon().loadAccount(address);
+  const b = balancesOf(acct);
+  const ops: xdr.Operation[] = [];
+  if (b.usdc === null) ops.push(Operation.changeTrust({ asset: USDC }));
+  const buy = target - (b.usdc ?? 0n);
+  if (buy > 0n) ops.push((await usdcBuyOp(address, buy)).op);
+  if (!ops.length) return null;
+  const t = new TransactionBuilder(acct, { fee: (BigInt(BASE_FEE) * 10n).toString(), networkPassphrase: NETWORK_PASSPHRASE });
+  for (const op of ops) t.addOperation(op);
+  return { unsignedXdr: t.setTimeout(SETUP_TX_TIMEOUT_S).build().toXDR(), buy: buy > 0n ? buy : 0n };
+}
+
+/**
+ * The relay only forwards setup transactions: from `address`, signed by it, and made only of a USDC
+ * trustline and XLM->USDC buys paid to itself. Anything else is refused, so the endpoint can't be used
+ * as a general-purpose relay.
+ */
+export function checkSetupTx(signedXdr: string, address: string): { ok: true } | { ok: false; message: string } {
+  let tx: Transaction;
+  try {
+    tx = parseTx(signedXdr);
+  } catch {
+    return { ok: false, message: "not a testnet transaction envelope" };
+  }
+  if (tx.source !== address) return { ok: false, message: "the transaction is not from this address" };
+  if (!tx.operations.length) return { ok: false, message: "the transaction has no operations" };
+  for (const op of tx.operations) {
+    if (op.source && op.source !== address) return { ok: false, message: "an operation has a different source account" };
+    if (op.type === "changeTrust") {
+      const a = op.line as Asset;
+      if (!(a instanceof Asset) || !a.equals(USDC)) return { ok: false, message: "only a USDC trustline can be added" };
+      if (op.limit !== undefined && Number(op.limit) === 0) return { ok: false, message: "removing the trustline is not a setup step" };
+    } else if (op.type === "pathPaymentStrictReceive") {
+      if (op.destination !== address || !op.destAsset.equals(USDC) || !op.sendAsset.isNative())
+        return { ok: false, message: "only XLM->USDC buys paid to this address are allowed" };
+    } else return { ok: false, message: `operation ${op.type} is not a setup step` };
+  }
+  if (!hasValidSignature(signedXdr, address)) return { ok: false, message: "the transaction is not signed by this address" };
+  return { ok: true };
+}
+
+/** Submit a signed classic transaction to Horizon; resolves with its hash once it is in a ledger. */
+export async function submitSignedClassic(signedXdr: string): Promise<string> {
+  try {
+    const r = await horizon().submitTransaction(parseTx(signedXdr));
+    return r.hash;
+  } catch (e) {
+    throw new Error(`horizon submit failed: ${horizonErrorDetail(e)}`);
+  }
 }
 
 export async function payUsdc(from: Keypair, to: string, amount: Stroops) {
