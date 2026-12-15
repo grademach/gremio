@@ -13,6 +13,7 @@
     "types": "cf workers types"
   },
   "dependencies": {
+    "@creit.tech/stellar-wallets-kit": "2.8.0",
     "@gremio/core": "workspace:*",
     "@stellar/stellar-sdk": "^17.5.0",
     "better-sqlite3": "^13.2.0",

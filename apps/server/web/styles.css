@@ -189,6 +189,12 @@ code {
   white-space: nowrap;
 }
 
+.rail__wallet {
+  color: var(--on-form-2);
+  font-size: var(--s-small);
+  white-space: nowrap;
+}
+
 .foot {
   padding: 1.25rem max(1rem, (100% - 76rem) / 2);
   border-top: var(--rule) solid var(--form-hair);
@@ -475,9 +481,44 @@ input:focus {
   border: var(--rule) solid var(--pen);
   background: var(--pen-wash);
 }
-.pay__option--off {
-  cursor: not-allowed;
-  opacity: 0.6;
+
+/* The own-wallet option: sits under its radio, inside the same fieldset, without a frame of its own. */
+.wallet {
+  display: grid;
+  gap: 0.625rem;
+  justify-items: start;
+  padding: 0.25rem 0 0.25rem 0.875rem;
+}
+.wallet__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.875rem;
+  max-width: 60ch;
+  margin: 0;
+  color: var(--ink-2);
+}
+.wallet__line .num:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+.wallet__bal {
+  font-size: var(--s-small);
+}
+.wallet__change {
+  min-height: 0;
+  font-size: var(--s-small);
+}
+.wallet__step {
+  margin: 0;
+  color: var(--pen-deep);
+  font-weight: 600;
+}
+.wallet__error {
+  margin: 0;
+  color: var(--verm);
+  font-size: var(--s-small);
+  font-weight: 600;
 }
 
 /* ── Order page ───────────────────────────────────────────── */

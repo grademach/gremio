@@ -1,4 +1,4 @@
-import type { Gig, OrderView, TreeNode } from "@gremio/core";
+import type { Gig, OrderView, PreparedTx, TreeNode, UserAction } from "@gremio/core";
 
 /** The public API, as the browser sees it. Same origin: the Worker serves both. */
 export class ApiError extends Error {
@@ -19,11 +19,21 @@ export interface Evidence {
 }
 
 /** An action result (TW RFC 0004 envelope). */
-export interface ActionResult {
+export interface Envelope<T> {
   ok: boolean;
   transactionState: string | null;
-  data: OrderView | null;
+  data: T | null;
   error?: { reasonCode: string; message: string };
+}
+export type ActionResult = Envelope<OrderView>;
+
+/** A visitor's own testnet account, as the setup flow needs it. */
+export interface WalletInfo {
+  address: string;
+  exists: boolean;
+  xlm: string;
+  /** null when the account has no USDC trustline. */
+  usdc: string | null;
 }
 
 async function call<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
@@ -38,9 +48,9 @@ async function call<T>(path: string, init?: { method?: string; body?: unknown })
   return data as T;
 }
 
-async function act(path: string, body: unknown = {}): Promise<ActionResult> {
+async function act<T = OrderView>(path: string, body: unknown = {}): Promise<Envelope<T>> {
   try {
-    return await call<ActionResult>(path, { method: "POST", body });
+    return await call<Envelope<T>>(path, { method: "POST", body });
   } catch (e) {
     if (e instanceof ApiError) return { ok: false, transactionState: null, data: null, error: { reasonCode: e.reasonCode ?? "ERROR", message: e.message } };
     throw e;
@@ -64,4 +74,18 @@ export const api = {
   demoApprove: (id: string) => act(`/api/demo/orders/${enc(id)}/approve`),
   demoDispute: (id: string, reason: string) => act(`/api/demo/orders/${enc(id)}/dispute`, { reason }),
   session: () => call<{ orderIds: string[] }>("/api/demo/session"),
+
+  /** Hire with the visitor's own wallet: the order is theirs to fund once its escrow is deployed. */
+  hire: async (gigId: string, brief: string, buyer: string) =>
+    (await call<{ order: OrderView }>("/api/orders", { method: "POST", body: { gigId, brief, buyer } })).order,
+  ordersOf: (buyer: string) => call<OrderView[]>(`/api/orders?buyer=${enc(buyer)}`),
+  prepare: (id: string, action: UserAction, body: { signer: string; reason?: string }) =>
+    act<PreparedTx>(`/api/orders/${enc(id)}/actions/${action}/prepare`, body),
+  submit: (id: string, action: UserAction, signedXdr: string) => act(`/api/orders/${enc(id)}/actions/${action}/submit`, { signedXdr }),
+
+  wallet: (address: string) => call<WalletInfo>(`/api/wallet/${enc(address)}`),
+  walletSetup: (address: string) =>
+    call<{ wallet: WalletInfo; setup: { unsignedXdr: string; buy: string } | null }>(`/api/wallet/${enc(address)}/setup`, { method: "POST", body: {} }),
+  walletSetupSubmit: (address: string, signedXdr: string) =>
+    call<{ hash: string; wallet: WalletInfo }>(`/api/wallet/${enc(address)}/setup/submit`, { method: "POST", body: { signedXdr } }),
 };

@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import type { Gig } from "@gremio/core";
 import { api, ApiError } from "../api.ts";
 import { BackIcon } from "../components/Icons.tsx";
+import { WalletPanel } from "../components/WalletPanel.tsx";
 import { EXAMPLE_BRIEF } from "../lib/examples.ts";
+import { useWallet } from "../lib/wallet.tsx";
 
 export function GigPage() {
   const { id = "" } = useParams();
@@ -13,6 +15,10 @@ export function GigPage() {
   const [brief, setBrief] = useState(EXAMPLE_BRIEF[id] ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pay, setPay] = useState<"demo" | "wallet">("demo");
+  const [walletReady, setWalletReady] = useState(false);
+  const onReady = useCallback((ok: boolean) => setWalletReady(ok), []);
+  const wallet = useWallet();
 
   useEffect(() => {
     api.gig(id).then(setGig, () => setMissing(true));
@@ -23,7 +29,7 @@ export function GigPage() {
     setBusy(true);
     setError(null);
     try {
-      const order = await api.demoHire(id, brief.trim());
+      const order = pay === "wallet" && wallet.address ? await api.hire(id, brief.trim(), wallet.address) : await api.demoHire(id, brief.trim());
       navigate(`/orders/${order.id}`);
     } catch (err) {
       setBusy(false);
@@ -66,19 +72,20 @@ export function GigPage() {
         <fieldset className="pay">
           <legend>Pay with</legend>
           <label className="pay__option">
-            <input type="radio" name="pay" defaultChecked />
+            <input type="radio" name="pay" checked={pay === "demo"} onChange={() => setPay("demo")} />
             <span>
               <strong>Demo wallet</strong> Nothing to set up. Gremio's testnet treasury pays and lets this browser approve.
             </span>
           </label>
-          <label className="pay__option pay__option--off">
-            <input type="radio" name="pay" disabled />
+          <label className="pay__option">
+            <input type="radio" name="pay" checked={pay === "wallet"} onChange={() => setPay("wallet")} />
             <span>
-              <strong>My Stellar wallet</strong> Freighter, LOBSTR or xBull. Coming soon.
+              <strong>My Stellar wallet</strong> Sign the payment and the approval yourself, on testnet.
             </span>
           </label>
+          {pay === "wallet" && <WalletPanel price={gig.price} onReady={onReady} />}
         </fieldset>
-        <button className="button button--primary" disabled={busy || !brief.trim()}>
+        <button className="button button--primary" disabled={busy || !brief.trim() || (pay === "wallet" && !walletReady)}>
           {busy ? "Placing the order…" : `Hire for ${gig.price} USDC`}
         </button>
         {error && (

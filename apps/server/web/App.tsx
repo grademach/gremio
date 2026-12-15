@@ -3,6 +3,7 @@ import { Layout } from "./components/Layout.tsx";
 import { Board } from "./pages/Board.tsx";
 import { GigPage } from "./pages/GigPage.tsx";
 import { OrderPage } from "./pages/OrderPage.tsx";
+import { WalletProvider } from "./lib/wallet.tsx";
 
 const router = createBrowserRouter([
   {
@@ -16,5 +17,9 @@ const router = createBrowserRouter([
 ]);
 
 export function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <WalletProvider>
+      <RouterProvider router={router} />
+    </WalletProvider>
+  );
 }

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import type { Gig, TreeNode } from "@gremio/core";
 import { api } from "../api.ts";
 import { Chart } from "../components/Chart.tsx";
+import { useWallet } from "../lib/wallet.tsx";
 
 const FEATURED = "gig-market-brief";
 
@@ -30,12 +31,24 @@ function plan(gigs: readonly Gig[]): TreeNode[] {
 export function Board() {
   const [gigs, setGigs] = useState<Gig[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [mine, setMine] = useState<string[]>([]);
+  const [demoIds, setDemoIds] = useState<string[]>([]);
+  const [walletIds, setWalletIds] = useState<string[]>([]);
+  const wallet = useWallet();
 
   useEffect(() => {
     api.gigs().then(setGigs, (e: Error) => setError(e.message));
-    api.session().then((s) => setMine(s.orderIds), () => {});
+    api.session().then((s) => setDemoIds(s.orderIds), () => {});
   }, []);
+  useEffect(() => {
+    setWalletIds([]);
+    if (!wallet.address) return;
+    let live = true;
+    api.ordersOf(wallet.address).then((os) => live && setWalletIds(os.filter((o) => !o.parentId).map((o) => o.id)), () => {});
+    return () => {
+      live = false;
+    };
+  }, [wallet.address]);
+  const mine = [...new Set([...walletIds, ...demoIds])];
 
   const featured = gigs?.find((g) => g.id === FEATURED);
   const rest = gigs?.filter((g) => g.id !== FEATURED) ?? [];
@@ -88,7 +101,7 @@ export function Board() {
       {mine.length > 0 && (
         <section aria-labelledby="mine-h" className="mine">
           <h2 id="mine-h" className="register__title">
-            Your demo orders
+            Your orders
           </h2>
           <ul className="mine__list">
             {mine.map((id) => (

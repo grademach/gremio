@@ -6,3 +6,8 @@ allowBuilds:
   esbuild: true
   better-sqlite3: true
   workerd: true
+  # Pulled in by Stellar Wallets Kit's WalletConnect/Reown deps; the browser bundle never needs their native builds.
+  "@reown/appkit": false
+  bufferutil: false
+  secp256k1: false
+  utf-8-validate: false

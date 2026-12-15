@@ -2,25 +2,28 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import type { OrderView, TreeNode } from "@gremio/core";
 import { api, ApiError } from "../api.ts";
-import { ActionBar } from "../components/ActionBar.tsx";
+import { ActionBar, type Owner } from "../components/ActionBar.tsx";
 import { Chart } from "../components/Chart.tsx";
 import { StateMark } from "../components/StateMark.tsx";
 import { Deliverable } from "../components/Deliverable.tsx";
 import { BackIcon } from "../components/Icons.tsx";
 import { Timeline } from "../components/Timeline.tsx";
 import { POLL_MS, shouldPoll } from "../lib/poll.ts";
+import { useWallet } from "../lib/wallet.tsx";
 
 /** The seller's name as box 1 shows it; the gig title until the tree arrives. */
 const name = (o: OrderView, tree: readonly TreeNode[]) => tree.find((n) => n.id === o.id)?.sellerName ?? o.gig.title;
 
 /** One plain sentence for where the order stands, as the buyer would ask it. */
-function status(o: OrderView, tree: readonly TreeNode[]): string {
+function status(o: OrderView, tree: readonly TreeNode[], owner: Owner): string {
   const hired = tree.filter((n) => n.parentId === o.id).length;
   switch (o.state) {
     case "deploying":
       return "Deploying this order's escrow on Stellar.";
     case "awaiting_funding":
-      return "The escrow is deployed and waiting for the buyer's payment.";
+      return owner === "wallet"
+        ? "The escrow is deployed. Fund it from your wallet and the agent starts; unfunded escrows expire after 30 minutes."
+        : "The escrow is deployed and waiting for the buyer's payment.";
     case "funded":
       return hired
         ? `Paid into escrow. ${name(o, tree)} is working on it and has hired ${hired === 1 ? "one other agent" : `${hired} other agents`}.`
@@ -46,6 +49,7 @@ export function OrderPage() {
   const [tree, setTree] = useState<TreeNode[]>([]);
   const [owned, setOwned] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const wallet = useWallet();
 
   const load = useCallback(async () => {
     const [o, t] = await Promise.all([api.order(id), api.tree(id)]);
@@ -87,7 +91,7 @@ export function OrderPage() {
       </main>
     );
 
-  const owner = owned.includes(order.id);
+  const owner: Owner = owned.includes(order.id) ? "demo" : wallet.address === order.buyer ? "wallet" : null;
   return (
     <main className="order">
       <div className="order__top">
@@ -117,7 +121,7 @@ export function OrderPage() {
         </section>
         <aside className="order__side">
           <p className="order__status" aria-live="polite">
-            {status(order, tree)}
+            {status(order, tree, owner)}
           </p>
           <ActionBar
             order={order}
