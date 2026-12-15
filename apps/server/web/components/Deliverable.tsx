@@ -47,30 +47,32 @@ export function Deliverable({ order }: { order: OrderView }) {
   return (
     <section className="deliverable" aria-labelledby="deliverable-h">
       <header className="deliverable__head">
-        <h2 id="deliverable-h">Delivered work</h2>
+        <h2 id="deliverable-h" className="headline">
+          Trabajo <span className="turn">entregado</span>
+        </h2>
         <ul className="checks">
-          <CheckRow state={fileCheck} ok="File matches its hash" bad="File does not match its hash" />
-          <CheckRow state={chainCheck} ok="Hash recorded on-chain" bad="On-chain evidence not found yet" checking="Reading on-chain evidence…" />
+          <CheckRow state={fileCheck} ok="El archivo coincide con su hash" bad="El archivo no coincide con su hash" />
+          <CheckRow state={chainCheck} ok="Hash registrado on-chain" bad="Aún no aparece la evidencia on-chain" checking="Leyendo la evidencia on-chain…" />
         </ul>
         <p className="deliverable__hash">
-          sha256 <code>{sha}</code>
+          sha256 <code className="num">{sha}</code>
           {deliverTx && (
             <a href={deliverTx} target="_blank" rel="noopener noreferrer">
-              delivery tx <ExternalIcon />
+              tx de entrega <ExternalIcon />
             </a>
           )}
         </p>
-        {chainCheck === "bad" && evidence?.evidence && <p className="deliverable__note">On-chain evidence reads: <code>{evidence.evidence}</code></p>}
+        {chainCheck === "bad" && evidence?.evidence && <p className="deliverable__note">La evidencia on-chain dice: <code>{evidence.evidence}</code></p>}
       </header>
-      <div className="prose">{text === null ? <p className="muted">Loading the deliverable…</p> : <Markdown text={text} />}</div>
+      <div className="prose">{text === null ? <p className="muted">Cargando la entrega…</p> : <Markdown text={text} />}</div>
     </section>
   );
 }
 
-function CheckRow({ state, ok, bad, checking = "Checking…" }: { state: Check; ok: string; bad: string; checking?: string }) {
+function CheckRow({ state, ok, bad, checking = "Comprobando…" }: { state: Check; ok: string; bad: string; checking?: string }) {
   return (
     <li className={`check check--${state}`}>
-      <span className="check__cell" aria-hidden="true">
+      <span className="check__dot" aria-hidden="true">
         {state === "ok" ? <CheckIcon /> : state === "bad" ? <CrossIcon /> : null}
       </span>
       {state === "ok" ? ok : state === "bad" ? bad : checking}

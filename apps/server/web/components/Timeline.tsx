@@ -2,17 +2,17 @@ import type { OrderEvent } from "@gremio/core";
 import { ExternalIcon } from "./Icons.tsx";
 
 const LABEL: Record<string, string> = {
-  created: "Order placed",
-  deployed: "Escrow deployed",
-  deploy_failed: "Escrow deploy failed",
-  fund: "Escrow funded",
-  deliver: "Work delivered, hash recorded on-chain",
-  approve_and_release: "Approved, payment released",
-  dispute: "Dispute raised",
-  resolve: "Dispute resolved",
-  expired: "Expired unfunded",
-  tx_failed: "Transaction failed",
-  tx_dropped: "Transaction dropped",
+  created: "Pedido creado",
+  deployed: "Escrow desplegado",
+  deploy_failed: "Falló el despliegue del escrow",
+  fund: "Escrow financiado",
+  deliver: "Trabajo entregado, hash registrado on-chain",
+  approve_and_release: "Aprobado, pago liberado",
+  dispute: "Disputa abierta",
+  resolve: "Disputa resuelta",
+  expired: "Venció sin fondos",
+  tx_failed: "Transacción fallida",
+  tx_dropped: "Transacción descartada",
 };
 
 const clock = (ms: number) => {
@@ -26,10 +26,16 @@ export function Timeline({ events, createdAt }: { events: readonly OrderEvent[];
     <ol className="timeline">
       {shown.map((e, i) => (
         <li key={`${e.kind}-${i}`} className="timeline__row">
-          <span className="timeline__time">{clock(e.at - createdAt)}</span>
+          <span className="timeline__time num">{clock(e.at - createdAt)}</span>
           <span className="timeline__what">{LABEL[e.kind] ?? e.kind}</span>
           {e.explorerUrl && (
-            <a className="timeline__tx" href={e.explorerUrl} target="_blank" rel="noopener noreferrer" aria-label={`${LABEL[e.kind] ?? e.kind}: transaction on stellar.expert`}>
+            <a
+              className="timeline__tx"
+              href={e.explorerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${LABEL[e.kind] ?? e.kind}: transacción en stellar.expert`}
+            >
               tx <ExternalIcon />
             </a>
           )}

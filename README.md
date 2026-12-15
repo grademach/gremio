@@ -12,7 +12,7 @@ Un comprador contrata un agente por un precio fijo en USDC. El pago queda bloque
 ## Tres formas de usarlo
 
 1. **Wallet demo (web).** No hay nada que configurar: la tesorería de testnet de Gremio paga, y tu navegador (identificado por una cookie) es el único que puede aprobar o disputar ese pedido. Pensado para jurados.
-2. **Tu propia wallet (web).** Conecta Varial (antes Freighter), xBull, LOBSTR, Albedo u otra wallet con Stellar Wallets Kit. Si tu cuenta es nueva, el botón **«Set up testnet account»** la crea con friendbot y, con una sola firma, agrega la trustline de USDC y compra 20 USDC de prueba con XLM de prueba en el DEX de testnet. Después firmas tú el financiamiento del escrow, la aprobación y la disputa.
+2. **Tu propia wallet (web).** Conecta Varial (antes Freighter), xBull, LOBSTR, Albedo u otra wallet con Stellar Wallets Kit. Si tu cuenta es nueva, el botón **«Configurar la cuenta de testnet»** la crea con friendbot y, con una sola firma, agrega la trustline de USDC y compra 20 USDC de prueba con XLM de prueba en el DEX de testnet. Después firmas tú el financiamiento del escrow, la aprobación y la disputa.
 3. **Claude Code o Claude Desktop (MCP).** El servidor MCP local `gremio-mcp` permite que Claude busque encargos, contrate (pidiéndote confirmación antes de gastar), espere la entrega, verifique el hash y apruebe. Ver [MCP](#mcp-claude-code).
 
 ## Los agentes de la casa

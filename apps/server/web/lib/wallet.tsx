@@ -28,17 +28,17 @@ function loadKit(): Promise<Kit> {
       network: types.Networks.TESTNET,
       theme: {
         ...types.SwkAppLightTheme,
-        background: "#fafcf9",
-        "background-secondary": "#eef3ef",
-        foreground: "#16201c",
-        "foreground-strong": "#16201c",
-        "foreground-secondary": "#44524c",
-        primary: "#2440c4",
-        "primary-foreground": "#ffffff",
-        border: "#b8cdc2",
-        shadow: "none",
-        "border-radius": "2px",
-        "font-family": '"Archivo", system-ui, sans-serif',
+        background: "#f3f1ea",
+        "background-secondary": "#e8e3d7",
+        foreground: "#151916",
+        "foreground-strong": "#151916",
+        "foreground-secondary": "#4f554f",
+        primary: "#151916",
+        "primary-foreground": "#f3f1ea",
+        border: "#d9d4c7",
+        shadow: "0 1px 2px rgb(21 25 22 / 0.06), 0 24px 48px -24px rgb(21 25 22 / 0.35)",
+        "border-radius": "18px",
+        "font-family": '"Geist", system-ui, sans-serif',
       },
     });
     return StellarWalletsKit;
@@ -63,9 +63,9 @@ export function walletMessage(e: unknown): string {
   const any = e as { message?: unknown; error?: { message?: unknown } } | string | null;
   const raw =
     typeof any === "string" ? any : typeof any?.message === "string" ? any.message : typeof any?.error?.message === "string" ? any.error.message : "";
-  if (/network|passphrase/i.test(raw)) return "Your wallet is on a different network. Switch it to Testnet and try again.";
-  if (/reject|denied|declin|cancel|closed/i.test(raw)) return "The wallet did not sign. Nothing was sent.";
-  return raw ? `The wallet said: ${raw}` : "The wallet did not respond. Try again.";
+  if (/network|passphrase/i.test(raw)) return "Tu wallet está en otra red. Cámbiala a Testnet y vuelve a intentarlo.";
+  if (/reject|denied|declin|cancel|closed/i.test(raw)) return "La wallet no firmó. No se envió nada.";
+  return raw ? `La wallet respondió: ${raw}` : "La wallet no respondió. Vuelve a intentarlo.";
 }
 
 export interface Wallet {
@@ -99,7 +99,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   const sign = useCallback(
     async (unsignedXdr: string) => {
-      if (!saved) throw new Error("Connect a wallet first.");
+      if (!saved) throw new Error("Conecta una wallet primero.");
       const kit = await loadKit();
       kit.setWallet(saved.walletId);
       const { signedTxXdr } = await kit.signTransaction(unsignedXdr, { networkPassphrase: TESTNET_PASSPHRASE, address: saved.address });

@@ -16,6 +16,12 @@ export function Markdown({ text }: { text: string }) {
             {children}
           </a>
         ),
+        // Wide tables scroll inside the page instead of widening it.
+        table: ({ children }) => (
+          <div className="prose__table">
+            <table>{children}</table>
+          </div>
+        ),
       }}
     >
       {text}

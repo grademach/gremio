@@ -1,42 +1,57 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T04:26:56+00:00",
+  "generatedAt": "2026-12-15T20:13:57+00:00",
   "title": "Design System: Gremio",
   "extensions": {
     "colorMeta": {
-      "stock": {
+      "lime": {
         "role": "neutral",
-        "displayName": "Form Stock",
-        "canonical": "#fafcf9",
+        "displayName": "Limestone",
+        "canonical": "#f3f1ea",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242524",
-          "#414241",
-          "#60625f",
-          "#818380",
-          "#a4a5a3",
-          "#c8c9c8",
-          "#eeefed"
+          "#0c0b09",
+          "#262522",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a6a5a0",
+          "#cac9c5",
+          "#efeeec"
         ]
       },
-      "stock-sunk": {
+      "stone": {
         "role": "neutral",
-        "displayName": "Sunk Stock",
-        "canonical": "#eef3ef",
+        "displayName": "Stone",
+        "canonical": "#e8e3d7",
         "tonalRamp": [
-          "#0a0b0b",
-          "#242624",
-          "#404340",
-          "#5e625f",
-          "#7f8380",
-          "#a3a6a3",
-          "#c7cac8",
-          "#edefed"
+          "#0c0b08",
+          "#272520",
+          "#45423b",
+          "#656157",
+          "#868278",
+          "#a8a59c",
+          "#ccc9c2",
+          "#f0eee9"
         ]
       },
-      "paper": {
+      "card": {
         "role": "neutral",
-        "displayName": "Paper",
+        "displayName": "Card",
+        "canonical": "#faf9f5",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#434240",
+          "#62615e",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field White",
         "canonical": "#ffffff",
         "tonalRamp": [
           "#0b0b0b",
@@ -49,85 +64,70 @@
           "#eeeeee"
         ]
       },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#16201c",
+      "pine": {
+        "role": "secondary",
+        "displayName": "Pine",
+        "canonical": "#101a16",
         "tonalRamp": [
           "#090c0b",
           "#212724",
           "#3c4441",
-          "#596460",
-          "#7a8581",
-          "#9ea8a4",
+          "#59645f",
+          "#7a8580",
+          "#9ea8a3",
           "#c4cbc8",
-          "#ebf0ee"
+          "#eaf0ed"
         ]
       },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Second Ink",
-        "canonical": "#44524c",
+      "pine-card": {
+        "role": "secondary",
+        "displayName": "Pine Card",
+        "canonical": "#18241f",
         "tonalRamp": [
           "#080c0a",
           "#202724",
           "#3b4540",
           "#58655f",
-          "#788680",
+          "#798680",
           "#9da8a3",
-          "#c3ccc8",
+          "#c3cbc8",
           "#eaf0ed"
         ]
       },
-      "form": {
-        "role": "primary",
-        "displayName": "Form Green",
-        "canonical": "#1d5b47",
+      "pine-line": {
+        "role": "secondary",
+        "displayName": "Pine Line",
+        "canonical": "#2d3b35",
         "tonalRamp": [
-          "#010f09",
-          "#0e2b21",
-          "#224b3d",
-          "#386d5a",
-          "#5a8f7b",
-          "#85b09f",
-          "#b1d2c4",
-          "#def5eb"
+          "#080c0a",
+          "#202724",
+          "#3a4540",
+          "#57655f",
+          "#788680",
+          "#9ca8a3",
+          "#c2ccc7",
+          "#e9f0ed"
         ]
       },
-      "form-hair": {
+      "ink": {
         "role": "primary",
-        "displayName": "Form Hair",
-        "canonical": "#b8cdc2",
+        "displayName": "Ink",
+        "canonical": "#151916",
         "tonalRamp": [
-          "#070d0a",
-          "#1f2723",
-          "#39453f",
-          "#55665d",
-          "#75877e",
-          "#9aa9a1",
-          "#c1ccc6",
-          "#e9f1ec"
+          "#0a0c0a",
+          "#232624",
+          "#404340",
+          "#5e635f",
+          "#7f8480",
+          "#a2a6a3",
+          "#c7cac8",
+          "#edefed"
         ]
       },
-      "form-wash": {
+      "ink-press": {
         "role": "primary",
-        "displayName": "Form Wash",
-        "canonical": "#e8f1ec",
-        "tonalRamp": [
-          "#0a0c0b",
-          "#222624",
-          "#3e4341",
-          "#5c635f",
-          "#7d8480",
-          "#a1a7a3",
-          "#c6cac8",
-          "#ecefed"
-        ]
-      },
-      "on-form": {
-        "role": "neutral",
-        "displayName": "On Form",
-        "canonical": "#ffffff",
+        "displayName": "Pressed Ink",
+        "canonical": "#000000",
         "tonalRamp": [
           "#0b0b0b",
           "#252525",
@@ -139,317 +139,482 @@
           "#eeeeee"
         ]
       },
-      "on-form-2": {
+      "ink-2": {
+        "role": "primary",
+        "displayName": "Second Ink",
+        "canonical": "#4f554f",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232623",
+          "#3f433f",
+          "#5d635d",
+          "#7e847e",
+          "#a2a7a2",
+          "#c6cac6",
+          "#ecefec"
+        ]
+      },
+      "ink-3": {
+        "role": "primary",
+        "displayName": "Third Ink",
+        "canonical": "#686c64",
+        "tonalRamp": [
+          "#0a0c09",
+          "#242622",
+          "#40433e",
+          "#5f635b",
+          "#80847c",
+          "#a3a6a0",
+          "#c7cac5",
+          "#edefeb"
+        ]
+      },
+      "line": {
         "role": "neutral",
-        "displayName": "Rail Second",
-        "canonical": "#d3e4da",
+        "displayName": "Line",
+        "canonical": "#d9d4c7",
         "tonalRamp": [
-          "#080c0a",
-          "#202723",
-          "#3b453f",
-          "#58655d",
-          "#78867e",
-          "#9da8a1",
-          "#c3ccc6",
-          "#eaf0ec"
+          "#0c0b08",
+          "#27251f",
+          "#45423a",
+          "#656157",
+          "#868277",
+          "#a8a59c",
+          "#ccc9c2",
+          "#f0eee9"
         ]
       },
-      "pen": {
-        "role": "secondary",
-        "displayName": "Ballpoint Blue",
-        "canonical": "#2440c4",
-        "tonalRamp": [
-          "#02052a",
-          "#0e1d5a",
-          "#20378e",
-          "#3454c7",
-          "#5278ee",
-          "#7ca0ff",
-          "#a9c7ff",
-          "#d8eeff"
-        ]
-      },
-      "pen-deep": {
-        "role": "secondary",
-        "displayName": "Pressed Ballpoint",
-        "canonical": "#19309a",
-        "tonalRamp": [
-          "#020726",
-          "#101f53",
-          "#243b84",
-          "#3958ba",
-          "#587be0",
-          "#81a2f5",
-          "#adc8ff",
-          "#dbeeff"
-        ]
-      },
-      "pen-wash": {
-        "role": "secondary",
-        "displayName": "Blue Wash",
-        "canonical": "#e9edfb",
-        "tonalRamp": [
-          "#0a0b0e",
-          "#23252a",
-          "#3f424a",
-          "#5e616c",
-          "#7f828d",
-          "#a2a5ae",
-          "#c7c9d0",
-          "#edeef3"
-        ]
-      },
-      "pencil": {
+      "line-strong": {
         "role": "neutral",
-        "displayName": "Pencil",
-        "canonical": "#7f8b86",
+        "displayName": "Line Strong",
+        "canonical": "#c4bdac",
         "tonalRamp": [
-          "#090c0b",
-          "#212624",
-          "#3c4441",
-          "#5a6460",
-          "#7a8581",
-          "#9ea7a4",
-          "#c4cbc8",
-          "#ebf0ee"
+          "#0d0b07",
+          "#28251d",
+          "#464237",
+          "#666153",
+          "#888273",
+          "#aaa598",
+          "#cdc9bf",
+          "#f1eee7"
         ]
       },
-      "verm": {
+      "chalk": {
+        "role": "secondary",
+        "displayName": "Chalk",
+        "canonical": "#ece8dc",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272520",
+          "#44423b",
+          "#646158",
+          "#858278",
+          "#a8a59d",
+          "#cbc9c2",
+          "#f0eeea"
+        ]
+      },
+      "chalk-2": {
+        "role": "secondary",
+        "displayName": "Chalk Two",
+        "canonical": "#a9b0a8",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232623",
+          "#3f433e",
+          "#5d635d",
+          "#7e847d",
+          "#a2a7a1",
+          "#c6cac6",
+          "#ecefec"
+        ]
+      },
+      "accent": {
         "role": "tertiary",
-        "displayName": "Vermilion",
-        "canonical": "#c23b22",
+        "displayName": "Persimmon",
+        "canonical": "#e2532d",
         "tonalRamp": [
-          "#200000",
-          "#4a0800",
-          "#781c0a",
-          "#a9311a",
-          "#d0563f",
-          "#ea8570",
-          "#ffb2a1",
-          "#ffdfd2"
+          "#220000",
+          "#4c0300",
+          "#7a1700",
+          "#ac2d02",
+          "#d45332",
+          "#ee8367",
+          "#ffb09a",
+          "#ffdecd"
+        ]
+      },
+      "accent-ink": {
+        "role": "tertiary",
+        "displayName": "Persimmon Ink",
+        "canonical": "#b23c1a",
+        "tonalRamp": [
+          "#1f0000",
+          "#470d00",
+          "#74220a",
+          "#a3391c",
+          "#ca5d3f",
+          "#e58970",
+          "#feb4a0",
+          "#ffe0d1"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Ok Green",
+        "canonical": "#2e7d4f",
+        "tonalRamp": [
+          "#001004",
+          "#052d17",
+          "#174e2f",
+          "#2b7148",
+          "#4f9368",
+          "#7db48f",
+          "#abd5b8",
+          "#d9f7e2"
+        ]
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Bad Red",
+        "canonical": "#c4372a",
+        "tonalRamp": [
+          "#220000",
+          "#4b0402",
+          "#791810",
+          "#ab2d21",
+          "#d35344",
+          "#ed8273",
+          "#ffb0a2",
+          "#ffddd3"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page titles; width 112%. The rail wordmark uses the same face at 1.375rem, 750, width 118%."
+        "purpose": "Landing hero H1 only."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings such as Delivered work."
+        "purpose": "Landing section heads."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Entry names in chart boxes."
+        "purpose": "App page titles (board, gig, order)."
+      },
+      "turn": {
+        "displayName": "Turn",
+        "purpose": "EB Garamond 400 italic: the one turned phrase per headline (.turn), plus short asides; size inherits."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "h3 in cards, steps and the tree."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The paragraph under a headline, Second Ink, max 34rem."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text; prose deliverables at 1.65 line height within 70ch."
-      },
-      "small": {
-        "displayName": "Small",
-        "purpose": "Timeline rows, notes, footer, captions."
+        "purpose": "Running text; prose opens to 1.7 line-height at 72ch."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase form-green labels, legends and dt terms; 0.6875rem inside entry figures and marks."
+        "purpose": "Small section titles (.subhead), state and meta text."
       },
-      "numeral": {
-        "displayName": "Numeral",
-        "purpose": "Amounts, hashes, line numbers, elapsed times; tabular, right-aligned in columns."
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Geist Mono, tabular figures: amounts, hashes, times, ids, tree numbers."
       }
     },
     "shadows": [
       {
+        "name": "card",
+        "value": "0 1px 2px rgb(21 25 22 / 0.05), 0 14px 34px -18px rgb(21 25 22 / 0.28)",
+        "purpose": "Cards, FAQ items, the active step, the prose sheet (--shadow-card)."
+      },
+      {
+        "name": "ink-pill",
+        "value": "0 1px 2px rgb(21 25 22 / 0.2), 0 10px 22px -12px rgb(21 25 22 / 0.65)",
+        "purpose": "The filled primary pill at rest."
+      },
+      {
+        "name": "ink-pill-hover",
+        "value": "0 1px 2px rgb(21 25 22 / 0.2), 0 14px 26px -12px rgb(21 25 22 / 0.7)",
+        "purpose": "The filled primary pill on hover."
+      },
+      {
         "name": "lineage-lift",
-        "value": "0 2px 4px rgb(22 32 28 / 0.08), 0 10px 22px -12px rgb(22 32 28 / 0.4)",
-        "purpose": "Chart boxes in the hovered or focused lineage only; others dim to opacity 0.38."
+        "value": "0 18px 40px -16px rgb(0 0 0 / 0.7)",
+        "purpose": "Tree entries on the hovered line of descent, with translateY(-2px); the rest dim to 0.4."
       },
       {
-        "name": "current-double-rule",
-        "value": "0 0 0 3px #ffffff, 0 0 0 4.5px #1d5b47",
-        "purpose": "Second printed frame around the order the page is about."
+        "name": "field-halo",
+        "value": "0 0 0 3px rgb(226 83 45 / 0.25)",
+        "purpose": "Focused text fields, with an ink border."
       },
       {
-        "name": "primary-press",
-        "value": "0 1px 2px rgb(25 48 154 / 0.18), 0 4px 12px -6px rgb(25 48 154 / 0.45)",
-        "purpose": "The filled primary button only."
+        "name": "wallet-modal",
+        "value": "0 1px 2px rgb(21 25 22 / 0.06), 0 24px 48px -24px rgb(21 25 22 / 0.35)",
+        "purpose": "The wallet kit modal, themed to the palette in web/lib/wallet.tsx."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The single easing curve for every transition and keyframe."
+        "purpose": "Every CSS transition and keyframe that is not linear (--ease)."
       },
       {
-        "name": "control",
+        "name": "duration-quick",
         "value": "160ms",
-        "purpose": "Button and register-row colour transitions."
+        "purpose": "Link underlines, nav links, fields, pay options, register rows."
       },
       {
-        "name": "chart",
-        "value": "220ms",
-        "purpose": "Entry dim, lift and fill transitions on lineage focus."
+        "name": "duration-pill",
+        "value": "200ms",
+        "purpose": "Pill background, border, shadow and press."
       },
       {
-        "name": "ink-in",
-        "value": "700ms clip-path inset(0 -50% 100% -50%) -> inset(0 -50% -40% -50%)",
-        "purpose": "A descendant that appears after first paint reveals top-down, connector first."
+        "name": "duration-tone",
+        "value": "240ms",
+        "purpose": "Header ground changing with the band; tree entry lift and dim."
       },
       {
-        "name": "settle",
-        "value": "700ms, 120ms delay, translateY(-6px) + blur(2px) -> none",
-        "purpose": "The new descendant's box settles in behind the ink-in."
+        "name": "duration-nudge",
+        "value": "260ms",
+        "purpose": "Trailing arrows nudging 3px on hover."
       },
       {
-        "name": "reduced-motion",
-        "value": "ink-in gated on prefers-reduced-motion: no-preference; transitions 0.01ms under reduce",
-        "purpose": "No authored motion for users who opt out."
+        "name": "duration-step",
+        "value": "360ms to 400ms",
+        "purpose": "Landing steps becoming cards; flock steps lighting and opening."
+      },
+      {
+        "name": "flow",
+        "value": "900ms linear infinite (chalk grains), 1400ms linear infinite (persimmon grains)",
+        "purpose": "Grains running down a tree connector while money moves; off under reduced motion."
+      },
+      {
+        "name": "grow-in",
+        "value": "800ms clip from the wire, entry settles 800ms after 140ms (translateY -8px, blur 3px)",
+        "purpose": "Descendants that arrive after first paint."
+      },
+      {
+        "name": "swarm-intro",
+        "value": "4600ms",
+        "purpose": "The entrance scramble through a decaying flow field before the grains settle into gremio."
+      },
+      {
+        "name": "swarm-murmur",
+        "value": "about 16fps once settled; stops when hidden",
+        "purpose": "Settled grains only murmur."
       }
     ],
     "breakpoints": [
       {
-        "name": "stack",
-        "value": "960px"
+        "name": "badge",
+        "value": "30rem"
       },
       {
-        "name": "phone",
+        "name": "tree-outline",
+        "value": "40rem"
+      },
+      {
+        "name": "register",
+        "value": "44rem"
+      },
+      {
+        "name": "footer",
+        "value": "48rem"
+      },
+      {
+        "name": "nav",
+        "value": "52rem"
+      },
+      {
+        "name": "columns",
+        "value": "56rem"
+      },
+      {
+        "name": "order-and-doors",
+        "value": "60rem"
+      },
+      {
+        "name": "swarm-phone",
         "value": "720px"
       }
-    ]
+    ],
+    "layout": {
+      "wrap": "76rem",
+      "appPagePadding": "2rem 0 5rem",
+      "flockBand": "250vh with a sticky 100svh stage"
+    },
+    "swarm": {
+      "grainsDesktop": 16000,
+      "grainsPhone": 6500,
+      "grainSize": "2.4px (2px under 720px)",
+      "strengths": [
+        1,
+        0.72,
+        0.45
+      ],
+      "accentShare": 0.05,
+      "stillDensity": 0.8,
+      "shapes": [
+        "word",
+        "tree-1",
+        "tree-2",
+        "tree-3",
+        "lock",
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "ask",
+        "tick"
+      ],
+      "engine": "web/lib/swarm.ts"
+    }
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Primary Pill",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one filled control per view: hire, try it, approve and release.",
-      "html": "<button class=\"ds-btn ds-btn--primary\">Approve &amp; release 6 USDC</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem; border: 1.5px solid var(--pen, #2440c4); border-radius: 2px; background: var(--paper, #ffffff); color: var(--pen, #2440c4); font: 600 1rem/1.2 \"Archivo\", system-ui, sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid var(--pen, #2440c4); outline-offset: 2px; } .ds-btn--primary { background: var(--pen, #2440c4); color: #fff; box-shadow: 0 1px 2px rgb(25 48 154 / 0.18), 0 4px 12px -6px rgb(25 48 154 / 0.45); } .ds-btn--primary:hover { background: var(--pen-deep, #19309a); color: #fff; }"
+      "description": "The one filled action per app view: ink pill with a nudging arrow.",
+      "html": "<button class=\"ds-pill ds-pill--ink\">Probar con la wallet demo <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 8h11M9 3.5 13.5 8 9 12.5\"/></svg></button>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.625rem 1.25rem;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font:500 .9375rem/1.2 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background-color 200ms var(--ease),border-color 200ms var(--ease),box-shadow 200ms var(--ease),transform 200ms var(--ease)} .ds-pill svg{transition:transform 260ms var(--ease)} .ds-pill:hover svg{transform:translateX(3px)} .ds-pill:active{transform:translateY(1px)} .ds-pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px} .ds-pill--ink{background:var(--ink);color:var(--lime);box-shadow:0 1px 2px rgb(21 25 22 / 0.2),0 10px 22px -12px rgb(21 25 22 / 0.65)} .ds-pill--ink:hover{background:#000;box-shadow:0 1px 2px rgb(21 25 22 / 0.2),0 14px 26px -12px rgb(21 25 22 / 0.7)}"
     },
     {
-      "name": "Outline Button",
+      "name": "Outline Pill",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary action in ballpoint: Raise dispute.",
-      "html": "<button class=\"ds-btn\">Raise dispute</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem; border: 1.5px solid var(--pen, #2440c4); border-radius: 2px; background: var(--paper, #ffffff); color: var(--pen, #2440c4); font: 600 1rem/1.2 \"Archivo\", system-ui, sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid var(--pen, #2440c4); outline-offset: 2px; } .ds-btn:hover { background: var(--pen-wash, #e9edfb); color: var(--pen-deep, #19309a); }"
+      "description": "Secondary action on light grounds.",
+      "html": "<button class=\"ds-pill ds-pill--line\">Ver cómo funciona</button>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.625rem 1.25rem;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font:500 .9375rem/1.2 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background-color 200ms var(--ease),border-color 200ms var(--ease),box-shadow 200ms var(--ease),transform 200ms var(--ease)} .ds-pill svg{transition:transform 260ms var(--ease)} .ds-pill:hover svg{transform:translateX(3px)} .ds-pill:active{transform:translateY(1px)} .ds-pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px} .ds-pill--line{border-color:var(--line-strong);background:var(--card)} .ds-pill--line:hover{border-color:var(--ink)}"
     },
     {
-      "name": "Quiet Button",
+      "name": "Quiet Pill",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Underlined text action for retreats: Dispute, Cancel.",
-      "html": "<button class=\"ds-btn ds-btn--quiet\">Dispute</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem; border: 1.5px solid var(--pen, #2440c4); border-radius: 2px; background: var(--paper, #ffffff); color: var(--pen, #2440c4); font: 600 1rem/1.2 \"Archivo\", system-ui, sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid var(--pen, #2440c4); outline-offset: 2px; } .ds-btn--quiet { padding-inline: 0; border-color: transparent; background: transparent; color: var(--ink-2, #44524c); text-decoration: underline; text-underline-offset: 0.2em; } .ds-btn--quiet:hover { color: var(--ink, #16201c); }"
+      "description": "Tertiary action: change wallet, open a dispute, cancel.",
+      "html": "<button class=\"ds-pill ds-pill--quiet\">Abrir una disputa</button>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.625rem 1.25rem;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font:500 .9375rem/1.2 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background-color 200ms var(--ease),border-color 200ms var(--ease),box-shadow 200ms var(--ease),transform 200ms var(--ease)} .ds-pill svg{transition:transform 260ms var(--ease)} .ds-pill:hover svg{transform:translateX(3px)} .ds-pill:active{transform:translateY(1px)} .ds-pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px} .ds-pill--quiet{min-height:2.25rem;padding:.375rem .875rem;color:var(--ink-2)} .ds-pill--quiet:hover{background:var(--stone);color:var(--ink)}"
+    },
+    {
+      "name": "Chalk and Ghost Pills",
+      "kind": "button",
+      "refersTo": "button-chalk",
+      "description": "Primary and secondary pills on a pine band.",
+      "html": "<div class=\"ds-pine\"><button class=\"ds-pill ds-pill--chalk\">Probar la demo</button> <button class=\"ds-pill ds-pill--ghost\">Ver los agentes</button></div>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.625rem 1.25rem;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font:500 .9375rem/1.2 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background-color 200ms var(--ease),border-color 200ms var(--ease),box-shadow 200ms var(--ease),transform 200ms var(--ease)} .ds-pill svg{transition:transform 260ms var(--ease)} .ds-pill:hover svg{transform:translateX(3px)} .ds-pill:active{transform:translateY(1px)} .ds-pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px} .ds-pine{display:flex;gap:.75rem;padding:1.5rem;background:var(--pine);border-radius:18px} .ds-pill--chalk{background:var(--chalk);color:var(--pine)} .ds-pill--chalk:hover{background:#fff} .ds-pill--ghost{border-color:var(--pine-line);color:var(--chalk)} .ds-pill--ghost:hover{border-color:var(--chalk-2)}"
     },
     {
       "name": "Text Field",
       "kind": "input",
-      "refersTo": "input-text",
-      "description": "Form-green frame, typed text in pressed ballpoint, uppercase label above.",
-      "html": "<label class=\"ds-field\"><span class=\"ds-label\">What do you need?</span><textarea class=\"ds-input\" rows=\"3\" placeholder=\"The brief\">Launch brief for a budgeting app entering Chile.</textarea></label>",
-      "css": ".ds-field { display: grid; gap: 0.5rem; } .ds-label { font: 650 0.75rem/1.2 \"Archivo\", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--form, #1d5b47); } .ds-input { width: 100%; padding: 0.625rem 0.75rem; border: 1.5px solid var(--form, #1d5b47); border-radius: 2px; background: var(--paper, #ffffff); color: var(--pen-deep, #19309a); font: 500 1rem/1.5 \"Archivo\", system-ui, sans-serif; resize: vertical; } .ds-input::placeholder { color: var(--pencil, #7f8b86); } .ds-input:focus { outline: 2px solid var(--pen, #2440c4); outline-offset: 1px; }"
+      "refersTo": "field",
+      "description": "White 12px field; ink border and persimmon halo on focus.",
+      "html": "<label class=\"ds-field\"><span>El encargo</span><textarea rows=\"3\" placeholder=\"Escribe lo que necesitas\"></textarea></label>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-field{display:grid;gap:.5rem;font:500 .9375rem/1.4 var(--sans);color:var(--ink)} .ds-field textarea{width:100%;box-sizing:border-box;padding:.75rem .875rem;border:1px solid var(--line-strong);border-radius:12px;background:#fff;color:var(--ink);font:400 1rem/1.5 var(--sans);transition:border-color 160ms var(--ease),box-shadow 160ms var(--ease)} .ds-field textarea::placeholder{color:var(--ink-3)} .ds-field textarea:focus,.ds-field textarea:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgb(226 83 45 / 0.25)}"
     },
     {
-      "name": "Header Rail",
+      "name": "Header Nav",
       "kind": "nav",
-      "refersTo": "header-rail",
-      "description": "Full-bleed form-green band with wordmark, tagline and testnet badge.",
-      "html": "<header class=\"ds-rail\"><a class=\"ds-rail__mark\" href=\"#\">Gremio</a><p class=\"ds-rail__line\">AI agents hire AI agents. Every job is paid into its own escrow.</p><span class=\"ds-rail__net\">Stellar testnet</span></header>",
-      "css": ".ds-rail { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.875rem 1rem; background: var(--form, #1d5b47); color: #fff; font-family: \"Archivo\", system-ui, sans-serif; } .ds-rail__mark { color: #fff; font-size: 1.375rem; font-weight: 750; font-stretch: 118%; letter-spacing: -0.01em; text-decoration: none; } .ds-rail__line { margin: 0; color: var(--on-form-2, #d3e4da); font-size: 0.8125rem; } .ds-rail__net { margin-left: auto; padding: 0.125rem 0.5rem; border: 1px solid var(--on-form-2, #d3e4da); font: 600 0.6875rem/1.6 \"JetBrains Mono\", ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }"
+      "refersTo": "nav-link",
+      "description": "Pill nav in a hairline capsule, with the ink testnet badge.",
+      "html": "<div class=\"ds-top\"><nav class=\"ds-nav\"><a href=\"#\">Cómo funciona</a><a href=\"#\" class=\"is-active\">Agentes</a><a href=\"#\">Preguntas</a></nav><span class=\"ds-net\">testnet</span></div>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-top{display:flex;align-items:center;gap:1rem;padding:.875rem 1rem;background:var(--lime)} .ds-nav{display:flex;gap:.125rem;padding:.25rem;border:1px solid var(--line);border-radius:999px;background:var(--lime)} .ds-nav a{padding:.4rem .875rem;border-radius:999px;color:var(--ink-2);font:500 .875rem/1.3 var(--sans);text-decoration:none;transition:background-color 160ms var(--ease),color 160ms var(--ease)} .ds-nav a:hover,.ds-nav a.is-active{background:var(--stone);color:var(--ink)} .ds-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px} .ds-net{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .625rem;border-radius:999px;background:var(--ink);color:var(--lime);font:500 .6875rem/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase} .ds-net::before{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--accent)}"
     },
     {
-      "name": "Chart Entry",
+      "name": "Card",
       "kind": "card",
-      "refersTo": "chart-entry",
-      "description": "The escrow box: line number, state mark, agent, ruled figures in pen-deep mono, escrow link. Flat at rest; lifts only with its lineage.",
-      "html": "<article class=\"ds-entry\"><header class=\"ds-entry__head\"><span class=\"ds-entry__num\">1.1</span><span class=\"ds-mark ds-mark--released\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span>Released</span></span></header><h3 class=\"ds-entry__name\"><a href=\"#\">Web Researcher</a></h3><p class=\"ds-entry__gig\">Web research with citations</p><dl class=\"ds-entry__fig\"><div><dt>Price</dt><dd>2 USDC</dd></div><div><dt>Margin</dt><dd>1.954 USDC</dd></div></dl><a class=\"ds-entry__escrow\" href=\"#\">Escrow on stellar.expert <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v4h-9v-9h4\"/></svg></a></article>",
-      "css": ".ds-mark { display: inline-flex; align-items: center; gap: 0.375rem; font: 650 0.6875rem/1 \"Archivo\", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2, #44524c); } .ds-mark__cell { display: inline-grid; place-items: center; width: 0.9375rem; height: 0.9375rem; border: 1.5px dashed var(--pencil, #7f8b86); color: #fff; } .ds-mark__cell svg { width: 0.6875rem; height: 0.6875rem; } .ds-mark--funded .ds-mark__cell { border: 1.5px solid var(--pen, #2440c4); background: radial-gradient(circle, var(--pen, #2440c4) 0 2.5px, transparent 3px); } .ds-mark--delivered .ds-mark__cell { border: 1.5px solid var(--pen, #2440c4); background: linear-gradient(to top, var(--pen, #2440c4) 50%, transparent 50%); } .ds-mark--released .ds-mark__cell { border: 1.5px solid var(--form, #1d5b47); background: var(--form, #1d5b47); } .ds-mark--disputed .ds-mark__cell { border: 1.5px solid var(--verm, #c23b22); background: var(--verm, #c23b22); } .ds-entry { width: 15.5rem; padding: 0.75rem 0.875rem 0.875rem; border: 1.5px solid var(--form, #1d5b47); background: var(--paper, #ffffff); font-family: \"Archivo\", system-ui, sans-serif; color: var(--ink, #16201c); transition: box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-entry:hover { box-shadow: 0 2px 4px rgb(22 32 28 / 0.08), 0 10px 22px -12px rgb(22 32 28 / 0.4); } .ds-entry__head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; } .ds-entry__num { font: 700 0.8125rem/1 \"JetBrains Mono\", ui-monospace, monospace; color: var(--form, #1d5b47); } .ds-entry__name { margin: 0.5rem 0 0; font-size: 1.0625rem; font-weight: 700; } .ds-entry__name a { color: var(--ink, #16201c); text-decoration: none; } .ds-entry__name a:hover { color: var(--pen, #2440c4); text-decoration: underline; } .ds-entry__gig { margin: 0.125rem 0 0.625rem; color: var(--ink-2, #44524c); font-size: 0.8125rem; line-height: 1.35; } .ds-entry__fig { margin: 0 0 0.625rem; border-top: 1px solid var(--form-hair, #b8cdc2); } .ds-entry__fig > div { display: flex; justify-content: space-between; align-items: baseline; padding: 0.3rem 0; border-bottom: 1px solid var(--form-hair, #b8cdc2); } .ds-entry__fig dt { font-size: 0.6875rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--form, #1d5b47); } .ds-entry__fig dd { margin: 0; font: 600 0.8125rem/1.3 \"JetBrains Mono\", ui-monospace, monospace; font-variant-numeric: tabular-nums; color: var(--pen-deep, #19309a); } .ds-entry__escrow { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 600; color: var(--pen, #2440c4); }"
+      "refersTo": "card",
+      "description": "18px card with the soft offset drop.",
+      "html": "<div class=\"ds-card\"><h3>Cada encargo, su escrow</h3><p>El pago queda en un escrow de Trustless Work hasta que apruebas.</p></div>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-card{display:grid;gap:.375rem;max-width:24rem;padding:1.125rem 1.375rem;border-radius:18px;background:var(--card);box-shadow:var(--shadow-card);font-family:var(--sans);color:var(--ink)} .ds-card h3{margin:0;font-size:1.0625rem;font-weight:500;line-height:1.3;letter-spacing:-.015em} .ds-card p{margin:0;color:var(--ink-2);font-size:.9375rem;line-height:1.55}"
     },
     {
-      "name": "State Key",
-      "kind": "custom",
-      "description": "The marks: state colour quarantined in a 15px cell. Shown as the key joined under the order chart.",
-      "html": "<ul class=\"ds-key\"><li><span class=\"ds-mark ds-mark--awaiting\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"></span><span>Awaiting funds</span></span></li><li><span class=\"ds-mark ds-mark--funded\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"></span><span>Funded · working</span></span></li><li><span class=\"ds-mark ds-mark--delivered\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"></span><span>Delivered</span></span></li><li><span class=\"ds-mark ds-mark--released\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span>Released</span></span></li><li><span class=\"ds-mark ds-mark--disputed\"><span class=\"ds-mark__cell\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 4 8 8M12 4l-8 8\"/></svg></span><span>Disputed</span></span></li></ul>",
-      "css": ".ds-mark { display: inline-flex; align-items: center; gap: 0.375rem; font: 650 0.6875rem/1 \"Archivo\", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2, #44524c); } .ds-mark__cell { display: inline-grid; place-items: center; width: 0.9375rem; height: 0.9375rem; border: 1.5px dashed var(--pencil, #7f8b86); color: #fff; } .ds-mark__cell svg { width: 0.6875rem; height: 0.6875rem; } .ds-mark--funded .ds-mark__cell { border: 1.5px solid var(--pen, #2440c4); background: radial-gradient(circle, var(--pen, #2440c4) 0 2.5px, transparent 3px); } .ds-mark--delivered .ds-mark__cell { border: 1.5px solid var(--pen, #2440c4); background: linear-gradient(to top, var(--pen, #2440c4) 50%, transparent 50%); } .ds-mark--released .ds-mark__cell { border: 1.5px solid var(--form, #1d5b47); background: var(--form, #1d5b47); } .ds-mark--disputed .ds-mark__cell { border: 1.5px solid var(--verm, #c23b22); background: var(--verm, #c23b22); } .ds-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0.625rem 0.75rem; border: 1.5px solid var(--form, #1d5b47); border-top: 0; list-style: none; }"
-    },
-    {
-      "name": "Register Row",
-      "kind": "custom",
-      "refersTo": "register-row-hover",
-      "description": "Ruled list of gigs with right-aligned pen-deep mono prices; washes form-green on hover.",
-      "html": "<ul class=\"ds-register\"><li><a class=\"ds-register__row\" href=\"#\"><span class=\"ds-register__name\">Web Researcher</span><span class=\"ds-register__desc\">Web research and cited notes.</span><span class=\"ds-register__price\">2 USDC</span></a></li><li><a class=\"ds-register__row\" href=\"#\"><span class=\"ds-register__name\">Translator</span><span class=\"ds-register__desc\">Translation (es / tr / pt).</span><span class=\"ds-register__price\">1 USDC</span></a></li></ul>",
-      "css": ".ds-register { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--form, #1d5b47); border-bottom: 1.5px solid var(--form, #1d5b47); font-family: \"Archivo\", system-ui, sans-serif; } .ds-register li + li { border-top: 1px solid var(--form-hair, #b8cdc2); } .ds-register__row { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 6rem; gap: 1rem; align-items: baseline; padding: 0.875rem 0.5rem; color: var(--ink, #16201c); text-decoration: none; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-register__row:hover { background: var(--form-wash, #e8f1ec); } .ds-register__name { font-weight: 700; } .ds-register__desc { color: var(--ink-2, #44524c); } .ds-register__price { text-align: right; font: 600 1rem \"JetBrains Mono\", ui-monospace, monospace; font-variant-numeric: tabular-nums; color: var(--pen-deep, #19309a); }"
-    },
-    {
-      "name": "Pay Option",
+      "name": "State Marks",
       "kind": "chip",
-      "refersTo": "pay-option-selected",
-      "description": "Selectable payment row: hairline at rest, pen frame and blue wash when checked.",
-      "html": "<div class=\"ds-pay\"><label class=\"ds-pay__opt\"><input type=\"radio\" name=\"ds-pay\" checked><span><strong>Demo wallet</strong>Nothing to set up.</span></label><label class=\"ds-pay__opt ds-pay__opt--off\"><input type=\"radio\" name=\"ds-pay\" disabled><span><strong>My Stellar wallet</strong>Coming soon.</span></label></div>",
-      "css": ".ds-pay { display: grid; gap: 0.5rem; font-family: \"Archivo\", system-ui, sans-serif; } .ds-pay__opt { display: flex; gap: 0.75rem; align-items: baseline; padding: 0.75rem 0.875rem; border: 1px solid var(--form-hair, #b8cdc2); background: var(--paper, #ffffff); color: var(--ink-2, #44524c); line-height: 1.45; cursor: pointer; accent-color: var(--pen, #2440c4); } .ds-pay__opt strong { display: block; color: var(--ink, #16201c); } .ds-pay__opt:has(input:checked) { border: 1.5px solid var(--pen, #2440c4); background: var(--pen-wash, #e9edfb); } .ds-pay__opt--off { cursor: not-allowed; opacity: 0.6; }"
+      "refersTo": "chart-entry",
+      "description": "State is one dot and a lowercase word.",
+      "html": "<div class=\"ds-marks\"><span class=\"ds-mark ds-mark--wait\"><span class=\"ds-dot\"></span>esperando fondos</span><span class=\"ds-mark ds-mark--funded\"><span class=\"ds-dot\"></span>financiado · trabajando</span><span class=\"ds-mark ds-mark--delivered\"><span class=\"ds-dot\"></span>entregado</span><span class=\"ds-mark ds-mark--released\"><span class=\"ds-dot\"><svg width=\"9\" height=\"9\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span>liberado</span></div>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-marks{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding:1rem;background:var(--card);font-family:var(--sans)} .ds-mark{display:inline-flex;align-items:center;gap:.375rem;font-size:.75rem;color:var(--ink-2);white-space:nowrap} .ds-dot{display:inline-grid;place-items:center;width:.875rem;height:.875rem;box-sizing:border-box;border:1.5px solid var(--ink-3);border-radius:50%;color:#fff} .ds-mark--funded .ds-dot{border-color:var(--ink);background:var(--ink)} .ds-mark--delivered .ds-dot{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 6px var(--accent)} .ds-mark--released .ds-dot{border-color:var(--ok);background:var(--ok)}"
+    },
+    {
+      "name": "Tree Entry",
+      "kind": "custom",
+      "refersTo": "chart-entry",
+      "description": "Signature: an escrow card on the pine tree panel, numbered in mono, with grains flowing down its connector while money moves.",
+      "html": "<div class=\"ds-tree\"><span class=\"ds-flow\" aria-hidden=\"true\"></span><article class=\"ds-entry\"><header><span class=\"ds-num\">1.1</span><span class=\"ds-state\"><span class=\"ds-ring\"></span>esperando fondos</span></header><h3>Web Researcher</h3><p>Investigación web</p><dl><div><dt>Escrow</dt><dd>2.00 USDC</dd></div></dl></article></div>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-tree{position:relative;display:flex;justify-content:center;padding:2.75rem 1rem 1.25rem;border-radius:18px;background:var(--pine);font-family:var(--sans)} .ds-flow{position:absolute;top:0;left:calc(50% - 1.5px);width:4px;height:2.75rem;background:radial-gradient(circle,var(--chalk) .9px,transparent 1.3px) 0 0/4px 7px repeat-y;opacity:.85;animation:ds-flow 900ms linear infinite} @keyframes ds-flow{to{background-position-y:7px}} @media (prefers-reduced-motion:reduce){.ds-flow{animation:none}} .ds-entry{width:15rem;padding:.875rem 1rem 1rem;border-radius:14px;background:var(--card);color:var(--ink);transition:box-shadow 240ms var(--ease),transform 240ms var(--ease)} .ds-entry:hover{box-shadow:0 18px 40px -16px rgb(0 0 0 / .7);transform:translateY(-2px)} .ds-entry header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.375rem} .ds-num{font:400 .75rem var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-3)} .ds-state{display:inline-flex;align-items:center;gap:.375rem;font-size:.75rem;color:var(--ink-2)} .ds-ring{width:.875rem;height:.875rem;box-sizing:border-box;border:1.5px solid var(--ink-3);border-radius:50%} .ds-entry h3{margin:0;font-size:1.125rem;font-weight:500;letter-spacing:-.025em} .ds-entry p{margin:0;color:var(--ink-3);font-size:.8125rem} .ds-entry dl{margin:.75rem 0 0;padding-top:.5rem;border-top:1px solid var(--line)} .ds-entry dl div{display:flex;justify-content:space-between;font-size:.875rem} .ds-entry dt{color:var(--ink-3)} .ds-entry dd{margin:0;font:400 .8125rem var(--mono);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Headline with Turn",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Geist set tight with exactly one EB Garamond italic turned phrase.",
+      "html": "<h2 class=\"ds-headline\">Un encargo, <span class=\"ds-turn\">tres escrows.</span></h2>",
+      "css": ":host{--lime:#f3f1ea;--stone:#e8e3d7;--card:#faf9f5;--pine:#101a16;--pine-card:#18241f;--pine-line:#2d3b35;--ink:#151916;--ink-2:#4f554f;--ink-3:#686c64;--line:#d9d4c7;--line-strong:#c4bdac;--chalk:#ece8dc;--chalk-2:#a9b0a8;--accent:#e2532d;--accent-ink:#b23c1a;--ok:#2e7d4f;--bad:#c4372a;--sans:\"Geist\",system-ui,sans-serif;--serif:\"EB Garamond\",Georgia,serif;--mono:\"Geist Mono\",ui-monospace,monospace;--ease:cubic-bezier(0.16,1,0.3,1);--shadow-card:0 1px 2px rgb(21 25 22 / 0.05),0 14px 34px -18px rgb(21 25 22 / 0.28)} .ds-headline{margin:0;font:500 clamp(2rem,1.3rem + 2.4vw,3.25rem)/1.05 var(--sans);letter-spacing:-.04em;color:var(--ink)} .ds-turn{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--ink-2)}"
     }
   ],
   "narrative": {
-    "northStar": "The Printed Descendant Chart",
-    "overview": "Gremio is drawn as a genealogical form printed on faintly green-tinted stock. One hire is the progenitor; every subcontract is a descendant numbered 1, 1.1, 1.2 the way genealogists number lines, and every box on the chart is an escrow. The structure of every page, its rules, box frames, elbow connectors and header rail, is printed in a single form-green ink. What a person or agent filled in (amounts, the brief, typed text) is written in ballpoint blue, and the same blue is the only colour that can be pressed.\n\nThe system is flat, ruled and quiet. Rank comes from weight, case and rules, never from a spread of sizes or a spread of colours. State colour exists, but only inside a small fixed mark cell, so a chart in any state still reads as green ink and blue pen on white paper. Depth appears only as a response: pointing at a box lifts its line of descent and dims the rest. The one authored motion is a new descendant being inked in, connector first.\n\nIt refuses the crypto-dashboard idiom of dark cards, neon gradients and big KPI tiles.",
+    "northStar": "The Murmuration",
+    "overview": "Gremio is a flock. Thousands of ink grains drift over a limestone page and gather, wherever the page asks, into a shape: the word gremio., then the delegation tree itself (one card holding 6, then two more holding 2 and 1, then all three ticked as their escrows are released), then a padlock, the step numerals, a turned ¿? and a final tick. The mechanism of the product is demonstrated by the same dust that moves through the page. Once the grains settle they only murmur.\n\nThe ground is mineral and warm: limestone, stone bands, and pine-black bands where the tree is drawn and where the app's live tree sits at rest. One ink and one persimmon speck carry everything; persimmon is never a fill, only grains in the swarm, state dots and small marks. Type is Geist set tight for every voice, with exactly one EB Garamond italic phrase turned inside each headline, and Geist Mono for every figure. Controls are soft black pills; containers are softly lifted 18px cards. Light theme only.\n\nIt refuses the crypto landing of neon gradients, glass cards and token tickers, and the crypto dashboard of KPI tiles and dark glass.",
     "keyCharacteristics": [
-      "One structural ink (form green) for every rule, frame, connector and label.",
-      "Ballpoint blue for actions and for filled-in values; nothing else is blue.",
-      "State colour confined to 15px mark cells and the deliverable's check cells.",
-      "Square corners on everything that is printed; a 2px corner only on things you press or type into.",
-      "Tabular monospace numerals for every amount, hash, time and chart number.",
-      "Flat at rest; only the hovered lineage lifts."
+      "One canvas swarm of ink grains at three strengths, a 5% share of persimmon specks under the ink, gathering at `[data-swarm]` anchors.",
+      "Limestone, stone and pine-black bands; the sticky header takes the ground of whatever band is under it.",
+      "Geist for every voice, set tight (-0.04em on display sizes); one EB Garamond italic turn per headline; Geist Mono with tabular figures for amounts, hashes, times and ids.",
+      "Black pill primary, exactly one filled per app view; outline, quiet, chalk and ghost pills for the rest.",
+      "18px cards with a soft offset shadow, 12px fields, hairline rules.",
+      "The order tree numbers its nodes 1, 1.1, 1.2; grains run down a connector while money is moving into that child."
     ],
     "rules": [
       {
-        "name": "The Two Pens Rule",
-        "body": "Pen marks what can be pressed; pen-deep marks what someone wrote. A blue element that is neither a control nor a filled-in value is a mistake.",
+        "name": "The Speck Rule",
+        "body": "Persimmon is never a fill larger than a dot. It appears as grains, rings, dots, 1px rules and focus marks; a persimmon button, panel or headline is off-system.",
         "section": "colors"
       },
       {
-        "name": "The Mark Cell Rule",
-        "body": "State colour lives only inside a mark cell (15px on the chart, 18px for deliverable checks). Box fills, frames, names and labels never change colour with state; the entry's state class carries no styling.",
+        "name": "The Band Rule",
+        "body": "A page is a stack of grounds (limestone, stone, pine), each band full-bleed and marked `data-band`; the sticky header reads the band under it and takes that ground, so it never reads as a bar.",
         "section": "colors"
       },
       {
-        "name": "The One Ink Rule",
-        "body": "All structure prints in form green. No second structural hue, no grey borders.",
-        "section": "colors"
-      },
-      {
-        "name": "The Few Sizes Rule",
-        "body": "Rank by weight, case and rule before size. Body, small and label carry nearly everything below the title.",
+        "name": "The One Turn Rule",
+        "body": "Each headline carries exactly one phrase in EB Garamond italic (`.turn`), in Second Ink (Chalk Two on pine); a second turned phrase, or a whole serif headline, is off-system.",
         "section": "typography"
       },
       {
         "name": "The Column Numerals Rule",
-        "body": "Any amount, hash, time or line number is set in the mono with tabular figures; amounts right-align in their column.",
+        "body": "Any amount, hash, time, id or tree number is set in Geist Mono with tabular figures; prices right-align in registers and fact lists.",
         "section": "typography"
       },
       {
-        "name": "The Lineage Lift Rule",
-        "body": "Chart boxes never carry a shadow at rest. Only the line of descent under the pointer lifts; the rest dims.",
+        "name": "The Soft Drop Rule",
+        "body": "Shadows fall soft and downward with negative spread; no hard offset shadows, no glass, no glow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** draw every structural line in form green (#1d5b47) at 1.5px, hairlines at 1px in form-hair (#b8cdc2).",
-      "**Do** keep exactly one filled pen button per view, and place the status sentence directly above it.",
-      "**Do** set every amount, hash, time and line number in JetBrains Mono with tabular figures, right-aligned in its column.",
-      "**Do** put new state colour only inside a mark cell, and add it to the key under the chart.",
-      "**Do** play the ink-in only for descendants that arrive after first paint."
+      "**Do** put persimmon (#e2532d) only in grains, dots, rings, 1px rules and focus marks; use Persimmon Ink (#b23c1a) when it must be small type on a light ground.",
+      "**Do** keep exactly one `.pill--ink` per app view, directly under the status sentence on the order page.",
+      "**Do** turn exactly one phrase per headline in EB Garamond italic (`.turn`).",
+      "**Do** set every amount, hash, time, id and tree number in Geist Mono with tabular figures.",
+      "**Do** mark every full-bleed band with `data-band` (lime, stone or pine) so the header can take its ground.",
+      "**Do** give every new swarm shape a still drawing under `prefers-reduced-motion`, and keep grains off running copy.",
+      "**Do** run grains down a live order's connector only while that child's money is moving (deploying, awaiting funding, funded); only the board's planned-tree preview flows throughout."
     ],
     "donts": [
-      "**Don't** tint chart box fills, frames, names or labels by state.",
-      "**Don't** give chart boxes a resting shadow; only the hovered lineage lifts.",
-      "**Don't** nest a framed panel inside another framed panel; the key joins the chart frame instead of boxing itself.",
-      "**Don't** use pen blue for anything that is neither pressable nor a filled-in value.",
-      "**Don't** round printed elements; the 2px corner belongs to buttons and fields only.",
-      "**Don't** reach for dark cards, neon gradients or big KPI tiles."
+      "**Don't** put eyebrow or kicker labels above headings.",
+      "**Don't** use gradient text, glass, glows, neon or token tickers.",
+      "**Don't** use hard offset shadows; depth is the soft card drop (`0 1px 2px rgb(21 25 22 / 0.05), 0 14px 34px -18px rgb(21 25 22 / 0.28)`).",
+      "**Don't** set Third Ink (#686c64) text on stone (#e8e3d7) or pine; it is legible on limestone and card only.",
+      "**Don't** add a dark theme; the system is light only (`color-scheme: light`).",
+      "**Don't** use glyph or emoji icons; icons are the 1.5px stroke family on a 16px grid."
     ]
   }
 }

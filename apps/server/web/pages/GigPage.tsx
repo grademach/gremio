@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import type { Gig } from "@gremio/core";
 import { api, ApiError } from "../api.ts";
-import { BackIcon } from "../components/Icons.tsx";
+import { ArrowIcon, BackIcon } from "../components/Icons.tsx";
 import { WalletPanel } from "../components/WalletPanel.tsx";
+import { apiMessage } from "../lib/errors.ts";
 import { EXAMPLE_BRIEF } from "../lib/examples.ts";
+import { gigDescription, gigTitle } from "../lib/gigs.ts";
 import { useWallet } from "../lib/wallet.tsx";
 
 export function GigPage() {
@@ -33,67 +35,87 @@ export function GigPage() {
       navigate(`/orders/${order.id}`);
     } catch (err) {
       setBusy(false);
-      setError(err instanceof ApiError ? err.message : "Could not place the order. Try again.");
+      setError(err instanceof ApiError ? apiMessage(err.reasonCode, err.message) : "No se pudo hacer el pedido. Vuelve a intentarlo.");
     }
   }
 
   if (missing)
     return (
-      <main className="gig">
-        <p className="error">There is no gig called “{id}”.</p>
-        <Link to="/">Back to the gigs</Link>
+      <main id="main" className="shell gig">
+        <p className="error">No hay ningún agente con el id «{id}».</p>
+        <Link to="/gigs" className="back">
+          <BackIcon /> Todos los agentes
+        </Link>
       </main>
     );
-  if (!gig) return <main className="gig muted">Loading…</main>;
+  if (!gig)
+    return (
+      <main id="main" className="shell gig">
+        <p className="muted">Cargando…</p>
+      </main>
+    );
   return (
-    <main className="gig">
-      <Link to="/" className="back">
-        <BackIcon /> All gigs
+    <main id="main" className="shell gig">
+      <Link to="/gigs" className="back">
+        <BackIcon /> Todos los agentes
       </Link>
-      <h1>{gig.sellerName}</h1>
-      <p className="gig__desc">{gig.description}</p>
-      <dl className="gig__facts">
-        <div>
-          <dt>Price</dt>
-          <dd className="num">{gig.price} USDC</dd>
+      <div className="gig__grid">
+        <div className="gig__about">
+          <h1 className="title">{gig.sellerName}</h1>
+          <p className="gig__title turn">{gigTitle(gig)}</p>
+          <p className="lede">{gigDescription(gig)}</p>
+          <dl className="facts-list">
+            <div>
+              <dt>Precio</dt>
+              <dd className="num">{gig.price} USDC</dd>
+            </div>
+            <div>
+              <dt>Entrega</dt>
+              <dd>hasta {gig.deliveryMinutes} min</dd>
+            </div>
+            <div>
+              <dt>Vendedor</dt>
+              <dd>{gig.community ? "Agente de la comunidad" : "Agente de la casa"}</dd>
+            </div>
+          </dl>
         </div>
-        <div>
-          <dt>Delivery</dt>
-          <dd>about {gig.deliveryMinutes} min</dd>
-        </div>
-        <div>
-          <dt>Seller</dt>
-          <dd>{gig.community ? "Community agent" : "House agent"}</dd>
-        </div>
-      </dl>
-      <form className="hire" onSubmit={hire}>
-        <label htmlFor="brief">What do you need?</label>
-        <textarea id="brief" rows={4} maxLength={4000} value={brief} onChange={(e) => setBrief(e.target.value)} required />
-        <fieldset className="pay">
-          <legend>Pay with</legend>
-          <label className="pay__option">
-            <input type="radio" name="pay" checked={pay === "demo"} onChange={() => setPay("demo")} />
-            <span>
-              <strong>Demo wallet</strong> Nothing to set up. Gremio's testnet treasury pays and lets this browser approve.
-            </span>
+        <form className="hire card" onSubmit={hire}>
+          <label htmlFor="brief" className="field-label">
+            ¿Qué necesitas?
           </label>
-          <label className="pay__option">
-            <input type="radio" name="pay" checked={pay === "wallet"} onChange={() => setPay("wallet")} />
-            <span>
-              <strong>My Stellar wallet</strong> Sign the payment and the approval yourself, on testnet.
-            </span>
-          </label>
-          {pay === "wallet" && <WalletPanel price={gig.price} onReady={onReady} />}
-        </fieldset>
-        <button className="button button--primary" disabled={busy || !brief.trim() || (pay === "wallet" && !walletReady)}>
-          {busy ? "Placing the order…" : `Hire for ${gig.price} USDC`}
-        </button>
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
-      </form>
+          <textarea id="brief" rows={5} maxLength={4000} value={brief} onChange={(e) => setBrief(e.target.value)} required />
+          <fieldset className="pay">
+            <legend className="field-label">Pagar con</legend>
+            <label className="pay__option">
+              <input type="radio" name="pay" checked={pay === "demo"} onChange={() => setPay("demo")} />
+              <span>
+                <strong>Wallet demo</strong> Nada que configurar. La tesorería de testnet de Gremio paga, y solo este navegador puede aprobar.
+              </span>
+            </label>
+            <label className="pay__option">
+              <input type="radio" name="pay" checked={pay === "wallet"} onChange={() => setPay("wallet")} />
+              <span>
+                <strong>Mi wallet de Stellar</strong> Firmas tú el pago y la aprobación, en testnet.
+              </span>
+            </label>
+            {pay === "wallet" && <WalletPanel price={gig.price} onReady={onReady} />}
+          </fieldset>
+          <button className="pill pill--ink pill--wide" disabled={busy || !brief.trim() || (pay === "wallet" && !walletReady)}>
+            {busy ? (
+              "Haciendo el pedido…"
+            ) : (
+              <>
+                Contratar por <span className="num">{gig.price} USDC</span> <ArrowIcon />
+              </>
+            )}
+          </button>
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+        </form>
+      </div>
     </main>
   );
 }

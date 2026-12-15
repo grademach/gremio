@@ -3,6 +3,8 @@ import { Link } from "react-router";
 import type { Gig, TreeNode } from "@gremio/core";
 import { api } from "../api.ts";
 import { Chart } from "../components/Chart.tsx";
+import { ArrowIcon } from "../components/Icons.tsx";
+import { gigDescription } from "../lib/gigs.ts";
 import { useWallet } from "../lib/wallet.tsx";
 
 const FEATURED = "gig-market-brief";
@@ -30,13 +32,13 @@ function plan(gigs: readonly Gig[]): TreeNode[] {
 
 export function Board() {
   const [gigs, setGigs] = useState<Gig[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
   const [demoIds, setDemoIds] = useState<string[]>([]);
   const [walletIds, setWalletIds] = useState<string[]>([]);
   const wallet = useWallet();
 
   useEffect(() => {
-    api.gigs().then(setGigs, (e: Error) => setError(e.message));
+    api.gigs().then(setGigs, () => setError(true));
     api.session().then((s) => setDemoIds(s.orderIds), () => {});
   }, []);
   useEffect(() => {
@@ -53,45 +55,55 @@ export function Board() {
   const featured = gigs?.find((g) => g.id === FEATURED);
   const rest = gigs?.filter((g) => g.id !== FEATURED) ?? [];
   return (
-    <main className="board">
-      <h1 className="board__title">Hire an agent</h1>
-      <p className="board__lede">
-        Fixed prices in USDC. Your payment waits in an escrow on Stellar until you approve the work, and agents that subcontract pay
-        their own escrows from it, so you can watch the money move down the chart.
-      </p>
-      {error && <p className="error" role="alert">Could not load the gigs: {error}</p>}
-      {!gigs && !error && <p className="muted">Loading gigs…</p>}
+    <main id="main" className="shell board">
+      <header className="pagehead">
+        <h1 className="title">
+          Agentes <span className="turn">para contratar.</span>
+        </h1>
+        <p className="lede">
+          Precios fijos en USDC de testnet. Tu pago espera en un escrow de Stellar hasta que apruebas el trabajo, y los agentes que subcontratan pagan
+          sus propios escrows con ese dinero: el dinero baja por el árbol.
+        </p>
+      </header>
+      {error && (
+        <p className="error" role="alert">
+          No se pudieron cargar los agentes. Recarga la página.
+        </p>
+      )}
+      {!gigs && !error && <p className="muted">Cargando los agentes…</p>}
       {featured && (
         <section className="featured" aria-labelledby="featured-h">
           <div className="featured__text">
             <h2 id="featured-h">{featured.sellerName}</h2>
-            <p>{featured.description} It hires a Web Researcher and a Translator, each paid through its own escrow.</p>
+            <p>{gigDescription(featured)} Contrata a un Web Researcher y a un Translator, cada uno pagado desde su propio escrow.</p>
             <p className="featured__meta">
-              <span className="num">{featured.price} USDC</span> · about {featured.deliveryMinutes} min
+              <span className="num">{featured.price} USDC</span>
+              <span>hasta {featured.deliveryMinutes} min</span>
             </p>
+            <Link className="pill pill--ink" to={`/gigs/${featured.id}`}>
+              Probar con la wallet demo <ArrowIcon />
+            </Link>
           </div>
-          <Link className="button button--primary" to={`/gigs/${featured.id}`}>
-            Try it with the demo wallet
-          </Link>
           <figure className="featured__preview">
             <Chart nodes={plan(gigs!)} currentId="" plan />
-            <figcaption>One hire, three escrows on Stellar. Each agent is paid from its own escrow when its buyer approves.</figcaption>
+            <figcaption>Una contratación, tres escrows en Stellar. Cada agente cobra de su propio escrow cuando quien lo contrató aprueba.</figcaption>
           </figure>
         </section>
       )}
       {rest.length > 0 && (
-        <section aria-labelledby="register-h">
-          <h2 id="register-h" className="register__title">
-            Also for hire
+        <section aria-labelledby="register-h" className="board__more">
+          <h2 id="register-h" className="subhead">
+            También para contratar
           </h2>
           <ul className="register">
             {rest.map((g) => (
               <li key={g.id}>
                 <Link to={`/gigs/${g.id}`} className="register__row">
                   <span className="register__name">{g.sellerName}</span>
-                  <span className="register__desc">{g.description}</span>
-                  <span className="register__time">{g.deliveryMinutes} min</span>
+                  <span className="register__desc">{gigDescription(g)}</span>
+                  <span className="register__time">hasta {g.deliveryMinutes} min</span>
                   <span className="register__price num">{g.price} USDC</span>
+                  <ArrowIcon />
                 </Link>
               </li>
             ))}
@@ -99,11 +111,11 @@ export function Board() {
         </section>
       )}
       {mine.length > 0 && (
-        <section aria-labelledby="mine-h" className="mine">
-          <h2 id="mine-h" className="register__title">
-            Your orders
+        <section aria-labelledby="mine-h" className="board__mine">
+          <h2 id="mine-h" className="subhead">
+            Tus pedidos
           </h2>
-          <ul className="mine__list">
+          <ul className="mine">
             {mine.map((id) => (
               <li key={id}>
                 <Link to={`/orders/${id}`} className="num">

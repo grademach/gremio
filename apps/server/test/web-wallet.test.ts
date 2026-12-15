@@ -67,10 +67,10 @@ describe("wallet helpers", () => {
     expect(canPay(null, "1")).toBe(false);
   });
 
-  it("walletMessage turns wallet rejections into one plain sentence", () => {
-    expect(walletMessage({ code: -4, message: "User declined access" })).toMatch(/did not sign/);
-    expect(walletMessage({ error: { message: "network passphrase mismatch" } })).toMatch(/Switch it to Testnet/);
-    expect(walletMessage("boom")).toBe("The wallet said: boom");
-    expect(walletMessage(undefined)).toMatch(/did not respond/);
+  it("walletMessage turns wallet rejections into one plain sentence, in Spanish", () => {
+    expect(walletMessage({ code: -4, message: "User declined access" })).toMatch(/no firmó/);
+    expect(walletMessage({ error: { message: "network passphrase mismatch" } })).toMatch(/Cámbiala a Testnet/);
+    expect(walletMessage("boom")).toBe("La wallet respondió: boom");
+    expect(walletMessage(undefined)).toMatch(/no respondió/);
   });
 });

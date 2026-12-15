@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, ApiError, type WalletInfo } from "../api.ts";
+import { apiMessage } from "../lib/errors.ts";
 import { shortAddress, useWallet, walletMessage } from "../lib/wallet.tsx";
 
 type Step = "idle" | "connecting" | "friendbot" | "signing" | "submitting";
 
 const STEP_TEXT: Record<Exclude<Step, "idle" | "connecting">, string> = {
-  friendbot: "Creating the account with test XLM from friendbot…",
-  signing: "Confirm in your wallet: add USDC and buy test USDC with test XLM.",
-  submitting: "Sending it to Stellar testnet…",
+  friendbot: "Creando la cuenta con XLM de prueba de friendbot…",
+  signing: "Confirma en tu wallet: agregar USDC y comprar USDC de prueba con XLM de prueba.",
+  submitting: "Enviándolo a Stellar testnet…",
 };
 
 /** Whole USDC with up to 2 decimals: "12.5". */
@@ -32,7 +33,7 @@ export function WalletPanel({ price, onReady }: { price: string; onReady: (ready
       setInfo(w);
       return w;
     } catch {
-      setError("Could not read this wallet's balance. Try again.");
+      setError("No se pudo leer el saldo de esta wallet. Vuelve a intentarlo.");
       return null;
     }
   }, []);
@@ -74,7 +75,7 @@ export function WalletPanel({ price, onReady }: { price: string; onReady: (ready
         setInfo((await api.walletSetupSubmit(address, signed)).wallet);
       }
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : walletMessage(e));
+      setError(e instanceof ApiError ? apiMessage(e.reasonCode, e.message) : walletMessage(e));
       void refresh(address);
     } finally {
       setStep("idle");
@@ -84,9 +85,9 @@ export function WalletPanel({ price, onReady }: { price: string; onReady: (ready
   if (!wallet.address)
     return (
       <div className="wallet">
-        <p className="wallet__line">Varial (formerly Freighter), xBull, LOBSTR, Albedo or another Stellar wallet, set to Testnet. You fund the escrow and approve the work from it.</p>
-        <button type="button" className="button" disabled={step === "connecting"} onClick={connect}>
-          {step === "connecting" ? "Waiting for the wallet…" : "Connect wallet"}
+        <p className="wallet__line">Varial (antes Freighter), xBull, LOBSTR, Albedo u otra wallet de Stellar, en Testnet. Desde ella financias el escrow y apruebas el trabajo.</p>
+        <button type="button" className="pill pill--line" disabled={step === "connecting"} onClick={connect}>
+          {step === "connecting" ? "Esperando a la wallet…" : "Conectar wallet"}
         </button>
         {error && (
           <p className="wallet__error" role="alert">
@@ -104,23 +105,23 @@ export function WalletPanel({ price, onReady }: { price: string; onReady: (ready
         {info &&
           (info.exists ? (
             <span className="wallet__bal num">
-              {info.usdc === null ? "no USDC trustline" : `${usdc(info.usdc)} USDC`} · {Math.floor(Number(info.xlm))} XLM
+              {info.usdc === null ? "sin trustline de USDC" : `${usdc(info.usdc)} USDC`} · {Math.floor(Number(info.xlm))} XLM
             </span>
           ) : (
-            <span className="wallet__bal">not on testnet yet</span>
+            <span className="wallet__bal">todavía no existe en testnet</span>
           ))}
-        <button type="button" className="button button--quiet wallet__change" disabled={step !== "idle"} onClick={wallet.disconnect}>
-          Disconnect
+        <button type="button" className="pill pill--quiet wallet__change" disabled={step !== "idle"} onClick={wallet.disconnect}>
+          Desconectar
         </button>
       </p>
       {info && !ready && step === "idle" && (
         <>
           <p className="wallet__line">
-            {info.exists ? `This gig costs ${price} USDC.` : "This address has no testnet account yet."} One signature sets it up with 20 test
-            USDC, bought with free test XLM.
+            {info.exists ? `Este encargo cuesta ${price} USDC.` : "Esta dirección todavía no tiene cuenta en testnet."} Una sola firma la deja lista con 20
+            USDC de prueba, comprados con XLM de prueba gratis.
           </p>
-          <button type="button" className="button" onClick={setUp}>
-            Set up testnet account
+          <button type="button" className="pill pill--line" onClick={setUp}>
+            Configurar la cuenta de testnet
           </button>
         </>
       )}

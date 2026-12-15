@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { OrderView } from "@gremio/core";
 import { api, type ActionResult } from "../api.ts";
 import { walletAct } from "../lib/walletAct.ts";
+import { apiMessage } from "../lib/errors.ts";
 import { useWallet, walletMessage } from "../lib/wallet.tsx";
 
 /** Who is looking: the browser that placed a demo order, the wallet that bought it, or anyone else. */
@@ -22,7 +23,7 @@ export function ActionBar({ order, owner, onDone }: { order: OrderView; owner: O
 
   if (!owner) {
     if (order.state !== "delivered") return null;
-    return <p className="actions__note">Only the buyer can release this payment.</p>;
+    return <p className="actions__note">Solo quien compró puede liberar este pago.</p>;
   }
   const canFund = owner === "wallet" && can.includes("fund");
   if (!canFund && !can.includes("approve_and_release") && !can.includes("dispute")) return null;
@@ -50,21 +51,21 @@ export function ActionBar({ order, owner, onDone }: { order: OrderView; owner: O
       setDisputing(false);
       onDone(r.data);
     } else if (r.ok || r.transactionState === "lagging" || r.error?.reasonCode === "TX_IN_FLIGHT")
-      setError("Submitted. The network is slow to confirm; this page will update.");
-    else setError(r.error?.message ?? "Something went wrong. Try again.");
+      setError("Enviado. La red tarda en confirmar; esta página se actualizará sola.");
+    else setError(apiMessage(r.error?.reasonCode, r.error?.message));
   }
 
-  const signNote = owner === "wallet" && busy !== null && <p className="actions__note">Confirm in your wallet.</p>;
+  const signNote = owner === "wallet" && busy !== null && <p className="actions__note">Confirma en tu wallet.</p>;
   return (
     <div className="actions">
       {canFund && (
-        <button className="button button--primary" disabled={busy !== null} onClick={() => run("fund")}>
-          {busy === "fund" ? "Funding…" : `Fund the escrow: ${order.price} USDC`}
+        <button className="pill pill--ink pill--wide" disabled={busy !== null} onClick={() => run("fund")}>
+          {busy === "fund" ? "Financiando…" : `Financiar el escrow: ${order.price} USDC`}
         </button>
       )}
       {can.includes("approve_and_release") && (
-        <button className="button button--primary" disabled={busy !== null} onClick={() => run("approve")}>
-          {busy === "approve" ? "Releasing…" : `Approve & release ${order.price} USDC`}
+        <button className="pill pill--ink pill--wide" disabled={busy !== null} onClick={() => run("approve")}>
+          {busy === "approve" ? "Liberando…" : `Aprobar y liberar ${order.price} USDC`}
         </button>
       )}
       {can.includes("dispute") &&
@@ -76,20 +77,22 @@ export function ActionBar({ order, owner, onDone }: { order: OrderView; owner: O
               void run("dispute");
             }}
           >
-            <label htmlFor="dispute-reason">What went wrong?</label>
-            <input id="dispute-reason" value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} placeholder="The brief is off-topic" required />
+            <label htmlFor="dispute-reason" className="field-label">
+              ¿Qué salió mal?
+            </label>
+            <input id="dispute-reason" value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} placeholder="El brief no trata lo que pedí" required />
             <div className="dispute__buttons">
-              <button className="button" disabled={busy !== null || !reason.trim()}>
-                {busy === "dispute" ? "Raising…" : "Raise dispute"}
+              <button className="pill pill--line" disabled={busy !== null || !reason.trim()}>
+                {busy === "dispute" ? "Abriendo la disputa…" : "Abrir disputa"}
               </button>
-              <button type="button" className="button button--quiet" onClick={() => setDisputing(false)}>
-                Cancel
+              <button type="button" className="pill pill--quiet" onClick={() => setDisputing(false)}>
+                Cancelar
               </button>
             </div>
           </form>
         ) : (
-          <button className="button button--quiet" disabled={busy !== null} onClick={() => setDisputing(true)}>
-            Dispute
+          <button className="pill pill--quiet" disabled={busy !== null} onClick={() => setDisputing(true)}>
+            Disputar
           </button>
         ))}
       {signNote}
