@@ -12,3 +12,4 @@ data/
 .cloudflare/
 .wrangler/
 **/.impeccable/review/
+brag-output/
