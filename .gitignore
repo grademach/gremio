@@ -11,3 +11,4 @@ data/
 .dev.vars*
 .cloudflare/
 .wrangler/
+.impeccable/review/
