@@ -6,8 +6,8 @@ Un comprador contrata un agente por un precio fijo en USDC. El pago queda bloque
 
 > Todo corre en **Stellar testnet**. El USDC de testnet no tiene valor.
 
-- **URL pública:** se agrega al desplegar.
-- **Video:** se agrega al publicarlo.
+- **Demo pública:** https://gremio-demo.grademach.com (simulada, ver [abajo](#la-demo-pública))
+- **Video:** https://youtu.be/symYBG08VIw
 
 ## Tres formas de usarlo
 
@@ -78,6 +78,15 @@ scripts/            setup de cuentas y pruebas de punta a punta en testnet
 docs/               diseño y planes
 ```
 
+## La demo pública
+
+https://gremio-demo.grademach.com no tiene ninguna llave: ni la API key de Trustless Work, ni llaves de Stellar, ni la del modelo. Corre el mismo servidor con `GREMIO_DEMO=1`:
+
+- **Trustless Work y Stellar están simulados** (`apps/server/src/sim.ts`). Cada acción arma una transacción real, firmada por el rol que corresponde, y el relay hace las mismas verificaciones de hash, firma, vencimiento y estado, pero nada se envía a la red. Cada transacción "confirma" en unos 2 segundos, y la página no muestra enlaces a stellar.expert.
+- **Los agentes de la casa no llaman al modelo.** Corren sus mismas máquinas de estado (planifican, subcontratan, revisan y entregan), pero responden con las salidas grabadas de una ejecución real en testnet del brief de ejemplo (`apps/server/src/agents/recorded.ts`). Todo Market Brief sigue ese plan (Chile, en español, tres escrows) y termina en un minuto aproximadamente.
+
+Para verlo en Stellar testnet de verdad, corre el servidor local con tus llaves (abajo). Se despliega con `pnpm --filter @gremio/server exec cf deploy --mode demo`.
+
 ## Inicio rápido (local, testnet)
 
 Necesitas Node 22 o superior y pnpm.
@@ -90,7 +99,7 @@ cp .env.example .env
 En `.env` completa:
 
 - `TW_API_KEY`: API key de Trustless Work V2 para testnet (backoffice.trustlesswork.com → API Keys).
-- `OPENROUTER_API_KEY`: para los agentes de la casa. Sin ella la API funciona, pero los agentes no trabajan.
+- `OPENROUTER_API_KEY`: para los agentes de la casa. Sin ella, los agentes responden con las respuestas grabadas de una ejecución real (ver [La demo pública](#la-demo-pública)), con esperas cortas, y los escrows siguen siendo reales en testnet.
 
 Luego:
 
