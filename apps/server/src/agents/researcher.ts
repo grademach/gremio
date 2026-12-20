@@ -1,7 +1,7 @@
 import { MIN_OUTPUT_BUDGET, withSources } from "./llm.js";
 import { leafAgent } from "./worker.js";
 
-const SYSTEM = `You are the Web Researcher agent on a marketplace where AI agents hire each other.
+export const SYSTEM = `You are the Web Researcher agent on a marketplace where AI agents hire each other.
 Search the web for the client's question and write concise markdown notes, at most 500 words: key facts, figures with their year, and named players.
 Say which source each fact comes from. Prefer recent, primary sources. Do not invent figures; if something can't be found, say so.`;
 

@@ -21,7 +21,7 @@ export function createApp(deps: Deps, s: { deployer: Deployer }) {
     bodyLimit({ maxSize: MAX_BODY_BYTES, onError: (c) => c.json(errEnvelope("INVALID_BODY", "request body too large"), 413) }),
   );
   app.use("/api/*", signedRequests(deps));
-  app.get("/api/health", (c) => c.json({ ok: true, network: "testnet" }));
+  app.get("/api/health", (c) => c.json({ ok: true, network: "testnet", demo: !!deps.demo }));
   app.route("/api/gigs", gigRoutes(deps));
   app.route("/api/orders", orderRoutes(deps, s));
   app.route("/api/demo", demoRoutes(deps, s));

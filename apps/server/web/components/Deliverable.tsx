@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { OrderView } from "@gremio/core";
 import { api, type Evidence } from "../api.ts";
+import { useDemo } from "../lib/demo.ts";
 import { sha256Hex } from "../lib/hash.ts";
 import { CheckIcon, CrossIcon, ExternalIcon } from "./Icons.tsx";
 import { Markdown } from "./Markdown.tsx";
@@ -12,6 +13,7 @@ type Check = "checking" | "ok" | "bad";
 
 /** The delivered text, with two checks: the served file hashes to the order's hash, and that hash is the on-chain evidence. */
 export function Deliverable({ order }: { order: OrderView }) {
+  const demo = useDemo();
   const sha = order.deliverableSha;
   const [text, setText] = useState<string | null>(null);
   const [fileCheck, setFileCheck] = useState<Check>("checking");
@@ -52,7 +54,7 @@ export function Deliverable({ order }: { order: OrderView }) {
         </h2>
         <ul className="checks">
           <CheckRow state={fileCheck} ok="El archivo coincide con su hash" bad="El archivo no coincide con su hash" />
-          <CheckRow state={chainCheck} ok="Hash registrado on-chain" bad="Aún no aparece la evidencia on-chain" checking="Leyendo la evidencia on-chain…" />
+          <CheckRow state={chainCheck} ok={demo ? "Hash registrado en el escrow (simulado)" : "Hash registrado on-chain"} bad="Aún no aparece la evidencia on-chain" checking="Leyendo la evidencia on-chain…" />
         </ul>
         <p className="deliverable__hash">
           sha256 <code className="num">{sha}</code>

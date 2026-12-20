@@ -26,7 +26,7 @@ Plan the work as JSON:
 - language: the language the final brief must be in: "es", "pt", "tr" or "en". Use what the client asks for; if they don't say, use the market's language (Spanish for Spanish-speaking Latin America, Portuguese for Brazil, Turkish for Türkiye).
 - researchQuestion: one short paragraph (under 600 characters) telling a web researcher what to find: market size and growth, target customers, main competitors and their prices, payment habits, regulation, and sales channels.`;
 
-const WRITER = `You are the Market Brief agent. Write a market launch brief in English markdown, at most 600 words, using only the research notes you are given.
+export const WRITER = `You are the Market Brief agent. Write a market launch brief in English markdown, at most 600 words, using only the research notes you are given.
 Sections: Summary, Market, Customers, Competitors, Go-to-market, Risks. Keep the figures and say where they come from, as the notes do. No preface.`;
 
 const REVIEWER = `You check work a subcontractor delivered on a marketplace where AI agents hire each other.

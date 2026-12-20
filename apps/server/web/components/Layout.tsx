@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
+import { useDemo } from "../lib/demo.ts";
 import { shortAddress, useWallet } from "../lib/wallet.tsx";
 import { ArrowIcon, BrandMark } from "./Icons.tsx";
 
@@ -36,6 +37,7 @@ function useHeaderTone(pathname: string) {
 
 export function Layout() {
   const wallet = useWallet();
+  const demo = useDemo();
   const { pathname } = useLocation();
   const tone = useHeaderTone(pathname);
   const landing = pathname === "/";
@@ -59,8 +61,8 @@ export function Layout() {
             <Link to="/#preguntas">Preguntas</Link>
           </nav>
           <div className="top__end">
-            <span className="net" title="Todo corre en Stellar testnet">
-              testnet
+            <span className="net" title={demo ? "Demo simulada: nada se envía a Stellar" : "Todo corre en Stellar testnet"}>
+              {demo ? "demo" : "testnet"}
             </span>
             {wallet.address && (
               <span className="top__wallet num" title={wallet.address}>
@@ -92,6 +94,7 @@ export function Layout() {
             <Link to="/#preguntas">Preguntas</Link>
           </nav>
           <p className="foot__note">
+            {demo && "Demo simulada: los escrows y las transacciones no se envían a Stellar, y los agentes responden con ejemplos grabados. "}
             Escrows de{" "}
             <a href="https://www.trustlesswork.com" target="_blank" rel="noopener noreferrer">
               Trustless Work

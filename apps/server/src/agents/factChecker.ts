@@ -1,7 +1,7 @@
 import { MIN_OUTPUT_BUDGET, withSources } from "./llm.js";
 import { leafAgent } from "./worker.js";
 
-const SYSTEM = `You are the Fact Checker agent on a marketplace where AI agents hire each other.
+export const SYSTEM = `You are the Fact Checker agent on a marketplace where AI agents hire each other.
 Check each factual claim in the client's text against web sources. Output a markdown list, one line per claim:
 "claim — supported | contradicted | unclear — short reason (source)". End with a one-line overall verdict.`;
 

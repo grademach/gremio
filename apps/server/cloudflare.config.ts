@@ -15,20 +15,30 @@ const SECRETS = [
   "GREMIO_FACT_CHECKER_SECRET",
 ] as const;
 
-export default defineConfig({
-  worker: {
-    name: "gremio",
-    compatibilityDate: "2026-11-27",
-    compatibilityFlags: ["nodejs_compat"],
-    entrypoint,
-    exports: {
-      Marketplace: exports.durableObject({ storage: "sqlite" }),
+/**
+ * `cf deploy --mode demo` is a separate Worker, gremio-demo, that reads no secret: Trustless Work and
+ * Stellar are simulated and the house agents replay recorded answers (src/sim.ts, src/agents/recordedLlm.ts).
+ */
+const DEMO_DOMAIN = "gremio-demo.grademach.com";
+
+export default defineConfig(({ mode }) => {
+  const demo = mode === "demo";
+  return {
+    worker: {
+      name: demo ? "gremio-demo" : "gremio",
+      compatibilityDate: "2026-11-27",
+      compatibilityFlags: ["nodejs_compat"],
+      entrypoint,
+      exports: {
+        Marketplace: exports.durableObject({ storage: "sqlite" }),
+      },
+      // The SPA (Vite's client build) is served as static assets; the Worker answers the API and deliverables.
+      assets: {
+        notFoundHandling: "single-page-application",
+        runWorkerFirst: ["/api/*", "/d/*"],
+      },
+      env: demo ? { GREMIO_DEMO: bindings.text("1") } : Object.fromEntries(SECRETS.map((name) => [name, bindings.secret()])),
+      ...(demo ? { domains: [DEMO_DOMAIN] } : {}),
     },
-    // The SPA (Vite's client build) is served as static assets; the Worker answers the API and deliverables.
-    assets: {
-      notFoundHandling: "single-page-application",
-      runWorkerFirst: ["/api/*", "/d/*"],
-    },
-    env: Object.fromEntries(SECRETS.map((name) => [name, bindings.secret()])),
-  },
+  };
 });

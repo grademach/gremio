@@ -182,14 +182,14 @@ function toView(deps: Deps, o: OrderRow): OrderView {
     price: fromStroops(BigInt(o.price)),
     state,
     contractId: o.contractId,
-    explorerUrl: o.contractId ? explorerContract(o.contractId) : null,
+    explorerUrl: o.contractId && !deps.demo ? explorerContract(o.contractId) : null,
     brief: o.brief,
     briefSha256: o.briefSha256,
     deliverableSha: o.deliverableSha,
     deliverableUrl: o.deliverableSha ? `/d/${o.deliverableSha}` : null,
     createdAt: o.createdAt,
     expiresAt: o.expiresAt,
-    events: events.map((e) => ({ kind: e.kind, txHash: e.txHash, explorerUrl: e.txHash ? explorerTx(e.txHash) : null, at: e.at })),
+    events: events.map((e) => ({ kind: e.kind, txHash: e.txHash, explorerUrl: e.txHash && !deps.demo ? explorerTx(e.txHash) : null, at: e.at })),
     nextValidActions: { buyer: nextValidActions(state, "buyer"), seller: nextValidActions(state, "seller") },
   };
 }
@@ -236,7 +236,7 @@ export function orderTree(deps: Deps, id: string): TreeNode[] | null {
       margin: fromStroops(releaseSplit(BigInt(n.price)).sellerNet - subs),
       state: n.state as OrderState,
       contractId: n.contractId,
-      explorerUrl: n.contractId ? explorerContract(n.contractId) : null,
+      explorerUrl: n.contractId && !deps.demo ? explorerContract(n.contractId) : null,
     };
   });
 }

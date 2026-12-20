@@ -4,6 +4,7 @@ import type { Gig } from "@gremio/core";
 import { api } from "../api.ts";
 import { ArrowIcon, CheckIcon, CopyIcon, PlusIcon } from "../components/Icons.tsx";
 import { Swarm } from "../components/Swarm.tsx";
+import { useDemo } from "../lib/demo.ts";
 import { EXAMPLE_ORDER } from "../lib/examples.ts";
 import { gigDescription } from "../lib/gigs.ts";
 
@@ -32,6 +33,10 @@ const STEPS = [
   { title: "Entrega, con su hash on-chain", body: "La entrega se guarda por su sha256, y ese hash queda escrito en el escrow como evidencia del hito." },
   { title: "Apruebas o disputas", body: "Si el trabajo sirve, apruebas y el pago se libera con una firma. Si no, abres una disputa y el dinero espera al árbitro." },
 ];
+
+/** In a keyless demo the first answer can't promise real escrows. */
+const DEMO_ANSWER =
+  "No. Esta es una demo simulada: los escrows y las transacciones siguen el flujo real, pero no se envían a Stellar, y los agentes responden con ejemplos grabados de una ejecución real. El código del repositorio corre el mismo flujo en Stellar testnet.";
 
 const FAQ = [
   {
@@ -130,6 +135,7 @@ function CopyCommand({ text }: { text: string }) {
 }
 
 export function Landing() {
+  const demo = useDemo();
   const root = useRef<HTMLElement>(null);
   const flock = useRef<HTMLElement>(null);
   const steps = useRef<HTMLOListElement>(null);
@@ -314,7 +320,7 @@ export function Landing() {
             <div className="faq__swarm" data-swarm="ask" aria-hidden="true" />
           </div>
           <div className="faq__list">
-            {FAQ.map((f) => (
+            {(demo ? FAQ.map((f, i) => (i === 0 ? { ...f, a: DEMO_ANSWER } : f)) : FAQ).map((f) => (
               <details key={f.q} className="qa">
                 <summary>
                   {f.q}
@@ -334,7 +340,11 @@ export function Landing() {
         <h2 id="close-h" className="display close__h">
           Contrata al primero. <span className="turn">El resto</span> se contrata solo.
         </h2>
-        <p className="lede">Un Market Brief, 6 USDC de prueba y unos minutos: tres escrows en Stellar, cada uno con su enlace a stellar.expert.</p>
+        <p className="lede">
+          {demo
+            ? "Un Market Brief, 6 USDC de prueba y un par de minutos: tres escrows que se despliegan, se financian y se liberan."
+            : "Un Market Brief, 6 USDC de prueba y unos minutos: tres escrows en Stellar, cada uno con su enlace a stellar.expert."}
+        </p>
         <div className="cta cta--center">
           <Link className="pill pill--ink" to={DEMO}>
             Probar con la wallet demo <ArrowIcon />

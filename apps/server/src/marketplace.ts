@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import type { Hono } from "hono";
 import { balances, buildSetupTx, friendbot, submitSignedClassic, TwClient, waitForTx } from "@gremio/core";
 import { OpenRouterLlm } from "./agents/llm.js";
+import { RecordedLlm } from "./agents/recordedLlm.js";
 import { Runner } from "./agents/runner.js";
 import { createApp } from "./app.js";
 import { loadConfig } from "./config.js";
@@ -11,6 +12,7 @@ import type { AppEnv } from "./http.js";
 import { houseAddresses, seed } from "./seed.js";
 import { Deployer } from "./services/deployer.js";
 import { tick } from "./services/jobs.js";
+import { SimChain, SimTw } from "./sim.js";
 import { KeyedMutex } from "./services/locks.js";
 
 /** How soon the alarm runs after a service calls wake(). */
@@ -25,8 +27,7 @@ export class Marketplace extends DurableObject<Env> {
   private deps!: Deps;
   private deployer!: Deployer;
   private app!: Hono<AppEnv>;
-  /** null without OPENROUTER_API_KEY: the API works, the house agents sit idle. */
-  private runner: Runner | null = null;
+  private runner!: Runner;
   /** Set by wake() while an alarm is running, so that run reschedules soon instead of in 15 s. */
   private wokeDuringTick = false;
 
@@ -38,22 +39,23 @@ export class Marketplace extends DurableObject<Env> {
       seed(db, houseAddresses(cfg.house), Date.now());
       this.deps = {
         db,
-        tw: new TwClient(cfg.twApiKey),
-        chain: { balances, waitForTx, friendbot, buildSetupTx, submitSignedClassic },
+        tw: cfg.twApiKey ? new TwClient(cfg.twApiKey) : new SimTw(() => this.deps.db),
+        chain: cfg.demo ? new SimChain() : { balances, waitForTx, friendbot, buildSetupTx, submitSignedClassic },
         keys: cfg.keys,
         now: Date.now,
         mutex: new KeyedMutex(),
         wake: () => this.wake(),
+        demo: cfg.demo,
       };
       this.deployer = new Deployer(this.deps);
       this.app = createApp(this.deps, { deployer: this.deployer });
-      if (cfg.openRouterApiKey)
-        this.runner = new Runner(this.deps, {
-          llm: new OpenRouterLlm(cfg.openRouterApiKey),
-          keys: cfg.house,
-          fetch: (u, i) => Promise.resolve(this.app.fetch(new Request(u, i))),
-        });
-      else console.warn("[marketplace] OPENROUTER_API_KEY is not set: house agents are off");
+      if (cfg.demo) console.warn("[marketplace] GREMIO_DEMO=1: Trustless Work and Stellar are simulated, and no key is read");
+      if (!cfg.openRouterApiKey) console.warn("[marketplace] no OPENROUTER_API_KEY: house agents replay recorded answers");
+      this.runner = new Runner(this.deps, {
+        llm: cfg.openRouterApiKey ? new OpenRouterLlm(cfg.openRouterApiKey) : new RecordedLlm(),
+        keys: cfg.house,
+        fetch: (u, i) => Promise.resolve(this.app.fetch(new Request(u, i))),
+      });
       // A new instance may have inherited deploys or confirmations from an evicted one.
       this.wake();
     });

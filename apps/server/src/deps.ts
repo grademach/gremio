@@ -36,4 +36,6 @@ export interface Deps {
   mutex: KeyedMutex;
   /** Work is pending (a deploy, an expiry, a confirming tx): run a tick soon. */
   wake: () => void;
+  /** A keyless demo: tw and chain are simulated (src/sim.ts), so there are no explorer links to give. */
+  demo?: boolean;
 }

@@ -113,7 +113,7 @@ describe("http api", () => {
 
   it("reports health", async () => {
     const t = testDeps();
-    expect(await (await app(t).request("/api/health")).json()).toEqual({ ok: true, network: "testnet" });
+    expect(await (await app(t).request("/api/health")).json()).toEqual({ ok: true, network: "testnet", demo: false });
   });
 });
 
